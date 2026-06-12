@@ -9,22 +9,37 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: 106 MB for DeiT-T/S weights, plus 6.5 GB
+# for ImageNet-1K validation if supplied as an archive.
+# Estimated disk usage after extraction: about 6.7 GB plus model weights.
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# Downloads and user-provided data are placed under data/downloads/ so code
+# never depends on machine-local cache paths.
 
-set -e
+set -euo pipefail
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads
+
+if [ ! -e data/downloads/deit_tiny_patch16_224-a1311bcf.pth ]; then
+  wget -O data/downloads/deit_tiny_patch16_224-a1311bcf.pth \
+    https://dl.fbaipublicfiles.com/deit/deit_tiny_patch16_224-a1311bcf.pth
+fi
+
+if [ ! -e data/downloads/deit_small_patch16_224-cd65a155.pth ]; then
+  wget -O data/downloads/deit_small_patch16_224-cd65a155.pth \
+    https://dl.fbaipublicfiles.com/deit/deit_small_patch16_224-cd65a155.pth
+fi
+
+cat <<'MSG'
+ImageNet-1K validation images are required for the paper's main benchmark.
+The dataset is license-gated, so this script cannot fetch it from a public
+unauthenticated URL. Place or symlink the standard ImageFolder-formatted
+validation directory at:
+
+  data/downloads/imagenet/val/<class_name>/*.JPEG
+
+For this reproduction run, the directory is expected to be present before job
+submission because compute nodes have no internet access.
+MSG

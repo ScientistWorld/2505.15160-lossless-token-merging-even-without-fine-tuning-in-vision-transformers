@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can inference for pretrained Vision Transformers be made substantially cheaper while preserving the original image-classification accuracy and without requiring additional training?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Transformer inference cost grows with the number of visual tokens processed in every layer. A successful solution makes already-trained ViT classifiers cheaper to deploy while keeping their learned representations and prediction quality intact.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should reduce model FLOPs on ImageNet validation for standard pretrained ViT classifiers, keep top-1 and top-5 accuracy close to the uncompressed model, leave parameter count unchanged, and run as a training-free inference-time modification.

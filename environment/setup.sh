@@ -16,4 +16,10 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch torchvision --index-url https://download.pytorch.org/whl/cu121
+
+uv pip install --system \
+  timm==1.0.15 \
+  pillow \
+  tqdm

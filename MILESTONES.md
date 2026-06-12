@@ -15,7 +15,9 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-12 23:43] - none
+- Read the paper and appendix sections for ATM, including Algorithm 1, Appendix A implementation details, and DeiT hyperparameter tables.
+- Implemented the DeiT-focused ATM reproduction and artifact-only evaluator, but have not yet run the method inside the compute container.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped; first smoke job is being submitted.

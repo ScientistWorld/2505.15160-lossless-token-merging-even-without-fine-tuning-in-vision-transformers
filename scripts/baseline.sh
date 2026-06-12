@@ -14,7 +14,23 @@
 #   bash scripts/baseline.sh <name>
 
 set -e
+set -u
 
 cd /home/user
 
-# TODO: run baseline
+MODEL="${MODEL:-deit_tiny_patch16_224}"
+RUN_NAME="${RUN_NAME:-baseline_deit_tiny}"
+BATCH_SIZE="${BATCH_SIZE:-128}"
+MAX_BATCHES_ARG=()
+if [ -n "${MAX_BATCHES:-}" ]; then
+  MAX_BATCHES_ARG=(--max-batches "${MAX_BATCHES}")
+fi
+
+python -m method.atm \
+  --method baseline \
+  --model "${MODEL}" \
+  --run-name "${RUN_NAME}" \
+  --batch-size "${BATCH_SIZE}" \
+  "${MAX_BATCHES_ARG[@]}"
+
+bash scripts/evaluate.sh

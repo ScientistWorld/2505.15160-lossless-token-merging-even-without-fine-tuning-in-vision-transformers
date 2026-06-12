@@ -15,10 +15,9 @@
 # so other agents can easily run a full loop of reproduction and get the paper's numbers.
 
 set -e
+set -u
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+MODEL=deit_tiny_patch16_224 RUN_NAME=baseline_deit_tiny bash scripts/baseline.sh
+MODEL=deit_tiny_patch16_224 RUN_NAME=atm_deit_tiny bash scripts/method.sh

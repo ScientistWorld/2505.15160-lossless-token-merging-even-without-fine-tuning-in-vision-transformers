@@ -10,11 +10,23 @@
 # workspace or baked into the container before submitting.
 
 set -e
+set -u
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+if [ ! -e data/downloads/imagenet/val ]; then
+  echo "Missing data/downloads/imagenet/val. Run scripts/download.sh or create the shared-cache symlink before submitting." >&2
+  exit 1
+fi
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+mkdir -p outputs scoring
+
+# Smoke run on a subset first; increase/remove MAX_BATCHES after verifying the
+# container, checkpoint loading, ATM patch, and artifact-only evaluator.
+MAX_BATCHES="${MAX_BATCHES:-8}" BATCH_SIZE="${BATCH_SIZE:-64}" \
+  MODEL=deit_tiny_patch16_224 RUN_NAME=baseline_deit_tiny bash scripts/baseline.sh
+
+MAX_BATCHES="${MAX_BATCHES:-8}" BATCH_SIZE="${BATCH_SIZE:-64}" \
+  MODEL=deit_tiny_patch16_224 RUN_NAME=atm_deit_tiny bash scripts/method.sh
+
+python validate.py --compare

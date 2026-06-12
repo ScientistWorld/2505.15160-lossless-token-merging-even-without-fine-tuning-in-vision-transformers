@@ -1,0 +1,64 @@
+{
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "description": "ImageNet-1K validation classification with DeiT-T, training-free compression (paper Table 1 and Table A2).",
+      "weight": 0.55,
+      "primary_metric": "top1_accuracy",
+      "metrics": {
+        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "gflops": {"higher_is_better": false, "coefficient": -0.7},
+        "flops_reduction_pct": {"higher_is_better": true, "coefficient": 0.7},
+        "params_m": {"higher_is_better": false, "coefficient": -0.2},
+        "num_samples": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "baseline": {
+          "type": "baseline",
+          "top1_accuracy": 72.14,
+          "gflops": 1.25,
+          "flops_reduction_pct": 0.0,
+          "params_m": 5.0,
+          "num_samples": 50000
+        },
+        "atm": {
+          "type": "proposed",
+          "top1_accuracy": 72.04,
+          "gflops": 0.90,
+          "flops_reduction_pct": 28.0,
+          "params_m": 5.0,
+          "num_samples": 50000
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "description": "ImageNet-1K validation classification with DeiT-S, training-free compression (paper Table 1 and Table A2).",
+      "weight": 0.45,
+      "primary_metric": "top1_accuracy",
+      "metrics": {
+        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "gflops": {"higher_is_better": false, "coefficient": -0.7},
+        "flops_reduction_pct": {"higher_is_better": true, "coefficient": 0.7},
+        "params_m": {"higher_is_better": false, "coefficient": -0.2},
+        "num_samples": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "baseline": {
+          "type": "baseline",
+          "top1_accuracy": 79.81,
+          "gflops": 4.60,
+          "flops_reduction_pct": 0.0,
+          "params_m": 22.0,
+          "num_samples": 50000
+        },
+        "atm": {
+          "type": "proposed",
+          "top1_accuracy": 79.80,
+          "gflops": 3.26,
+          "flops_reduction_pct": 29.13,
+          "params_m": 22.0,
+          "num_samples": 50000
+        }
+      }
+    }
+  }
+}

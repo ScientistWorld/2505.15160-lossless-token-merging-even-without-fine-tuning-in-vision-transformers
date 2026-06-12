@@ -2,36 +2,27 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete for the core training-free DeiT claim.
+- Implemented a DeiT/timm ATM runner with key-similarity bipartite matching, layer-dependent thresholds, late size-distinctive matching, batch-adaptive merge counts, weighted token averaging, proportional attention, and final-layer CLS-only retention.
+- Implemented artifact-only evaluation in `eval/` that reads `outputs/*_summary.json` and prediction JSONL files, then writes `scoring/scores.json`.
+- Downloaded verified DeiT-T and DeiT-S checkpoints into `data/downloads/` and symlinked ImageNet validation into `data/downloads/imagenet/val` for this machine.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced results yet. The first compute job is a smoke run on a bounded ImageNet subset to verify the container, model loading, baseline inference, ATM inference, and scoring path.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first smoke job to reach `method_runs`.
+- If the smoke job succeeds, run a larger or full ImageNet validation evaluation for DeiT-T to support `core_claim`.
+- Add DeiT-S evaluation after the DeiT-T core claim is verified.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Local login-node Python does not have torch/timm installed, so method execution must be validated through the submitted container job.
+- ImageNet-1K is license-gated; the reproduction uses the existing benchmark-node ImageNet validation cache symlinked into `data/downloads/imagenet/val`.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The submitted first job uses a subset smoke test (`MAX_BATCHES=8`, batch size 64) rather than the paper's full ImageNet validation batch size 1024. This is only to verify execution before spending GPU budget; it is not claimed as `core_claim`.
+- The implementation uses timm's DeiT module and official DeiT checkpoints rather than the authors' unreleased code. The ATM computational steps from the paper are implemented directly.
