@@ -1,0 +1,22 @@
+{
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "results": {
+        "atm": {
+          "top1_accuracy": 73.046875,
+          "gflops": 0.89381013,
+          "flops_reduction_pct": 28.495189600000003,
+          "params_m": 5.717416,
+          "num_samples": 512
+        },
+        "baseline": {
+          "top1_accuracy": 73.2421875,
+          "gflops": 1.2536832,
+          "flops_reduction_pct": -0.2946559999999998,
+          "params_m": 5.717416,
+          "num_samples": 512
+        }
+      }
+    }
+  }
+}
