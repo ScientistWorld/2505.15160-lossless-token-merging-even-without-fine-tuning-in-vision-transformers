@@ -44,7 +44,10 @@ def _load_deit_checkpoint(model: nn.Module, model_name: str) -> None:
         raise FileNotFoundError(
             f"Missing checkpoint {path}. Run scripts/download.sh on a node with internet."
         )
-    checkpoint = torch.load(path, map_location="cpu")
+    try:
+        checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    except TypeError:
+        checkpoint = torch.load(path, map_location="cpu")
     state = checkpoint.get("model", checkpoint)
     missing, unexpected = model.load_state_dict(state, strict=False)
     if unexpected:

@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "GPU smoke job for DeiT-T baseline and ATM on a bounded ImageNet subset; verifies container deps, checkpoint loading, paper method execution, artifact evaluation, and score comparison."
+test: false
+milestone: method_runs
+notes: "Full ImageNet validation for DeiT-T baseline and ATM to support the core claim after the successful smoke run."

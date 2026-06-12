@@ -21,12 +21,12 @@ fi
 
 mkdir -p outputs scoring
 
-# Smoke run on a subset first; increase/remove MAX_BATCHES after verifying the
-# container, checkpoint loading, ATM patch, and artifact-only evaluator.
-MAX_BATCHES="${MAX_BATCHES:-8}" BATCH_SIZE="${BATCH_SIZE:-64}" \
+# Full DeiT-T ImageNet validation for the core ATM claim. Batch size is kept
+# below the paper's 1024 setting to avoid OOM on smaller assigned GPUs.
+MAX_BATCHES="" BATCH_SIZE="${BATCH_SIZE:-512}" \
   MODEL=deit_tiny_patch16_224 RUN_NAME=baseline_deit_tiny bash scripts/baseline.sh
 
-MAX_BATCHES="${MAX_BATCHES:-8}" BATCH_SIZE="${BATCH_SIZE:-64}" \
+MAX_BATCHES="" BATCH_SIZE="${BATCH_SIZE:-512}" \
   MODEL=deit_tiny_patch16_224 RUN_NAME=atm_deit_tiny bash scripts/method.sh
 
 python validate.py --compare

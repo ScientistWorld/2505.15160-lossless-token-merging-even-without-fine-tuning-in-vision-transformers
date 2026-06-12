@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -19,5 +19,10 @@
 - Read the paper and appendix sections for ATM, including Algorithm 1, Appendix A implementation details, and DeiT hyperparameter tables.
 - Implemented the DeiT-focused ATM reproduction and artifact-only evaluator, but have not yet run the method inside the compute container.
 
+### [2026-06-12 23:50] - method_runs
+- Completed a GPU smoke job on 512 ImageNet validation samples with both DeiT-T baseline and ATM.
+- The ATM implementation ran end-to-end, wrote prediction artifacts, and `python validate.py --compare` passed all scoring and structure checks.
+- Smoke result: ATM top-1 73.0469 vs baseline 73.2422, with estimated FLOPs reduced from 1.2537G to 0.8938G.
+
 ## Stop Justification
-- Not stopped; first smoke job is being submitted.
+- Not stopped; submitting a full DeiT-T ImageNet validation run to support the core claim.
