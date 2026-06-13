@@ -30,4 +30,4 @@
 - Full result: baseline top-1 72.1620, ATM top-1 71.8960, FLOPs reduction 28.57%; `python validate.py --compare` passed.
 
 ## Stop Justification
-- Not stopped; submitting a full DeiT-S ImageNet validation run to broaden coverage beyond the minimum core claim.
+- Completed at milestone `core_claim`.
