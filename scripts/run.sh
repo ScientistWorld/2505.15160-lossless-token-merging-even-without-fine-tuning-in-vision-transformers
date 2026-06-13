@@ -21,12 +21,12 @@ fi
 
 mkdir -p outputs scoring
 
-# Full DeiT-T ImageNet validation for the core ATM claim. Batch size is kept
-# below the paper's 1024 setting to avoid OOM on smaller assigned GPUs.
-MAX_BATCHES="" BATCH_SIZE="${BATCH_SIZE:-512}" \
-  MODEL=deit_tiny_patch16_224 RUN_NAME=baseline_deit_tiny bash scripts/baseline.sh
+# Full DeiT-S ImageNet validation to extend beyond the minimum DeiT-T core
+# claim. Batch size is kept below the paper's 1024 setting for memory headroom.
+MAX_BATCHES="" BATCH_SIZE="${BATCH_SIZE:-256}" WORKERS="${WORKERS:-4}" \
+  MODEL=deit_small_patch16_224 RUN_NAME=baseline_deit_small bash scripts/baseline.sh
 
-MAX_BATCHES="" BATCH_SIZE="${BATCH_SIZE:-512}" \
-  MODEL=deit_tiny_patch16_224 RUN_NAME=atm_deit_tiny bash scripts/method.sh
+MAX_BATCHES="" BATCH_SIZE="${BATCH_SIZE:-256}" WORKERS="${WORKERS:-4}" \
+  MODEL=deit_small_patch16_224 RUN_NAME=atm_deit_small bash scripts/method.sh
 
 python validate.py --compare

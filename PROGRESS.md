@@ -7,6 +7,7 @@
 - Implemented artifact-only evaluation in `eval/` that reads `outputs/*_summary.json` and prediction JSONL files, then writes `scoring/scores.json`.
 - Downloaded verified DeiT-T and DeiT-S checkpoints into `data/downloads/` and symlinked ImageNet validation into `data/downloads/imagenet/val` for this machine.
 - Verified the complete baseline -> ATM -> evaluator path inside the compute container on a bounded ImageNet validation subset.
+- Completed full ImageNet-1K validation for the DeiT-T baseline and ATM setting.
 
 ## Results
 
@@ -15,11 +16,16 @@
   - ATM DeiT-T: top-1 73.0469, top-5 90.4297, estimated GFLOPs 0.8938, params 5.717M.
   - FLOPs reduction: 28.50%, matching the paper's reported DeiT-T reduction scale (about 28%).
 - The smoke run reaches `method_runs`; the sample count is intentionally small, so it is not yet claimed as the full core result.
+- Full DeiT-T ImageNet validation on 50,000 samples:
+  - Paper baseline: top-1 72.14, GFLOPs 1.25; reproduced baseline: top-1 72.1620, GFLOPs 1.2537.
+  - Paper ATM: top-1 72.04, GFLOPs 0.90; reproduced ATM: top-1 71.8960, GFLOPs 0.8929.
+  - Reproduced ATM reduces estimated FLOPs by 28.57% with a 0.266 top-1 point drop from the reproduced baseline.
+- This reaches `core_claim`.
 
 ## Remaining
 
-- Run full ImageNet validation for DeiT-T to support `core_claim`.
-- Add DeiT-S evaluation after the DeiT-T core claim is verified.
+- Run full ImageNet validation for DeiT-S to reach `core_claim_plus`.
+- After DeiT-S, decide whether to add more architectures or package the environment as done.
 
 ## Issues
 
@@ -30,5 +36,6 @@
 ## Deviations from Paper
 
 - The completed first job used a subset smoke test (`MAX_BATCHES=8`, batch size 64) rather than the paper's full ImageNet validation batch size 1024. This verified execution before spending GPU budget; it is not claimed as `core_claim`.
-- The next submitted job evaluates full ImageNet validation for DeiT-T, using batch size 512 rather than the paper's 1024 to reduce OOM risk. The procedure and ATM computation are unchanged.
+- The completed full DeiT-T job used batch size 512 rather than the paper's 1024 to reduce OOM risk. The procedure and ATM computation are unchanged.
+- The next submitted job evaluates full ImageNet validation for DeiT-S, using batch size 256 for memory headroom. The procedure and ATM computation are unchanged.
 - The implementation uses timm's DeiT module and official DeiT checkpoints rather than the authors' unreleased code. The ATM computational steps from the paper are implemented directly.

@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Full ImageNet validation for DeiT-T baseline and ATM to support the core claim after the successful smoke run."
+milestone: core_claim
+notes: "Full ImageNet validation for DeiT-S baseline and ATM to expand the reproduction beyond the core DeiT-T claim."
