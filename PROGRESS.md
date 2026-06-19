@@ -10,6 +10,7 @@
 - Completed full ImageNet-1K validation for the DeiT-T baseline and ATM setting.
 - Completed full ImageNet-1K validation for the DeiT-S baseline and ATM setting.
 - Continuation audit on 2026-06-19 verified evaluator independence, completed job records, and standalone evaluator behavior, then found and fixed one method-fidelity issue in the late size-distinctive split.
+- Reran full DeiT-T and DeiT-S ATM validation after the fix; `python validate.py --compare` passes on the corrected artifacts.
 
 ## Results
 
@@ -20,14 +21,14 @@
 - The smoke run reaches `method_runs`; the sample count is intentionally small, so it is not yet claimed as the full core result.
 - Full DeiT-T ImageNet validation on 50,000 samples:
   - Paper baseline: top-1 72.14, GFLOPs 1.25; reproduced baseline: top-1 72.1620, GFLOPs 1.2537.
-  - Paper ATM: top-1 72.04, GFLOPs 0.90; reproduced ATM: top-1 71.8960, GFLOPs 0.8929.
-  - Reproduced ATM reduces estimated FLOPs by 28.57% with a 0.266 top-1 point drop from the reproduced baseline.
+  - Paper ATM: top-1 72.04, GFLOPs 0.90; reproduced ATM: top-1 71.9460, GFLOPs 0.8948.
+  - Reproduced ATM reduces estimated FLOPs by 28.41% with a 0.216 top-1 point drop from the reproduced baseline.
 - Full DeiT-S ImageNet validation on 50,000 samples:
   - Paper baseline: top-1 79.81, GFLOPs 4.60; reproduced baseline: top-1 79.8480, GFLOPs 4.5989.
-  - Paper ATM: top-1 79.80, GFLOPs 3.26; reproduced ATM: top-1 79.7020, GFLOPs 3.2365.
-  - Reproduced ATM reduces estimated FLOPs by 29.64% with a 0.146 top-1 point drop from the reproduced baseline.
-- The prior deliverable reported `core_claim_plus`: the DeiT-T full-validation run supports the core claim, and the DeiT-S full-validation run adds an additional backbone setting.
-- The continuation audit found that late ATM layers used the first batch sample's accumulated merge sizes to define the source/destination split for all samples. The implementation now sorts each sample by its own merge sizes. Corrected full ATM scores are pending rerun.
+  - Paper ATM: top-1 79.80, GFLOPs 3.26; reproduced ATM: top-1 79.7300, GFLOPs 3.2442.
+  - Reproduced ATM reduces estimated FLOPs by 29.47% with a 0.118 top-1 point drop from the reproduced baseline.
+- The corrected deliverable is reported as `core_claim_plus`: the DeiT-T full-validation run supports the core claim, and the DeiT-S full-validation run adds an additional backbone setting.
+- The continuation audit found that late ATM layers used the first batch sample's accumulated merge sizes to define the source/destination split for all samples. The implementation now sorts each sample by its own merge sizes, and the corrected full ATM scores remain close to the paper.
 
 ## Remaining
 
@@ -42,7 +43,7 @@
 - The scheduler-provided absolute log paths in the completion message were not present in this shell, but mirrored logs were available under `jobs/1b94f4ad-664/`.
 - Later job logs were available under `jobs/63800667-bcf/` and `jobs/dbf9f590-7d4/`, and both completed with exit code 0.
 - `scripts/evaluate.sh` works standalone on the saved artifacts and rewrites `scoring/scores.json` with the same reproduced metrics.
-- The current code change affects only ATM outputs; baseline artifacts remain valid, but the ATM full-validation artifacts need to be regenerated before restoring `core_claim_plus`.
+- The rerun after the continuation fix completed successfully under job `a5434348-300` with exit code 0.
 
 ## Deviations from Paper
 

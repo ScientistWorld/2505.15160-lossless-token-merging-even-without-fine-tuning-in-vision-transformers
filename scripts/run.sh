@@ -21,23 +21,11 @@ fi
 
 mkdir -p outputs scoring
 
-# Rerun the proposed ATM outputs after the continuation audit fix. Existing
-# baseline artifacts are unchanged, and method.sh calls evaluate.sh after each
-# run so scoring/scores.json is rebuilt from saved artifacts.
-TINY_BATCH_SIZE="${TINY_BATCH_SIZE:-512}"
-SMALL_BATCH_SIZE="${SMALL_BATCH_SIZE:-256}"
-WORKERS="${WORKERS:-4}"
-
-MODEL=deit_tiny_patch16_224 \
-RUN_NAME=atm_deit_tiny \
-BATCH_SIZE="${TINY_BATCH_SIZE}" \
-WORKERS="${WORKERS}" \
-  bash scripts/method.sh
-
-MODEL=deit_small_patch16_224 \
-RUN_NAME=atm_deit_small \
-BATCH_SIZE="${SMALL_BATCH_SIZE}" \
-WORKERS="${WORKERS}" \
-  bash scripts/method.sh
+# Regenerate the full scored target set. Per-model batch sizes are chosen for
+# memory headroom while preserving the paper's training-free evaluation protocol.
+TINY_BATCH_SIZE="${TINY_BATCH_SIZE:-512}" \
+SMALL_BATCH_SIZE="${SMALL_BATCH_SIZE:-256}" \
+WORKERS="${WORKERS:-4}" \
+  bash scripts/reproduce.sh
 
 python validate.py --compare
