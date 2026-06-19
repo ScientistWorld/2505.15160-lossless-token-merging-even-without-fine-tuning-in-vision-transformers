@@ -19,7 +19,7 @@ set -u
 
 cd /home/user
 
-MODEL=deit_tiny_patch16_224 RUN_NAME=baseline_deit_tiny bash scripts/baseline.sh
-MODEL=deit_tiny_patch16_224 RUN_NAME=atm_deit_tiny bash scripts/method.sh
-MODEL=deit_small_patch16_224 RUN_NAME=baseline_deit_small BATCH_SIZE="${BATCH_SIZE:-256}" WORKERS="${WORKERS:-4}" bash scripts/baseline.sh
-MODEL=deit_small_patch16_224 RUN_NAME=atm_deit_small BATCH_SIZE="${BATCH_SIZE:-256}" WORKERS="${WORKERS:-4}" bash scripts/method.sh
+MODEL=deit_tiny_patch16_224 RUN_NAME=baseline_deit_tiny BATCH_SIZE="${TINY_BATCH_SIZE:-512}" WORKERS="${WORKERS:-4}" bash scripts/baseline.sh
+MODEL=deit_tiny_patch16_224 RUN_NAME=atm_deit_tiny BATCH_SIZE="${TINY_BATCH_SIZE:-512}" WORKERS="${WORKERS:-4}" bash scripts/method.sh
+MODEL=deit_small_patch16_224 RUN_NAME=baseline_deit_small BATCH_SIZE="${SMALL_BATCH_SIZE:-256}" WORKERS="${WORKERS:-4}" bash scripts/baseline.sh
+MODEL=deit_small_patch16_224 RUN_NAME=atm_deit_small BATCH_SIZE="${SMALL_BATCH_SIZE:-256}" WORKERS="${WORKERS:-4}" bash scripts/method.sh

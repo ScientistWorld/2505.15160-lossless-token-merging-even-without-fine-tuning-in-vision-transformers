@@ -21,12 +21,11 @@ fi
 
 mkdir -p outputs scoring
 
-# Full DeiT-S ImageNet validation to extend beyond the minimum DeiT-T core
-# claim. Batch size is kept below the paper's 1024 setting for memory headroom.
-MAX_BATCHES="" BATCH_SIZE="${BATCH_SIZE:-256}" WORKERS="${WORKERS:-4}" \
-  MODEL=deit_small_patch16_224 RUN_NAME=baseline_deit_small bash scripts/baseline.sh
-
-MAX_BATCHES="" BATCH_SIZE="${BATCH_SIZE:-256}" WORKERS="${WORKERS:-4}" \
-  MODEL=deit_small_patch16_224 RUN_NAME=atm_deit_small bash scripts/method.sh
+# Regenerate the full scored target set. Per-model batch sizes are chosen for
+# memory headroom while preserving the paper's training-free evaluation protocol.
+TINY_BATCH_SIZE="${TINY_BATCH_SIZE:-512}" \
+SMALL_BATCH_SIZE="${SMALL_BATCH_SIZE:-256}" \
+WORKERS="${WORKERS:-4}" \
+  bash scripts/reproduce.sh
 
 python validate.py --compare

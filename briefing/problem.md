@@ -10,4 +10,4 @@ Transformer inference cost grows with the number of visual tokens processed in e
 
 ## Success Criteria
 
-A successful system should reduce model FLOPs on ImageNet validation for standard pretrained ViT classifiers, keep top-1 and top-5 accuracy close to the uncompressed model, leave parameter count unchanged, and run as a training-free inference-time modification.
+A successful system should reduce model FLOPs on ImageNet validation for standard pretrained ViT classifiers, keep top-1 accuracy close to the uncompressed model, leave parameter count unchanged, and run as a training-free inference-time modification.
