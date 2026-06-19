@@ -3,9 +3,9 @@
     "deit_small_imagenet": {
       "results": {
         "atm": {
-          "top1_accuracy": 79.702,
-          "gflops": 3.236456552430227,
-          "flops_reduction_pct": 29.64224886021245,
+          "top1_accuracy": 79.73,
+          "gflops": 3.2442032289440066,
+          "flops_reduction_pct": 29.47384284904333,
           "params_m": 22.050664,
           "num_samples": 50000
         },
@@ -21,9 +21,9 @@
     "deit_tiny_imagenet": {
       "results": {
         "atm": {
-          "top1_accuracy": 71.896,
-          "gflops": 0.8929263699331252,
-          "flops_reduction_pct": 28.56589040534998,
+          "top1_accuracy": 71.946,
+          "gflops": 0.894818084820969,
+          "flops_reduction_pct": 28.414553214322478,
           "params_m": 5.717416,
           "num_samples": 50000
         },
