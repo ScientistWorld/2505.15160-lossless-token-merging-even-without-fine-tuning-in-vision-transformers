@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against existing outputs; populate split score files for review."
+notes: "Salted hash train/test split; 20 train metrics, 20 test metrics; ATM top1 train-test gaps 0.20 pp (DeiT-S) and 0.34 pp (DeiT-T), constraints slice-invariant by design; no nulls or saturation."
