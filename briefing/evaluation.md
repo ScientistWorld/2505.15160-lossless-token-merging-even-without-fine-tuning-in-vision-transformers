@@ -8,6 +8,7 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 - **GFLOPs**: estimated floating-point operations per image from the dynamic token counts used during inference. Lower is better.
 - **FLOPs reduction percentage**: reduction relative to the uncompressed model's GFLOPs. Higher is better.
 - **Parameter count**: model size in millions of learned parameters. Lower is better only as a constraint; this benchmark expects the same pretrained backbone size.
+- **Training epochs**: number of fine-tuning epochs used to produce the scored artifact. Lower is better; the training-free benchmark expects 0.
 
 ## Baselines and Targets
 
@@ -15,4 +16,4 @@ The uncompressed pretrained DeiT models are the primary baselines. The paper rep
 
 ## Evaluation Protocol
 
-Evaluate on the ImageNet-1K validation split in ImageFolder layout with the same preprocessing used by the pretrained timm DeiT checkpoint. Evaluation must be inference-only: no fine-tuning, no calibration on validation labels, and no architecture weight changes. `scripts/evaluate.sh` reads method output artifacts from `outputs/` and writes `scoring/scores.json`.
+Evaluate on the ImageNet-1K validation split in ImageFolder layout with the same preprocessing used by the pretrained timm DeiT checkpoint. Evaluation must be inference-only for the primary benchmark: no fine-tuning, no calibration on validation labels, and no architecture weight changes. `scripts/evaluate.sh` reads method output artifacts from `outputs/` and writes `scoring/scores.json`.

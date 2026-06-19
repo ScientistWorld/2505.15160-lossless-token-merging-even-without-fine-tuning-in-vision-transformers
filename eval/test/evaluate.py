@@ -106,6 +106,7 @@ def main() -> None:
             "gflops": float(summary["gflops"]),
             "flops_reduction_pct": float(100.0 * (baseline_gflops - summary["gflops"]) / baseline_gflops),
             "params_m": float(summary["params_m"]),
+            "training_epochs": float(summary.get("training_epochs", 0.0)),
             "num_samples": int(summary["num_samples"]),
         }
         seen.setdefault(exp_name, set()).add(method_name)

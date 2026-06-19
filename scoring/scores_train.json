@@ -9,6 +9,7 @@
           "gflops": 3.2442032289440066,
           "flops_reduction_pct": 29.47384284904333,
           "params_m": 22.050664,
+          "training_epochs": 0.0,
           "num_samples": 12615
         },
         "baseline": {
@@ -16,6 +17,7 @@
           "gflops": 4.598882304,
           "flops_reduction_pct": 0.024297739130427574,
           "params_m": 22.050664,
+          "training_epochs": 0.0,
           "num_samples": 12615
         }
       }
@@ -28,6 +30,7 @@
           "gflops": 0.894818084820969,
           "flops_reduction_pct": 28.414553214322478,
           "params_m": 5.717416,
+          "training_epochs": 0.0,
           "num_samples": 12615
         },
         "baseline": {
@@ -35,6 +38,7 @@
           "gflops": 1.2536832,
           "flops_reduction_pct": -0.2946559999999998,
           "params_m": 5.717416,
+          "training_epochs": 0.0,
           "num_samples": 12615
         }
       }

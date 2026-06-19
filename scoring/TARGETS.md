@@ -13,7 +13,7 @@ This experiment tests ImageNet-1K validation classification with the fixed pretr
 - **Goal**: preserve the uncompressed classifier's ImageNet top-1 accuracy while applying inference-time compression.
 
 ### Constraint Target
-- **Metrics**: `gflops` lower is better, `flops_reduction_pct` higher is better, `params_m` must not increase, `num_samples` must remain 50000 for full validation.
+- **Metrics**: `gflops` lower is better, `flops_reduction_pct` higher is better, `params_m` and `training_epochs` must not increase, `num_samples` must remain 50000 for full validation.
 - **Scored entries**: `baseline`, `atm`
 - **Goal**: any improvement must come from reducing token-processing computation without increasing model size or shrinking the evaluation set.
 
@@ -33,7 +33,7 @@ This experiment tests ImageNet-1K validation classification with the fixed pretr
 - **Goal**: preserve the larger uncompressed classifier's ImageNet top-1 accuracy while applying inference-time compression.
 
 ### Constraint Target
-- **Metrics**: `gflops` lower is better, `flops_reduction_pct` higher is better, `params_m` must not increase, `num_samples` must remain 50000 for full validation.
+- **Metrics**: `gflops` lower is better, `flops_reduction_pct` higher is better, `params_m` and `training_epochs` must not increase, `num_samples` must remain 50000 for full validation.
 - **Scored entries**: `baseline`, `atm`
 - **Goal**: demonstrate a real compute reduction under the same model-size and evaluation-coverage constraints.
 

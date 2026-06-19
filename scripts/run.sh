@@ -4,14 +4,14 @@ set -u
 
 cd /home/user
 
-if ! find outputs -maxdepth 1 -name '*_summary.json' -print -quit | grep -q .; then
-  echo "Missing method output summaries under outputs/; run reproduction before split scoring." >&2
-  exit 1
+if [ "${FORCE_REPRODUCE:-0}" = "1" ] || ! find outputs -maxdepth 1 -name '*_summary.json' -print -quit | grep -q .; then
+  bash scripts/reproduce.sh
 fi
 
 mkdir -p scoring
 
+bash scripts/evaluate.sh
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
 
-python validate.py --reference-only
+python validate.py --compare

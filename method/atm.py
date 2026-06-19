@@ -311,6 +311,7 @@ def run_eval(cfg: ATMConfig, data_dir: Path, output_dir: Path, run_name: str) ->
         "top5_accuracy": top5_sum / total,
         "gflops": gflops,
         "params_m": params_m,
+        "training_epochs": 0.0,
         "num_samples": total,
         "batch_size": cfg.batch_size,
         "avg_tokens_after": avg_tokens,

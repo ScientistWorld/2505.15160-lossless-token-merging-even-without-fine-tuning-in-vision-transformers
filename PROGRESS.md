@@ -44,6 +44,7 @@
 - Later job logs were available under `jobs/63800667-bcf/` and `jobs/dbf9f590-7d4/`, and both completed with exit code 0.
 - `scripts/evaluate.sh` works standalone on the saved artifacts and rewrites `scoring/scores.json` with the same reproduced metrics.
 - The rerun after the continuation fix completed successfully under job `a5434348-300` with exit code 0.
+- Final packaging audit on 2026-06-19 added explicit `training_epochs = 0` scoring to measure the paper's training-free constraint, and made `scripts/run.sh` run reproduction only when artifacts are missing or `FORCE_REPRODUCE=1`.
 
 ## Deviations from Paper
 

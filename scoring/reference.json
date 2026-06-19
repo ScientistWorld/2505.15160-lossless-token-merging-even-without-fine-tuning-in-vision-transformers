@@ -25,6 +25,11 @@
           "coefficient": -0.2,
           "description": "Parameter count in millions, penalizing methods that buy accuracy or efficiency with a larger model."
         },
+        "training_epochs": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Number of fine-tuning epochs used; the core claim is training-free inference-time compression."
+        },
         "num_samples": {
           "higher_is_better": true,
           "coefficient": 0.0,
@@ -38,6 +43,7 @@
           "gflops": 1.25,
           "flops_reduction_pct": 0.0,
           "params_m": 5.0,
+          "training_epochs": 0.0,
           "num_samples": 50000
         },
         "atm": {
@@ -46,6 +52,7 @@
           "gflops": 0.90,
           "flops_reduction_pct": 28.0,
           "params_m": 5.0,
+          "training_epochs": 0.0,
           "num_samples": 50000
         }
       }
@@ -75,6 +82,11 @@
           "coefficient": -0.2,
           "description": "Parameter count in millions, penalizing methods that buy accuracy or efficiency with a larger model."
         },
+        "training_epochs": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Number of fine-tuning epochs used; the core claim is training-free inference-time compression."
+        },
         "num_samples": {
           "higher_is_better": true,
           "coefficient": 0.0,
@@ -88,6 +100,7 @@
           "gflops": 4.60,
           "flops_reduction_pct": 0.0,
           "params_m": 22.0,
+          "training_epochs": 0.0,
           "num_samples": 50000
         },
         "atm": {
@@ -96,6 +109,7 @@
           "gflops": 3.26,
           "flops_reduction_pct": 29.13,
           "params_m": 22.0,
+          "training_epochs": 0.0,
           "num_samples": 50000
         }
       }

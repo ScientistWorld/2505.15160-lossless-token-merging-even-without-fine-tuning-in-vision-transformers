@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-19 16:56] - core_claim_plus
+- Final packaging audit confirmed the implementation matches the paper's ATM steps and the completed full-validation artifacts still pass `python validate.py --compare`.
+- Added explicit `training_epochs = 0` scoring so the training-free constraint is measured in addition to accuracy, FLOPs, parameter count, and sample count.
+- Updated `scripts/run.sh` to evaluate existing artifacts and to rerun the full reproduction only when artifacts are absent or `FORCE_REPRODUCE=1`.
+
 ### [2026-06-19 04:29] - core_claim_plus
 - Job `a5434348-300` reran full ImageNet-1K ATM validation after the per-sample size-distinctive split fix and completed with exit code 0.
 - `python validate.py --compare` passes on the corrected artifacts.
