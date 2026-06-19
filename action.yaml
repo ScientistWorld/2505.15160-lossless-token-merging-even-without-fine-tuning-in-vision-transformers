@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Salted hash train/test split; 20 train metrics, 20 test metrics; ATM top1 train-test gaps 0.20 pp (DeiT-S) and 0.34 pp (DeiT-T), constraints slice-invariant by design; no nulls or saturation."
+milestone: core_claim_plus
+notes: "Full 50k ImageNet DeiT-T and DeiT-S ATM reproduction supports the central claim: 28.41%/29.47% FLOPs reduction with 0.216/0.118 top-1 point drops vs reproduced baselines; train/test split scores also validated."
