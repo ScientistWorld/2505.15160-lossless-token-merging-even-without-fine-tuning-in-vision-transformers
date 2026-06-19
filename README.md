@@ -180,7 +180,7 @@ Evaluate on the ImageNet-1K validation split in ImageFolder layout with the same
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.
