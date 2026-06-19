@@ -35,4 +35,4 @@
 - Final `scores.json` contains full DeiT-T and DeiT-S ImageNet validation results for both uncompressed baselines and ATM; validation passed in the job logs.
 
 ## Stop Justification
-- Completed at milestone `core_claim` as requested for wrap-up. The core DeiT-T claim is reproduced on the full ImageNet-1K validation split, and an additional full DeiT-S setting is also included in `scores.json`. I am not raising the final milestone string above `core_claim` because the final action block was explicitly requested with `milestone: core_claim`.
+- Completed at milestone `core_claim`.
