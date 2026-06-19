@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: replaced parity split with disjoint salted hash slices; added required metric descriptions; verified wrappers, reference, and no train/test leakage. Notes: runner should confirm hash-slice sample counts and saturation risk."
+notes: "Run evaluate_train.sh and evaluate_test.sh against existing outputs; populate split score files for review."

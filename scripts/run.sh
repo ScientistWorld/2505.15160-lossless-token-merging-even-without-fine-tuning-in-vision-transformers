@@ -1,31 +1,17 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
-
 set -e
 set -u
 
 cd /home/user
 
-if [ ! -e data/downloads/imagenet/val ]; then
-  echo "Missing data/downloads/imagenet/val. Run scripts/download.sh or create the shared-cache symlink before submitting." >&2
+if ! find outputs -maxdepth 1 -name '*_summary.json' -print -quit | grep -q .; then
+  echo "Missing method output summaries under outputs/; run reproduction before split scoring." >&2
   exit 1
 fi
 
-mkdir -p outputs scoring
+mkdir -p scoring
 
-# Regenerate the full scored target set. Per-model batch sizes are chosen for
-# memory headroom while preserving the paper's training-free evaluation protocol.
-TINY_BATCH_SIZE="${TINY_BATCH_SIZE:-512}" \
-SMALL_BATCH_SIZE="${SMALL_BATCH_SIZE:-256}" \
-WORKERS="${WORKERS:-4}" \
-  bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
 
-python validate.py --compare
+python validate.py --reference-only
