@@ -9,6 +9,7 @@
 - Verified the complete baseline -> ATM -> evaluator path inside the compute container on a bounded ImageNet validation subset.
 - Completed full ImageNet-1K validation for the DeiT-T baseline and ATM setting.
 - Completed full ImageNet-1K validation for the DeiT-S baseline and ATM setting.
+- Continuation audit on 2026-06-19 verified method fidelity, evaluator independence, completed job records, and standalone evaluator behavior.
 
 ## Results
 
@@ -26,6 +27,7 @@
   - Paper ATM: top-1 79.80, GFLOPs 3.26; reproduced ATM: top-1 79.7020, GFLOPs 3.2365.
   - Reproduced ATM reduces estimated FLOPs by 29.64% with a 0.146 top-1 point drop from the reproduced baseline.
 - The final deliverable is reported as `core_claim_plus`: the DeiT-T full-validation run supports the core claim, and the DeiT-S full-validation run adds an additional backbone setting.
+- The continuation audit restored the milestone to `core_claim_plus` after the requested reset to `method_runs`.
 
 ## Remaining
 
@@ -39,6 +41,7 @@
 - ImageNet-1K is license-gated; the reproduction uses the existing benchmark-node ImageNet validation cache symlinked into `data/downloads/imagenet/val`.
 - The scheduler-provided absolute log paths in the completion message were not present in this shell, but mirrored logs were available under `jobs/1b94f4ad-664/`.
 - Later job logs were available under `jobs/63800667-bcf/` and `jobs/dbf9f590-7d4/`, and both completed with exit code 0.
+- `scripts/evaluate.sh` works standalone on the saved artifacts and rewrites `scoring/scores.json` with the same reproduced metrics.
 
 ## Deviations from Paper
 

@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Full ImageNet-1K DeiT-T and DeiT-S baseline/ATM artifacts are scored; validation passes and the reusable gym is packaged."
+notes: "Continuation audit restored core_claim_plus: real ATM implementation, standalone artifact evaluator, completed full DeiT-T/S jobs, and validation all pass."
