@@ -1,5 +1,2 @@
 action: done
-gpus: 0
-test: false
-milestone: core_claim_plus
-notes: "Full 50k ImageNet DeiT-T and DeiT-S ATM reproduction supports the central claim: 28.41%/29.47% FLOPs reduction with 0.216/0.118 top-1 point drops vs reproduced baselines; train/test split scores also validated."
+notes: "Made scripts/download.sh fetch and materialize ImageNet validation from public gated HF shards instead of relying on shared/local data."
