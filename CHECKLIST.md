@@ -38,7 +38,8 @@ Check off items as you complete them. Order doesn't matter — work however make
 ## Milestones
 - [x] `method_runs` — executes end-to-end without errors
 - [x] `core_claim` — minimum experiment supports central claim
-- [ ] `core_claim_plus` — additional settings
+- [x] Additional full DeiT-S setting reproduced and included in scores
+- [ ] `core_claim_plus` — not used as final milestone because wrap-up requires `core_claim`
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

@@ -1,13 +1,43 @@
 # Evaluation Targets
 
-## Primary: deit_tiny_imagenet
-Tests whether inference-time compression preserves pretrained DeiT-T ImageNet classification quality while reducing computation.
-- **Primary metric**: `top1_accuracy` (higher is better)
-- **Constraint metrics**: `gflops` (lower is better), `flops_reduction_pct` (higher is better), `params_m` (must not increase), `num_samples` (coverage)
-- **How to run**: generate `outputs/baseline_deit_tiny_summary.json` and `outputs/atm_deit_tiny_summary.json`, then run `bash scripts/evaluate.sh`.
+Run evaluation with `bash scripts/evaluate.sh`. The evaluator reads existing artifacts in `outputs/*_summary.json` and writes `scoring/scores.json`; it does not rerun the method.
 
-## Primary: deit_small_imagenet
-Tests whether the same inference-time compression claim transfers to the larger DeiT-S backbone.
-- **Primary metric**: `top1_accuracy` (higher is better)
-- **Constraint metrics**: `gflops` (lower is better), `flops_reduction_pct` (higher is better), `params_m` (must not increase), `num_samples` (coverage)
-- **How to run**: generate `outputs/baseline_deit_small_summary.json` and `outputs/atm_deit_small_summary.json`, then run `bash scripts/evaluate.sh`.
+## deit_tiny_imagenet
+
+This experiment tests ImageNet-1K validation classification with the fixed pretrained DeiT-T checkpoint.
+
+### Primary Target
+- **Metric**: `top1_accuracy`
+- **Direction**: higher is better
+- **Scored entries**: `baseline`, `atm`
+- **Goal**: preserve the uncompressed classifier's ImageNet top-1 accuracy while applying inference-time compression.
+
+### Constraint Target
+- **Metrics**: `gflops` lower is better, `flops_reduction_pct` higher is better, `params_m` must not increase, `num_samples` must remain 50000 for full validation.
+- **Scored entries**: `baseline`, `atm`
+- **Goal**: any improvement must come from reducing token-processing computation without increasing model size or shrinking the evaluation set.
+
+### Ablation Target
+- **Metric contrast**: compare `atm` against `baseline` in the same experiment.
+- **Direction**: removing compression should lose the compute benefit, visible as the `baseline` row having substantially higher `gflops` and near-zero `flops_reduction_pct`.
+- **Goal**: verify that the efficiency gain is caused by the compression procedure rather than by changing the model, data, or evaluator.
+
+## deit_small_imagenet
+
+This experiment tests ImageNet-1K validation classification with the fixed pretrained DeiT-S checkpoint.
+
+### Primary Target
+- **Metric**: `top1_accuracy`
+- **Direction**: higher is better
+- **Scored entries**: `baseline`, `atm`
+- **Goal**: preserve the larger uncompressed classifier's ImageNet top-1 accuracy while applying inference-time compression.
+
+### Constraint Target
+- **Metrics**: `gflops` lower is better, `flops_reduction_pct` higher is better, `params_m` must not increase, `num_samples` must remain 50000 for full validation.
+- **Scored entries**: `baseline`, `atm`
+- **Goal**: demonstrate a real compute reduction under the same model-size and evaluation-coverage constraints.
+
+### Ablation Target
+- **Metric contrast**: compare `atm` against `baseline` in the same experiment.
+- **Direction**: removing compression should lose the compute benefit, visible as the `baseline` row having substantially higher `gflops` and near-zero `flops_reduction_pct`.
+- **Goal**: verify that the efficiency gain persists beyond the smallest DeiT backbone and is not an artifact of the evaluator.

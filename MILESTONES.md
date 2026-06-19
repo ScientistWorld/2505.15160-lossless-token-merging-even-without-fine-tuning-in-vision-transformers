@@ -29,5 +29,10 @@
 - Reproduced the core claim: ATM reduced estimated FLOPs from 1.2537G to 0.8929G while preserving top-1 accuracy within 0.266 points of the baseline.
 - Full result: baseline top-1 72.1620, ATM top-1 71.8960, FLOPs reduction 28.57%; `python validate.py --compare` passed.
 
+### [2026-06-19 04:04] - core_claim
+- Completed the additional full ImageNet-1K validation run for DeiT-S on 50,000 samples.
+- DeiT-S reproduced the same pattern: baseline top-1 79.8480 at 4.5989 GFLOPs, ATM top-1 79.7020 at 3.2365 GFLOPs, for a 29.64% FLOPs reduction.
+- Final `scores.json` contains full DeiT-T and DeiT-S ImageNet validation results for both uncompressed baselines and ATM; validation passed in the job logs.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim` as requested for wrap-up. The core DeiT-T claim is reproduced on the full ImageNet-1K validation split, and an additional full DeiT-S setting is also included in `scores.json`. I am not raising the final milestone string above `core_claim` because the final action block was explicitly requested with `milestone: core_claim`.

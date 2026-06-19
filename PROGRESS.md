@@ -8,6 +8,7 @@
 - Downloaded verified DeiT-T and DeiT-S checkpoints into `data/downloads/` and symlinked ImageNet validation into `data/downloads/imagenet/val` for this machine.
 - Verified the complete baseline -> ATM -> evaluator path inside the compute container on a bounded ImageNet validation subset.
 - Completed full ImageNet-1K validation for the DeiT-T baseline and ATM setting.
+- Completed full ImageNet-1K validation for the DeiT-S baseline and ATM setting.
 
 ## Results
 
@@ -20,22 +21,27 @@
   - Paper baseline: top-1 72.14, GFLOPs 1.25; reproduced baseline: top-1 72.1620, GFLOPs 1.2537.
   - Paper ATM: top-1 72.04, GFLOPs 0.90; reproduced ATM: top-1 71.8960, GFLOPs 0.8929.
   - Reproduced ATM reduces estimated FLOPs by 28.57% with a 0.266 top-1 point drop from the reproduced baseline.
-- This reaches `core_claim`.
+- Full DeiT-S ImageNet validation on 50,000 samples:
+  - Paper baseline: top-1 79.81, GFLOPs 4.60; reproduced baseline: top-1 79.8480, GFLOPs 4.5989.
+  - Paper ATM: top-1 79.80, GFLOPs 3.26; reproduced ATM: top-1 79.7020, GFLOPs 3.2365.
+  - Reproduced ATM reduces estimated FLOPs by 29.64% with a 0.146 top-1 point drop from the reproduced baseline.
+- The final deliverable is reported as `core_claim` to match the required final action block. The workspace includes additional DeiT-S coverage beyond the minimum core claim.
 
 ## Remaining
 
-- Run full ImageNet validation for DeiT-S to reach `core_claim_plus`.
-- After DeiT-S, decide whether to add more architectures or package the environment as done.
+- Higher-coverage reproduction would add more backbones from the paper, such as LV-ViT, T2T-ViT, or ablation tables for the threshold schedule and size-distinctive matching.
+- The reusable gym is complete for the scored DeiT-T and DeiT-S ImageNet experiments.
 
 ## Issues
 
 - Local login-node Python does not have torch/timm installed, so method execution must be validated through the submitted container job.
 - ImageNet-1K is license-gated; the reproduction uses the existing benchmark-node ImageNet validation cache symlinked into `data/downloads/imagenet/val`.
 - The scheduler-provided absolute log paths in the completion message were not present in this shell, but mirrored logs were available under `jobs/1b94f4ad-664/`.
+- Later job logs were available under `jobs/63800667-bcf/` and `jobs/dbf9f590-7d4/`, and both completed with exit code 0.
 
 ## Deviations from Paper
 
 - The completed first job used a subset smoke test (`MAX_BATCHES=8`, batch size 64) rather than the paper's full ImageNet validation batch size 1024. This verified execution before spending GPU budget; it is not claimed as `core_claim`.
 - The completed full DeiT-T job used batch size 512 rather than the paper's 1024 to reduce OOM risk. The procedure and ATM computation are unchanged.
-- The next submitted job evaluates full ImageNet validation for DeiT-S, using batch size 256 for memory headroom. The procedure and ATM computation are unchanged.
+- The completed full DeiT-S job used batch size 256 rather than the paper's 1024 for memory headroom. The procedure and ATM computation are unchanged.
 - The implementation uses timm's DeiT module and official DeiT checkpoints rather than the authors' unreleased code. The ATM computational steps from the paper are implemented directly.
