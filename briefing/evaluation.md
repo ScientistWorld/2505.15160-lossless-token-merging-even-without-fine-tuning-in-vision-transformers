@@ -1,6 +1,6 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+This file defines the method-agnostic scoring protocol for future systems that produce ImageNet classification artifacts under the same fixed-backbone benchmark.
 
 ## Metrics
 
@@ -16,4 +16,4 @@ The uncompressed pretrained DeiT models are the primary baselines. The paper rep
 
 ## Evaluation Protocol
 
-Evaluate on the ImageNet-1K validation split in ImageFolder layout with the same preprocessing used by the pretrained timm DeiT checkpoint. Evaluation must be inference-only for the primary benchmark: no fine-tuning, no calibration on validation labels, and no architecture weight changes. `scripts/evaluate.sh` reads method output artifacts from `outputs/` and writes `scoring/scores.json`.
+Evaluate on the ImageNet-1K validation split in ImageFolder layout with the same preprocessing used by the pretrained timm DeiT checkpoint. Evaluation must be inference-only for the primary benchmark: no fine-tuning, no calibration on validation labels, and no architecture weight changes. `scripts/evaluate.sh` reads output artifacts from `outputs/` and writes `scoring/scores.json`.

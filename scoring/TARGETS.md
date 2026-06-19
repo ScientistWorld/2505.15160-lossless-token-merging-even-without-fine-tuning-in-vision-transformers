@@ -1,6 +1,6 @@
 # Evaluation Targets
 
-Run evaluation with `bash scripts/evaluate.sh`. The evaluator reads existing artifacts in `outputs/*_summary.json` and writes `scoring/scores.json`; it does not rerun the method.
+Run evaluation with `bash scripts/evaluate.sh`. The evaluator reads existing artifacts in `outputs/*_summary.json` and writes `scoring/scores.json`; it does not rerun a method internally. New methods should write the same summary and prediction artifact format under `outputs/`.
 
 ## deit_tiny_imagenet
 

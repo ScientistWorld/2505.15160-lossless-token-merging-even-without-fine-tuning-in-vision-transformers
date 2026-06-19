@@ -6,11 +6,9 @@ from pathlib import Path
 from typing import Any
 
 
-RUN_TO_METHOD = {
-    "baseline_deit_tiny": ("deit_tiny_imagenet", "baseline"),
-    "atm_deit_tiny": ("deit_tiny_imagenet", "atm"),
-    "baseline_deit_small": ("deit_small_imagenet", "baseline"),
-    "atm_deit_small": ("deit_small_imagenet", "atm"),
+MODEL_TO_EXPERIMENT = {
+    "deit_tiny_patch16_224": ("deit_tiny_imagenet", "deit_tiny", 1.25),
+    "deit_small_patch16_224": ("deit_small_imagenet", "deit_small", 4.60),
 }
 
 
@@ -36,6 +34,13 @@ def _load_summary(path: Path) -> dict[str, Any]:
     return summary
 
 
+def _method_name_from_run(run_stem: str, model_tag: str, summary: dict[str, Any]) -> str:
+    suffix = f"_{model_tag}"
+    if run_stem.endswith(suffix):
+        return run_stem[: -len(suffix)]
+    return str(summary.get("method") or run_stem)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate method output artifacts and write scoring/scores.json.")
     parser.add_argument("--outputs-dir", type=Path, default=Path("outputs"))
@@ -45,12 +50,13 @@ def main() -> None:
     scores: dict[str, Any] = {"experiments": {}}
     for summary_path in sorted(args.outputs_dir.glob("*_summary.json")):
         run_stem = summary_path.name.removesuffix("_summary.json")
-        if run_stem not in RUN_TO_METHOD:
-            continue
-        exp_name, method_name = RUN_TO_METHOD[run_stem]
         summary = _load_summary(summary_path)
+        model_name = str(summary.get("model_name", ""))
+        if model_name not in MODEL_TO_EXPERIMENT:
+            continue
+        exp_name, model_tag, baseline_gflops = MODEL_TO_EXPERIMENT[model_name]
+        method_name = _method_name_from_run(run_stem, model_tag, summary)
         scores["experiments"].setdefault(exp_name, {"results": {}})
-        baseline_gflops = 1.25 if exp_name == "deit_tiny_imagenet" else 4.60
         scores["experiments"][exp_name]["results"][method_name] = {
             "top1_accuracy": float(summary["top1_accuracy"]),
             "gflops": float(summary["gflops"]),

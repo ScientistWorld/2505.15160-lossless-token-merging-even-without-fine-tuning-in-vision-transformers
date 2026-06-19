@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-19 17:01] - core_claim_plus
+- Final verifier audit confirmed folder separation, scoring structure, train/test evaluator wiring, and method-agnostic problem documentation.
+- Fixed the top-level evaluator so future methods with the same artifact format are not silently ignored.
+- Re-ran `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
+
 ### [2026-06-19 16:56] - core_claim_plus
 - Final packaging audit confirmed the implementation matches the paper's ATM steps and the completed full-validation artifacts still pass `python validate.py --compare`.
 - Added explicit `training_epochs = 0` scoring so the training-free constraint is measured in addition to accuracy, FLOPs, parameter count, and sample count.

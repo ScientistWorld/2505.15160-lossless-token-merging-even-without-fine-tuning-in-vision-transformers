@@ -8,6 +8,7 @@ Use only the ImageNet-1K validation images provided at `data/downloads/imagenet/
 
 ## Training
 For the training-free benchmark, do not update model weights, fit auxiliary predictors, or tune parameters using validation labels. Fixed compression hyperparameters from the paper or label-free heuristics are allowed.
+
 Scored `training_epochs` must remain `0` for the reported training-free results.
 
 ## Evaluation
