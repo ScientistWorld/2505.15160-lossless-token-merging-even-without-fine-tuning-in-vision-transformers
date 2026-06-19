@@ -25,12 +25,13 @@
   - Paper baseline: top-1 79.81, GFLOPs 4.60; reproduced baseline: top-1 79.8480, GFLOPs 4.5989.
   - Paper ATM: top-1 79.80, GFLOPs 3.26; reproduced ATM: top-1 79.7020, GFLOPs 3.2365.
   - Reproduced ATM reduces estimated FLOPs by 29.64% with a 0.146 top-1 point drop from the reproduced baseline.
-- The final deliverable is reported as `core_claim` to match the required final action block. The workspace includes additional DeiT-S coverage beyond the minimum core claim.
+- The final deliverable is reported as `core_claim_plus`: the DeiT-T full-validation run supports the core claim, and the DeiT-S full-validation run adds an additional backbone setting.
 
 ## Remaining
 
 - Higher-coverage reproduction would add more backbones from the paper, such as LV-ViT, T2T-ViT, or ablation tables for the threshold schedule and size-distinctive matching.
 - The reusable gym is complete for the scored DeiT-T and DeiT-S ImageNet experiments.
+- Reaching `majority` would require adding more of the paper's reported backbone comparisons or ablation studies.
 
 ## Issues
 
