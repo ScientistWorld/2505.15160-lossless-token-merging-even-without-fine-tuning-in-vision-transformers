@@ -107,22 +107,26 @@ def _merge_step(
         return x, sizes, {"theta": _theta(layer_idx, cfg), "merged": 0.0, "tokens_after": float(x.shape[1])}
 
     if layer_idx <= cfg.split_layer:
-        src_idx = torch.arange(0, img_tokens, 2, device=x.device)
-        dst_idx = torch.arange(1, img_tokens, 2, device=x.device)
-        order = torch.cat([src_idx, dst_idx], dim=0)
+        src_indices = torch.arange(0, img_tokens, 2, device=x.device).expand(bsz, -1)
+        dst_indices = torch.arange(1, img_tokens, 2, device=x.device).expand(bsz, -1)
     else:
-        order = torch.argsort(img_s[0], dim=0, stable=True)
+        # The paper's size-distinctive split is per image because merge sizes
+        # evolve differently across a batch under adaptive merging.
+        order = torch.argsort(img_s, dim=1, stable=True)
         half = img_tokens // 2
-        src_idx = order[:half]
-        dst_idx = order[half:]
+        src_indices = order[:, :half]
+        dst_indices = order[:, half:]
 
-    src_count = int(src_idx.numel())
-    dst_count = int(dst_idx.numel())
+    src_count = int(src_indices.shape[1])
+    dst_count = int(dst_indices.shape[1])
     if src_count == 0 or dst_count == 0:
         return x, sizes, {"theta": _theta(layer_idx, cfg), "merged": 0.0, "tokens_after": float(x.shape[1])}
 
-    src_k = F.normalize(img_k.index_select(1, src_idx), dim=-1)
-    dst_k = F.normalize(img_k.index_select(1, dst_idx), dim=-1)
+    metric_dim = img_k.shape[-1]
+    src_k = torch.gather(img_k, 1, src_indices.unsqueeze(-1).expand(-1, -1, metric_dim))
+    dst_k = torch.gather(img_k, 1, dst_indices.unsqueeze(-1).expand(-1, -1, metric_dim))
+    src_k = F.normalize(src_k, dim=-1)
+    dst_k = F.normalize(dst_k, dim=-1)
     scores = src_k @ dst_k.transpose(-1, -2)
     best_scores, best_dst = scores.max(dim=-1)
     theta = _theta(layer_idx, cfg)
@@ -142,6 +146,8 @@ def _merge_step(
     for b in range(bsz):
         row_x = img_x[b].clone()
         row_s = img_s[b].clone()
+        src_idx = src_indices[b]
+        dst_idx = dst_indices[b]
         src_global = src_idx[merge_src_pos[b]]
         dst_global = dst_idx[best_dst[b, merge_src_pos[b]]]
         for src_g, dst_g in zip(src_global.tolist(), dst_global.tolist()):
@@ -150,8 +156,6 @@ def _merge_step(
             row_s[dst_g] = total
         keep_src = src_idx[~merge_mask[b]]
         keep = torch.cat([keep_src, dst_idx], dim=0)
-        if layer_idx > cfg.split_layer:
-            keep = keep.sort().values
         out_rows.append(row_x.index_select(0, keep))
         out_sizes.append(row_s.index_select(0, keep))
 

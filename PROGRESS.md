@@ -9,7 +9,7 @@
 - Verified the complete baseline -> ATM -> evaluator path inside the compute container on a bounded ImageNet validation subset.
 - Completed full ImageNet-1K validation for the DeiT-T baseline and ATM setting.
 - Completed full ImageNet-1K validation for the DeiT-S baseline and ATM setting.
-- Continuation audit on 2026-06-19 verified method fidelity, evaluator independence, completed job records, and standalone evaluator behavior.
+- Continuation audit on 2026-06-19 verified evaluator independence, completed job records, and standalone evaluator behavior, then found and fixed one method-fidelity issue in the late size-distinctive split.
 
 ## Results
 
@@ -26,8 +26,8 @@
   - Paper baseline: top-1 79.81, GFLOPs 4.60; reproduced baseline: top-1 79.8480, GFLOPs 4.5989.
   - Paper ATM: top-1 79.80, GFLOPs 3.26; reproduced ATM: top-1 79.7020, GFLOPs 3.2365.
   - Reproduced ATM reduces estimated FLOPs by 29.64% with a 0.146 top-1 point drop from the reproduced baseline.
-- The final deliverable is reported as `core_claim_plus`: the DeiT-T full-validation run supports the core claim, and the DeiT-S full-validation run adds an additional backbone setting.
-- The continuation audit restored the milestone to `core_claim_plus` after the requested reset to `method_runs`.
+- The prior deliverable reported `core_claim_plus`: the DeiT-T full-validation run supports the core claim, and the DeiT-S full-validation run adds an additional backbone setting.
+- The continuation audit found that late ATM layers used the first batch sample's accumulated merge sizes to define the source/destination split for all samples. The implementation now sorts each sample by its own merge sizes. Corrected full ATM scores are pending rerun.
 
 ## Remaining
 
@@ -42,6 +42,7 @@
 - The scheduler-provided absolute log paths in the completion message were not present in this shell, but mirrored logs were available under `jobs/1b94f4ad-664/`.
 - Later job logs were available under `jobs/63800667-bcf/` and `jobs/dbf9f590-7d4/`, and both completed with exit code 0.
 - `scripts/evaluate.sh` works standalone on the saved artifacts and rewrites `scoring/scores.json` with the same reproduced metrics.
+- The current code change affects only ATM outputs; baseline artifacts remain valid, but the ATM full-validation artifacts need to be regenerated before restoring `core_claim_plus`.
 
 ## Deviations from Paper
 
@@ -49,3 +50,4 @@
 - The completed full DeiT-T job used batch size 512 rather than the paper's 1024 to reduce OOM risk. The procedure and ATM computation are unchanged.
 - The completed full DeiT-S job used batch size 256 rather than the paper's 1024 for memory headroom. The procedure and ATM computation are unchanged.
 - The implementation uses timm's DeiT module and official DeiT checkpoints rather than the authors' unreleased code. The ATM computational steps from the paper are implemented directly.
+- The continuation fix preserves the paper's procedure and corrects the late size-distinctive split to be per image, matching the paper's description that token merge sizes are tracked and used for each sample.
