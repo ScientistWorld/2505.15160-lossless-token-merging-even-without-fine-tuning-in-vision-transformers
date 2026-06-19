@@ -1,2 +1,3 @@
 action: done
-notes: "Made scripts/download.sh fetch and materialize ImageNet validation from public gated HF shards instead of relying on shared/local data."
+milestone: core_claim_plus
+notes: "ATM reproduction is complete for full ImageNet-1K DeiT-T and DeiT-S. validate.py --compare passes; scores show near-paper accuracy with about 28-29% estimated FLOPs reduction and evaluator separation checks pass."
