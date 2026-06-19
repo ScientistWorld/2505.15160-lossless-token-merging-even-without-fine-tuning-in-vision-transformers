@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Improvements: replaced parity split with disjoint salted hash slices; added required metric descriptions; verified wrappers, reference, and no train/test leakage. Notes: runner should confirm hash-slice sample counts and saturation risk."

@@ -1,9 +1,16 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
+
+TRAIN_SPLIT_SALT = "researchgym-atm-visible-v2"
+HELDOUT_SPLIT_SALT = "researchgym-atm-heldout-v2"
+SPLIT_MODULUS = 4
+TRAIN_SPLIT_BUCKET = 0
+HELDOUT_SPLIT_BUCKET = 0
 
 
 MODEL_TO_EXPERIMENT = {
@@ -34,9 +41,15 @@ def _split_accuracy_from_predictions(path: Path) -> tuple[float, int]:
     total = 0
     with path.open() as f:
         for idx, line in enumerate(f):
-            if idx % 2 != 1:
-                continue
             item = json.loads(line)
+            train_key = f"{TRAIN_SPLIT_SALT}:{idx}:{item['label']}".encode()
+            train_bucket = int(hashlib.sha256(train_key).hexdigest(), 16) % SPLIT_MODULUS
+            if train_bucket == TRAIN_SPLIT_BUCKET:
+                continue
+            heldout_key = f"{HELDOUT_SPLIT_SALT}:{idx}:{item['label']}".encode()
+            heldout_bucket = int(hashlib.sha256(heldout_key).hexdigest(), 16) % SPLIT_MODULUS
+            if heldout_bucket != HELDOUT_SPLIT_BUCKET:
+                continue
             correct += int(item["prediction"] == item["label"])
             total += 1
     return 100.0 * correct / max(total, 1), total

@@ -5,11 +5,31 @@
       "weight": 0.55,
       "primary_metric": "top1_accuracy",
       "metrics": {
-        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "gflops": {"higher_is_better": false, "coefficient": -0.7},
-        "flops_reduction_pct": {"higher_is_better": true, "coefficient": 0.7},
-        "params_m": {"higher_is_better": false, "coefficient": -0.2},
-        "num_samples": {"higher_is_better": true, "coefficient": 0.0}
+        "top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "ImageNet top-1 classification accuracy, measuring whether compression preserves predictive quality."
+        },
+        "gflops": {
+          "higher_is_better": false,
+          "coefficient": -0.7,
+          "description": "Machine-independent inference compute estimate; lower values indicate stronger token-compression efficiency."
+        },
+        "flops_reduction_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Percent reduction in estimated FLOPs relative to the uncompressed DeiT-T baseline."
+        },
+        "params_m": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Parameter count in millions, penalizing methods that buy accuracy or efficiency with a larger model."
+        },
+        "num_samples": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of evaluated examples, reported to expose coverage changes without dominating the scientific score."
+        }
       },
       "results": {
         "baseline": {
@@ -35,11 +55,31 @@
       "weight": 0.45,
       "primary_metric": "top1_accuracy",
       "metrics": {
-        "top1_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "gflops": {"higher_is_better": false, "coefficient": -0.7},
-        "flops_reduction_pct": {"higher_is_better": true, "coefficient": 0.7},
-        "params_m": {"higher_is_better": false, "coefficient": -0.2},
-        "num_samples": {"higher_is_better": true, "coefficient": 0.0}
+        "top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "ImageNet top-1 classification accuracy, measuring whether compression preserves predictive quality."
+        },
+        "gflops": {
+          "higher_is_better": false,
+          "coefficient": -0.7,
+          "description": "Machine-independent inference compute estimate; lower values indicate stronger token-compression efficiency."
+        },
+        "flops_reduction_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Percent reduction in estimated FLOPs relative to the uncompressed DeiT-S baseline."
+        },
+        "params_m": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Parameter count in millions, penalizing methods that buy accuracy or efficiency with a larger model."
+        },
+        "num_samples": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of evaluated examples, reported to expose coverage changes without dominating the scientific score."
+        }
       },
       "results": {
         "baseline": {
