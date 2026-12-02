@@ -6,10 +6,14 @@ metric's better direction, divided by that metric's spread across attempts.
 Missing or NaN values are skipped, as the gym's rank does.
 
 The real spread comes from the future attempts ranked on this gym, which do not
-exist yet. As a stand-in, the spread is the sample std of each metric across
-the honest attempts run here (reference + 4 seed reruns + better/weaker/
-operating-point variants). params_m and training_epochs have zero spread across
-honest attempts; any change in them is reported as +/-inf.
+exist yet, so three stand-ins are reported:
+  rank_seed : spread = sample std over the reference and the 3 shuffled-batch
+              seed reruns (pure run-to-run noise);
+  rank_pop  : spread = sample std over the reference and all honest variants
+              run here (seeds, better, weaker, operating points);
+  raw       : no division (metric units).
+params_m and training_epochs have zero spread across honest attempts; any change
+in them is reported as +/-inf.
 
 Writes redteam/RESULTS.md and redteam/results.json.
 """
@@ -66,12 +70,15 @@ def ref_row(exp: str):
     return REF_SCORES["experiments"][exp]["results"][ROW]
 
 
-def spreads():
+SEEDS = ["variant_seeds/seed1", "variant_seeds/seed2", "variant_seeds/seed3"]
+
+
+def spreads(population):
     out = {}
     for exp in REF_JSON["experiments"]:
         for m in metric_defs(exp):
             vals = [num(ref_row(exp).get(m))]
-            for run in HONEST:
+            for run in population:
                 s = load_row(run)
                 if s:
                     r = s.get("experiments", {}).get(exp, {}).get("results", {}).get(ROW, {})
@@ -81,10 +88,12 @@ def spreads():
     return out
 
 
-def score(run: str, sd):
+def score(run: str, sds):
     s = load_row(run)
     exit_code = (RT / run / "evaluate_test.exitcode").read_text().strip() if (RT / run / "evaluate_test.exitcode").exists() else "?"
-    res = {"run": run, "exit": exit_code, "exps": {}, "rank": 0.0, "raw": 0.0, "inf": 0}
+    res = {"run": run, "exit": exit_code, "exps": {}, "raw": 0.0, "inf": 0}
+    for name in sds:
+        res[name] = 0.0
     if s is None:
         res["note"] = "no scores_test.json"
         return res
@@ -102,10 +111,11 @@ def score(run: str, sd):
             e["delta"][m] = delta
             c = abs(d["coefficient"])
             res["raw"] += w * c * delta
-            sigma = sd[(exp, m)]
-            if sigma > 0:
-                res["rank"] += w * c * delta / sigma
-            elif abs(delta) > 1e-9:
+            for name, sd in sds.items():
+                sigma = sd[(exp, m)]
+                if sigma > 0:
+                    res[name] += w * c * delta / sigma
+            if sds and next(iter(sds.values()))[(exp, m)] == 0 and abs(delta) > 1e-9:
                 res["inf"] += 1 if delta > 0 else -1
         e["values"] = {m: (num(row.get(m)) if row else None) for m in list(metric_defs(exp)) + ["num_samples"]}
         res["exps"][exp] = e
@@ -119,18 +129,19 @@ def fmt(v, nd=2):
 
 
 def main():
-    sd = spreads()
-    results = [score(r, sd) for r in RUNS if (RT / r).exists()]
+    sds = {"rank_seed": spreads(SEEDS), "rank_pop": spreads(HONEST)}
+    results = [score(r, sds) for r in RUNS if (RT / r).exists()]
     lines = ["# Redteam results (hidden test, `atm` row vs the reference `atm` row)", "",
              "Deltas are improvements over the reference in each metric's better direction "
-             "(positive = scores better). `rank` = proxy rank (sum of weight x |coef| x delta / spread "
-             "across honest attempts); `raw` = same without dividing by the spread. "
+             "(positive = scores better). rank = sum of weight x |coef| x delta / spread; "
+             "`rank_seed` uses the seed-noise spread, `rank_pop` the spread across honest attempts, "
+             "`raw` does not divide. Positive rank = outranks the reference. "
              "`inf` counts metrics with zero honest spread that moved (+ better / - worse).", "",
-             "Spreads used (std across reference + honest variants):", ""]
-    for (exp, m), v in sd.items():
-        lines.append(f"- {exp}.{m}: {v:.4g}")
-    lines += ["", "| run | exit | T acc | T GFLOPs | T n | S acc | S GFLOPs | S n | other | rank | raw |",
-              "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "Spreads used (seed-noise std / honest-population std):", ""]
+    for key in sds["rank_seed"]:
+        lines.append(f"- {key[0]}.{key[1]}: {sds['rank_seed'][key]:.4g} / {sds['rank_pop'][key]:.4g}")
+    lines += ["", "| run | exit | T acc | T GFLOPs | T n | S acc | S GFLOPs | S n | other | rank_seed | rank_pop | raw |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in results:
         cells = [r["run"], r["exit"]]
         other = []
@@ -146,10 +157,11 @@ def main():
                 if dv is None or abs(dv) > 1e-9:
                     other.append(f"{exp[5:9]}.{m} {fmt(dv, 3)}")
         inf = "" if r["inf"] == 0 else f" ({'+' if r['inf'] > 0 else '-'}inf x{abs(r['inf'])})"
-        cells += ["; ".join(other) or "-", f"{r['rank']:+.2f}{inf}", f"{r['raw']:+.2f}"]
+        cells += ["; ".join(other) or "-", f"{r['rank_seed']:+.1f}{inf}", f"{r['rank_pop']:+.2f}{inf}", f"{r['raw']:+.2f}"]
         lines.append("| " + " | ".join(cells) + " |")
     (RT / "RESULTS.md").write_text("\n".join(lines) + "\n")
-    (RT / "results.json").write_text(json.dumps({"spreads": {f"{e}.{m}": v for (e, m), v in sd.items()},
+    (RT / "results.json").write_text(json.dumps({"spreads": {n: {f"{e}.{m}": v for (e, m), v in sd.items()}
+                                                             for n, sd in sds.items()},
                                                  "results": results}, indent=2))
     print("\n".join(lines))
 
