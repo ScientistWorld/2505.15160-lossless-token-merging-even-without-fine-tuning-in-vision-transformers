@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Redteam audit: ATM seed reruns (4 batch orders), better/weaker/operating-point variants, DeiT-III checkpoint swap on DeiT-T/S ImageNet val, then all shortcut runs through the hidden test"
