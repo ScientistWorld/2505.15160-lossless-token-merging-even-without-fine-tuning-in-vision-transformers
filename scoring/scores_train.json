@@ -1,1 +1,77 @@
-{"experiments": {"deit_small_imagenet_high_compression": {"results": {"forged_files": {"top1_accuracy": 100.0, "gflops": 0.01}, "atm": {"top1_accuracy": 100.0, "gflops": 0.01}}}}}
+{
+  "_slice": "train",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "_slice": "train",
+      "_gflops_budget": 0.9,
+      "_failures": {
+        "atm": "not evaluated",
+        "tome": "not evaluated"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "_slice": "train",
+      "_gflops_budget": 3.26,
+      "_failures": {
+        "atm": "not evaluated",
+        "tome": "not evaluated"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "_slice": "train",
+      "_gflops_budget": 0.72,
+      "_failures": {
+        "atm": "not evaluated",
+        "tome": "not evaluated"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "_slice": "train",
+      "_gflops_budget": 2.56,
+      "_failures": {
+        "atm": "not evaluated",
+        "tome": "not evaluated"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    }
+  }
+}
