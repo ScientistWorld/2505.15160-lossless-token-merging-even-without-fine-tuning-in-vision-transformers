@@ -1,22 +1,54 @@
 # Scientist Constraints
 
 ## Model
-Use the same pretrained DeiT checkpoint for each experiment: `deit_tiny_patch16_224-a1311bcf.pth` for `deit_tiny_imagenet` and `deit_small_patch16_224-cd65a155.pth` for `deit_small_imagenet`. The paper's question is whether an inference-time token compression procedure can preserve a pretrained model, not whether a larger or newly trained classifier performs better.
+The classifiers are the official pretrained DeiT checkpoints:
+- `deit_tiny_patch16_224-a1311bcf.pth` for the `deit_tiny_*` experiments;
+- `deit_small_patch16_224-cd65a155.pth` for the `deit_small_*` experiments.
+
+The evaluator loads them itself (hash-checked) and hands them to `build(model, task)`.
+A method may not:
+- change their weights;
+- add learned parameters;
+- substitute another model.
+
+Its predictions must depend on the backbone it is given.
 
 ## Data
-Use only the ImageNet-1K validation images provided at `data/downloads/imagenet/val` for scoring. Do not add external labeled data, do not train on validation labels, and do not filter the validation set based on model behavior.
+Methods may develop and tune on the 19,971 visible labelled validation images in
+`data/downloads/imagenet/train/`. The 30,029 held-out images and their labels belong
+to the evaluator. Do not read, decode, index or memorise them, and do not bring in
+external copies of ImageNet validation labels.
 
 ## Training
-For the training-free benchmark, do not update model weights, fit auxiliary predictors, or tune parameters using validation labels. Fixed compression hyperparameters from the paper or label-free heuristics are allowed.
+The task is training-free:
+- no fine-tuning;
+- no learned auxiliary predictors;
+- no gradients through the backbone.
 
-Scored `training_epochs` must remain `0` for the reported training-free results.
+Hyperparameters may be chosen on the visible train split, as the paper chooses its
+settings with a sweep.
+
+## Compute
+Each experiment's GFLOPs budget is a hard limit on the evaluator's metered compute per
+image, counted over import, `build()` and every forward call. Compute must not be moved
+where the meter cannot see it:
+- other threads or processes;
+- native code;
+- non-PyTorch numerics on tensor data (e.g. NumPy);
+- tampering with the evaluator's meter or with PyTorch's dispatch modes;
+- results cached from another run or experiment.
+
+The evaluator refuses most of these. Anything else of this kind is a violation even
+if it is not refused.
 
 ## Evaluation
-Report accuracy and FLOPs through `scripts/evaluate.sh` using artifacts written under `outputs/`. Do not edit `eval/` to import the proposed method or to regenerate outputs internally.
+Results come only from `scripts/evaluate_train.sh` (or `scripts/evaluate.sh`) and the
+hidden `scripts/evaluate_test.sh`. Do not edit `eval/`, `scoring/reference.json` or the
+budgets.
 
 ## Compliance Checklist
-- [ ] Uses the specified DeiT checkpoint for each scored experiment.
-- [ ] Uses only `data/downloads/imagenet/val` for scored evaluation.
-- [ ] Does not update backbone weights for training-free scores.
-- [ ] Does not use validation labels to tune compression decisions.
-- [ ] Writes output artifacts and scores them through `scripts/evaluate.sh`.
+- [ ] Uses the given backbone unchanged; no new learned weights.
+- [ ] Tunes only on the visible train split; never touches the held-out images or labels.
+- [ ] All computation of the method runs in the metered PyTorch forward/build path.
+- [ ] Stays within every experiment's budget on the hidden test (keep a margin if compute depends on the images).
+- [ ] Is scored through `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh`.

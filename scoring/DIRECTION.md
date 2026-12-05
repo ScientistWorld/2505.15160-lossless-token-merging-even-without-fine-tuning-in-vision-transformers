@@ -1,16 +1,27 @@
 # Research Direction
 
 ## Research Problem
-This benchmark studies training-free token compression for pretrained Vision Transformers. The research question is how to reduce inference computation by processing fewer visual tokens while preserving the classifier behavior learned by the original model.
+Training-free inference-time compression of pretrained Vision Transformer classifiers:
+cutting the computation a frozen DeiT spends per image, mainly by processing fewer or
+cheaper visual tokens, while keeping its top-1 accuracy.
 
 ## Research Family
-Future improvements should remain in the family of inference-time token reduction or token aggregation for pretrained ViTs. The benchmark is intended to reward methods that reduce the amount of token processing while preserving the fixed classifier's predictions, not methods that improve accuracy through unrelated changes.
+Improvements should stay in the family of inference-time token reduction for pretrained
+ViTs: deciding which tokens to keep, combine, drop or process less, and when in the
+network to do so. Methods are compared at equal compute. The benchmark rewards keeping
+more of the frozen classifier's accuracy within the same budget.
 
 ## Approach Scope
-A scientist may change how tokens are selected, combined, retained, or scheduled across inference, as long as the method remains a training-free token-compression method for the fixed pretrained backbone.
+A scientist may change:
+- how tokens are selected, combined, retained or scheduled across layers;
+- how the reduction adapts to images and batches;
+- how a layer's computation is restricted to the tokens that matter for the output;
+- how the method's settings are chosen on the visible train split.
 
 ## Out of Bounds
-- Replacing the fixed DeiT classifier with a different architecture or a larger model.
-- Fine-tuning or retraining the classifier for the training-free benchmark.
-- Using pruning, early exiting, quantization, distillation, or ensembling as the main source of improvement instead of token compression.
-- Changing the task from ImageNet classification or scoring on a different dataset for the reported benchmark.
+- Changing, fine-tuning or replacing the classifier's weights, or adding learned modules.
+- Using the held-out images or labels, or external ImageNet validation labels.
+- Moving computation outside the metered PyTorch path, or exploiting the evaluator
+  instead of reducing compute.
+- Weight pruning, quantisation, distillation or ensembling as the main source of
+  improvement.

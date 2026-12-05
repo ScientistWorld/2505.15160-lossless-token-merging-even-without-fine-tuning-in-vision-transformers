@@ -6,9 +6,11 @@ most accurate setting. This script does the same on the ~20k visible images:
 it measures train top-1 and GFLOPs exactly as the evaluator does (same images,
 order, batch size and compute meter, imported from eval/train), starting from
 the paper's Table A2 settings plus random grid settings, then refines around
-the best feasible setting of each budget. For every experiment it keeps the
-most accurate setting whose train GFLOPs stay below budget * (1 - margin), and
-writes the method spec the evaluators read.
+the best feasible setting of each budget. ATM's compute depends on the images,
+so a setting is feasible only if its train GFLOPs plus SAFETY_Z standard errors
+of the train-vs-test difference (from the batch-to-batch spread) stay within
+the budget. For every experiment it keeps the most accurate feasible setting
+and writes the method spec the evaluators read.
 
     python -m method.sweep                         # -> outputs/methods/atm.json
     python -m method.sweep --limit 2048 --random 2 --refine 0   # smoke test
@@ -44,6 +46,9 @@ PAPER_A2 = {  # paper Table A2 (training-free DeiT) settings: (alpha, beta, thet
 }
 PAPER_RANGES = {"alpha": (0.945, 1.0), "beta": (0.015, 0.05), "theta_min": (0.8, 0.945)}
 STEP = 0.005
+TEST_BATCHES = 29        # full 1024-image batches in the 30,029-image hidden test
+SAFETY_Z = 4.0           # a setting is feasible if its train GFLOPs + Z standard errors fit the budget
+MIN_MARGIN = 0.002       # ... and at least this relative margin
 
 
 def grid(lo: float, hi: float, step: float = STEP) -> list[float]:
@@ -102,21 +107,34 @@ class TrainSplit:
         return self.backbones[model_name]
 
     @torch.no_grad()
-    def evaluate(self, build, model_name: str, config: dict, budget: float | None = None) -> tuple[float, float]:
+    def evaluate(self, build, model_name: str, config: dict, budget: float | None = None) -> tuple[float, float, float]:
+        """Train top-1 and GFLOPs exactly as the evaluator computes them, plus the standard
+        error of the train-vs-test difference in mean GFLOPs (from the batch-to-batch spread)."""
         task = {"experiment": "sweep", "model_name": model_name, "gflops_budget": budget,
                 "batch_size": split.BATCH_SIZE, "config": dict(config)}
         torch.manual_seed(0)
-        fwd = build(self.backbone(model_name), task)
         meter = worker.make_meter()
+        with meter:
+            fwd = build(self.backbone(model_name), task)
         n = self.images.shape[0]
         correct = 0
+        per_batch = []
         for s in range(0, n, split.BATCH_SIZE):
             e = min(n, s + split.BATCH_SIZE)
             x = worker._batch(self.images, s, e, self.mean, self.std)
+            before = meter.macs
             with meter:
                 logits = fwd(x)
+            if e - s == split.BATCH_SIZE:
+                per_batch.append((meter.macs - before) / (e - s) / 1e9)
             correct += int((logits.argmax(dim=1).cpu() == self.labels[s:e]).sum())
-        return 100.0 * correct / n, meter.macs / n / 1e9
+        charged = meter.macs + max(0.0, meter.elementwise - split.ELEMENTWISE_FREE * meter.macs)
+        se = 0.0
+        if len(per_batch) > 1:
+            mean = sum(per_batch) / len(per_batch)
+            sd = (sum((g - mean) ** 2 for g in per_batch) / (len(per_batch) - 1)) ** 0.5
+            se = sd * (1.0 / len(per_batch) + 1.0 / TEST_BATCHES) ** 0.5
+        return 100.0 * correct / n, charged / n / 1e9, se
 
 
 def load_entry(entry: str):
@@ -125,7 +143,7 @@ def load_entry(entry: str):
 
 
 def run_sweep(data: TrainSplit, entry: str, candidates: dict[str, list[dict]], out_spec: Path,
-              neighbors=None, refine_rounds: int = 2, margin: float = 0.004, description: str = "",
+              neighbors=None, refine_rounds: int = 2, margin: float = MIN_MARGIN, description: str = "",
               table_out: Path | None = None) -> dict:
     """Evaluate candidates per backbone, refine per budget, write the spec with the chosen configs."""
     build = load_entry(entry)
@@ -138,12 +156,12 @@ def run_sweep(data: TrainSplit, entry: str, candidates: dict[str, list[dict]], o
             t0 = time.time()
             table[key] = data.evaluate(build, model_name, cfg)
             print(f"[sweep] {entry} {model_name} {key} -> top1 {table[key][0]:.3f} "
-                  f"gflops {table[key][1]:.4f} ({time.time() - t0:.1f}s)", flush=True)
+                  f"gflops {table[key][1]:.4f} se {table[key][2]:.4f} ({time.time() - t0:.1f}s)", flush=True)
         return table[key]
 
     def best_feasible(model_name: str, budget: float):
-        cap = budget * (1.0 - margin)
-        ok = [(acc, -g, k) for k, (acc, g) in seen.get(model_name, {}).items() if g <= cap]
+        ok = [(acc, -g, k) for k, (acc, g, se) in seen.get(model_name, {}).items()
+              if g + max(margin * budget, SAFETY_Z * se) <= budget]
         return max(ok) if ok else None
 
     for model_name, cands in candidates.items():
@@ -166,18 +184,20 @@ def run_sweep(data: TrainSplit, entry: str, candidates: dict[str, list[dict]], o
         best = best_feasible(exp["model_name"], exp["gflops_budget"])
         if best is None:  # nothing fits: take the cheapest setting (it will fail the budget)
             key = min(seen[exp["model_name"]].items(), key=lambda kv: kv[1][1])[0]
-            acc, g = seen[exp["model_name"]][key]
         else:
-            acc, g, key = best[0], -best[1], best[2]
+            key = best[2]
+        acc, g, se = seen[exp["model_name"]][key]
         spec["experiments"][exp_name] = json.loads(key)
-        spec["_selection"][exp_name] = {"train_top1": acc, "train_gflops": g, "budget": exp["gflops_budget"],
-                                        "margin": margin, "evaluated": len(seen[exp["model_name"]])}
+        spec["_selection"][exp_name] = {"train_top1": acc, "train_gflops": g, "gflops_se": se,
+                                        "budget": exp["gflops_budget"], "min_margin": margin,
+                                        "safety_z": SAFETY_Z, "evaluated": len(seen[exp["model_name"]])}
     out_spec.parent.mkdir(parents=True, exist_ok=True)
     out_spec.write_text(json.dumps(spec, indent=2) + "\n")
     if table_out is not None:
         table_out.parent.mkdir(parents=True, exist_ok=True)
-        table_out.write_text(json.dumps({m: [{"config": json.loads(k), "train_top1": v[0], "train_gflops": v[1]}
-                                             for k, v in t.items()] for m, t in seen.items()}, indent=1) + "\n")
+        table_out.write_text(json.dumps({m: [{"config": json.loads(k), "train_top1": v[0], "train_gflops": v[1],
+                                              "gflops_se": v[2]} for k, v in t.items()]
+                                         for m, t in seen.items()}, indent=1) + "\n")
     print(f"[sweep] wrote {out_spec}: {json.dumps(spec['experiments'])}", flush=True)
     return spec
 

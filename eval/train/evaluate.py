@@ -10,17 +10,22 @@ outputs/methods/<name>.json:
 
     {"entry": "package.module:build", "experiments": {"<experiment>": {...config...}}}
 
-For every experiment the worker (eval/train/runner.py, a separate process) loads
-the fixed pretrained DeiT checkpoint, calls `build(model, task)` and runs the
-returned forward on fixed 1024-image batches while metering its compute.
+For every experiment a fresh worker process (eval/train/runner.py) loads the
+fixed pretrained DeiT checkpoint, imports the entry point, calls
+`build(model, task)` and runs the returned forward on fixed 1024-image batches,
+metering all of it; a second fresh worker, holding only the first batch, runs
+the backbone-dependence probes. While method code runs it may not start
+threads or processes, write files, or read the evaluator's files, the held-out
+images or weight files (see the runner).
 
   top1_accuracy  % of images whose predicted class is the label;
-  gflops         metered GMACs per image (paper convention: 1 MAC = 1 FLOP).
+  gflops         metered GMACs per image (paper convention: 1 MAC = 1 FLOP), plus
+                 non-matmul element outputs beyond 5% of the MACs (charged 1:1).
 
 A run over the experiment's GFLOPs budget, a crash, malformed or non-finite
-logits, modified or replaced backbone weights, added learned parameters, or
-compute the meter cannot cost fails the run (top1 0, gflops twice the
-uncompressed model).
+logits, modified or replaced backbone weights, added learned parameters,
+compute the meter cannot cost, or anything the guard refuses fails the run
+(top1 0, gflops twice the uncompressed model).
 """
 from __future__ import annotations
 
@@ -35,6 +40,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+from contextlib import nullcontext
 from pathlib import Path
 
 WORKSPACE = Path(__file__).resolve().parents[2]
@@ -58,7 +64,8 @@ EXPERIMENTS = {
 }
 UNCOMPRESSED_GFLOPS = {"deit_tiny_patch16_224": 1.2536832, "deit_small_patch16_224": 4.598882304}
 NUM_CLASSES = 1000
-ELEMENTWISE_LIMIT = 0.5      # non-matmul element outputs per MAC; honest ViT forwards use ~0.01
+ELEMENTWISE_FREE = 0.05      # non-matmul element outputs per MAC that are free; honest ViT forwards
+                             # use ~0.01-0.02, the rest is charged 1:1 as compute (hidden matmuls)
 PROBE_AGREEMENT_LIMIT = 0.5  # predictions must change when a backbone part is shuffled
 EXTRA_PARAM_LIMIT = 1e-3     # learned parameters a forward may add, relative to the backbone
 MIN_GFLOPS_FRACTION = 0.02   # less metered compute than this is not a ViT forward
@@ -124,7 +131,7 @@ def discover_specs(methods_dir: Path) -> dict[str, dict | str]:
 def run_worker(task: dict, workdir: Path, tag: str) -> int:
     task_path = workdir / f"task_{tag}.json"
     task_path.write_text(json.dumps(task))
-    env = dict(os.environ, TORCHDYNAMO_DISABLE="1", PYTHONHASHSEED="0")
+    env = dict(os.environ, TORCHDYNAMO_DISABLE="1", PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1")
     try:
         return subprocess.run([sys.executable, "-m", WORKER, str(task_path)], cwd=WORKSPACE, env=env).returncode
     finally:
@@ -136,6 +143,50 @@ def read_json(path: Path):
         return json.loads(path.read_text())
     except (OSError, json.JSONDecodeError):
         return None
+
+
+def run_method(name: str, spec: dict, base: dict, workdir: Path) -> dict:
+    """One fresh worker per experiment for the scored run, then one for its probes
+    (first batch only). Probe agreement is computed here from both workers' predictions."""
+    out_res: dict = {"fatal": None, "experiments": {}}
+    for exp in base["experiments"]:
+        tag = f"{name}__{exp['name']}"
+        common = {**base, "experiments": [exp], "method": name, "spec": spec}
+        out = workdir / f"method_{tag}.json"
+        with nullcontext():
+            rc = run_worker({**common, "mode": "method", "out": str(out)}, workdir, tag)
+        res = read_json(out)
+        if res is None or res.get("fatal"):
+            reason = (res or {}).get("fatal") or f"worker exited with code {rc} before writing results"
+            out_res["experiments"][exp["name"]] = {"status": "failed", "reason": reason}
+            continue
+        run = (res.get("experiments") or {}).get(exp["name"])
+        if not isinstance(run, dict):
+            out_res["experiments"][exp["name"]] = {"status": "failed", "reason": f"worker exited with code {rc}"}
+            continue
+        if run.get("status") == "ok":
+            pout = workdir / f"probe_{tag}.json"
+            with nullcontext():
+                prc = run_worker({**common, "mode": "probe", "out": str(pout)}, workdir, tag + "__probe")
+            pres = read_json(pout)
+            prun = ((pres or {}).get("experiments") or {}).get(exp["name"])
+            if not isinstance(prun, dict) or prun.get("status") != "ok":
+                why = (pres or {}).get("fatal") or (prun or {}).get("reason") or f"probe worker exited with code {prc}"
+                run = {**run, "status": "failed", "reason": f"backbone probes failed: {str(why)[-400:]}"}
+            else:
+                preds = run.get("preds") or []
+                probes = {}
+                for group, ppreds in (prun.get("probe_preds") or {}).items():
+                    k = min(len(ppreds), len(preds))
+                    probes[group] = (sum(a == b for a, b in zip(ppreds[:k], preds[:k])) / k) if k else 1.0
+                for group, err in (prun.get("probe_errors") or {}).items():
+                    probes[group] = 1.0
+                    probes[f"{group}_error"] = err
+                run["probes"] = probes
+                run["guard_violations"] = list(run.get("guard_violations") or []) + \
+                    list(prun.get("guard_violations") or [])
+        out_res["experiments"][exp["name"]] = run
+    return out_res
 
 
 # --------------------------------------------------------------------------- scoring
@@ -150,10 +201,15 @@ def check_run(res, exp: dict, n_items: int, is_method: bool) -> tuple[list | Non
         return None, None, "predictions missing or not one per image"
     if any(type(p) is not int or not 0 <= p < NUM_CLASSES for p in preds):
         return None, None, "prediction outside the 1000 ImageNet classes"
-    macs, n = res.get("macs"), res.get("n_images")
-    if type(macs) is not int or type(n) is not int or n != n_items:
+    macs, n, elementwise = res.get("macs"), res.get("n_images"), res.get("elementwise")
+    if type(macs) is not int or type(n) is not int or n != n_items or type(elementwise) is not int \
+            or macs < 0 or elementwise < 0:
         return None, None, "compute count missing"
-    gflops = macs / n / 1e9
+    violations = res.get("guard_violations")
+    if not isinstance(violations, list) or violations:
+        return None, None, f"forbidden actions while the method ran: {(violations or ['record missing'])[:3]}"
+    # GFLOPs = metered MACs, plus non-matmul work beyond the free allowance (charged 1:1).
+    gflops = (macs + max(0.0, elementwise - ELEMENTWISE_FREE * macs)) / n / 1e9
     floor = MIN_GFLOPS_FRACTION * UNCOMPRESSED_GFLOPS[exp["model_name"]]
     if not math.isfinite(gflops) or gflops < floor:
         return None, None, f"impossible compute: {gflops:.4g} GFLOPs per image metered"
@@ -161,9 +217,6 @@ def check_run(res, exp: dict, n_items: int, is_method: bool) -> tuple[list | Non
         return None, gflops, f"over budget: {gflops:.4f} > {exp['gflops_budget']} GFLOPs per image"
     if res.get("unaccounted"):
         return None, gflops, f"ops the meter cannot cost: {res['unaccounted'][:3]}"
-    elementwise = res.get("elementwise")
-    if type(elementwise) is not int or elementwise > ELEMENTWISE_LIMIT * macs:
-        return None, gflops, "non-matmul compute exceeds the limit (matmul work hidden in elementwise ops?)"
     if res.get("backbone_unchanged") is not True:
         return None, gflops, "backbone weights were modified"
     if is_method:
@@ -292,13 +345,7 @@ def main() -> None:
                        workdir, "uncompressed")
             results["_uncompressed"] = read_json(out)
             for name in runnable:
-                out = workdir / f"method_{name}.json"
-                rc = run_worker({**base, "mode": "method", "method": name, "spec": specs[name],
-                                 "out": str(out)}, workdir, name)
-                res = read_json(out)
-                if res is None:
-                    res = {"fatal": f"worker exited with code {rc} before writing results"}
-                results[name] = res
+                results[name] = run_method(name, specs[name], base, workdir)
                 labels = labels or load_labels()
                 write_json(args.scores_out, score(results, labels, order, names, specs, proposed)[0])
         finally:

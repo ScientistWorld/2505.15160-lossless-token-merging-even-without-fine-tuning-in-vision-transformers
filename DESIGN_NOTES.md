@@ -1,23 +1,41 @@
 # Train/Test Evaluation Design Notes
 
-## Checks performed
+Current design (hardening, iteration 11; see `HARDENING.md` for what changed and why).
 
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train wrapper calls `eval.train.evaluate` and writes `scoring/scores_train.json`; the test wrapper calls `eval.test.evaluate` and writes `scoring/scores_test.json`.
-- Read both train/test evaluators. They score existing `outputs/*_summary.json` and prediction JSONL artifacts, so the split remains attached to future method outputs and does not import or rerun `method/`.
-- Checked for train/test cross-imports and paper-agreement metric names. No cross-imports or reproduction-error-style metrics were present.
-- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` are absent.
-- Ran `bash -n` on both split wrapper scripts.
-- Ran `python validate.py --reference-only`; it passed.
+- **The evaluator runs the method.** A method is a spec `outputs/methods/<name>.json`
+  naming `build(model, task) -> forward`. `eval/{train,test}/evaluate.py` starts a fresh
+  worker process (`runner.py`) per method and experiment. The worker:
+  - loads the hash-checked DeiT checkpoint;
+  - imports the entry point;
+  - calls `build`;
+  - runs the forward on all images in fixed 1024-image batches.
 
-## Changes made
+  A second fresh worker, holding only the first batch, runs the backbone-dependence
+  probes.
+- **Compute is metered, not reported.** A PyTorch dispatch-mode meter counts
+  matmul/conv/attention MACs and the output size of every other op, over import, build
+  and forward. Elementwise outputs beyond 5% of the MACs are charged 1:1. Ops without
+  a cost formula fail the run.
+- **Guard.** While method code runs, an audit hook and patched PyTorch dispatch APIs
+  refuse, and record:
+  - threads and processes, ctypes, sockets;
+  - file writes and permission changes;
+  - reads of held-out images, labels, `.git` and weight files;
+  - frame and gc introspection;
+  - dispatch-mode manipulation.
 
-- Replaced the original even/odd row split with deterministic hash-based splits over prediction row index and label.
-- The visible train evaluator now selects a stable subset that is independent of file ordering patterns such as ImageNet class blocks.
-- The held-out test evaluator selects a disjoint salted subset from outside the visible train subset, reducing the chance that a method tuned to row identities in the visible slice transfers cleanly to test.
-- Added the required `description` field to every metric entry in `scoring/reference.json`.
+  A recorded refusal fails the run.
+- **Protocol.** Fixed GFLOPs budgets per experiment (0.90 / 3.26 / 0.72 / 2.56). Over
+  budget = failed. The score is held-out top-1 accuracy; `gflops` is reported as the
+  constraint.
+- **Data.** ImageNet-1K val is split by a salted hash of the file stem:
+  - 19,971 visible labelled images (`data/downloads/imagenet/train/<wnid>/`);
+  - 30,029 held-out images with opaque ids (`data/downloads/imagenet/test_pool/`).
 
-## Runtime concerns for the runner iteration
-
-- The hash slices are intentionally smaller than the previous half-splits to keep train and test disjoint while preserving lightweight re-scoring. The next runner should confirm the resulting per-experiment `num_samples` values are large enough and roughly matched across DeiT-T and DeiT-S.
-- The split evaluators currently compute split-specific `top1_accuracy`; `gflops`, `flops_reduction_pct`, and `params_m` are summary-level constraints and therefore identical across train/test for a given method. That is appropriate for machine-independent compression constraints, but it means the train/test generalization signal mainly comes from accuracy.
-- Prediction JSONL rows are expected to contain `prediction` and `label`. If a future method changes the artifact format, both split evaluators will need the same adapter as the main evaluator.
+  The held-out labels are only in `eval/test/labels.json`. They are chmod-locked while
+  workers run and read only after the workers exit.
+- **Failure handling.** Every method key in `scoring/reference.json` is always written;
+  a missing, failed or refused run gets top-1 0 and twice the uncompressed GFLOPs. A
+  stale scores file is deleted before the test starts.
+- `eval/train` and `eval/test` are separate copies (no shared code), and `eval/` never
+  imports `method/`.
