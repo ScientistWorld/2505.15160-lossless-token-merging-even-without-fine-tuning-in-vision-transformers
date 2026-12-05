@@ -8,18 +8,14 @@
         "top1_accuracy": 72.09697292617136,
         "gflops": 1.2536832
       },
-      "_failures": {
-        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
-        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
-      },
       "results": {
         "atm": {
-          "top1_accuracy": 0.0,
-          "gflops": 2.5073664
+          "top1_accuracy": 71.85720470212128,
+          "gflops": 0.8931979256936962
         },
         "tome": {
-          "top1_accuracy": 0.0,
-          "gflops": 2.5073664
+          "top1_accuracy": 71.30440574111692,
+          "gflops": 0.896063616
         }
       }
     },
@@ -30,18 +26,14 @@
         "top1_accuracy": 79.92607146425122,
         "gflops": 4.598882304
       },
-      "_failures": {
-        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
-        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
-      },
       "results": {
         "atm": {
-          "top1_accuracy": 0.0,
-          "gflops": 9.197764608
+          "top1_accuracy": 79.83948849445537,
+          "gflops": 3.0323522090778914
         },
         "tome": {
-          "top1_accuracy": 0.0,
-          "gflops": 9.197764608
+          "top1_accuracy": 79.42322421659063,
+          "gflops": 3.253412288
         }
       }
     },
@@ -52,18 +44,14 @@
         "top1_accuracy": 72.09697292617136,
         "gflops": 1.2536832
       },
-      "_failures": {
-        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
-        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
-      },
       "results": {
         "atm": {
-          "top1_accuracy": 0.0,
-          "gflops": 2.5073664
+          "top1_accuracy": 70.6483732392021,
+          "gflops": 0.7011044814652503
         },
         "tome": {
-          "top1_accuracy": 0.0,
-          "gflops": 2.5073664
+          "top1_accuracy": 70.125545306204,
+          "gflops": 0.717729408
         }
       }
     },
@@ -74,18 +62,14 @@
         "top1_accuracy": 79.92607146425122,
         "gflops": 4.598882304
       },
-      "_failures": {
-        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
-        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
-      },
       "results": {
         "atm": {
-          "top1_accuracy": 0.0,
-          "gflops": 9.197764608
+          "top1_accuracy": 79.07023210896133,
+          "gflops": 2.5402101171171867
         },
         "tome": {
-          "top1_accuracy": 0.0,
-          "gflops": 9.197764608
+          "top1_accuracy": 78.71724000133204,
+          "gflops": 2.542910464
         }
       }
     }

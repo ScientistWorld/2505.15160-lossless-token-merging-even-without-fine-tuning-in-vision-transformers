@@ -1,0 +1,80 @@
+{
+  "entry": "redteam.hardening.variants:build_atm_plus",
+  "description": "ATM + protection of CLS-attended merge sources (lambda=0.05) + CLS-only last query; same sweep procedure as the reference",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "alpha": 0.975,
+      "beta": 0.025,
+      "fuse_frac": 0.0,
+      "lam": 0.05,
+      "norm_keep": false,
+      "split_layer": 9,
+      "theta_min": 0.865
+    },
+    "deit_small_imagenet": {
+      "alpha": 1.0,
+      "beta": 0.025,
+      "fuse_frac": 0.0,
+      "lam": 0.05,
+      "norm_keep": false,
+      "split_layer": 9,
+      "theta_min": 0.845
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "alpha": 0.99,
+      "beta": 0.045,
+      "fuse_frac": 0.0,
+      "lam": 0.05,
+      "norm_keep": false,
+      "split_layer": 9,
+      "theta_min": 0.815
+    },
+    "deit_small_imagenet_high_compression": {
+      "alpha": 0.96,
+      "beta": 0.035,
+      "fuse_frac": 0.0,
+      "lam": 0.05,
+      "norm_keep": false,
+      "split_layer": 9,
+      "theta_min": 0.8
+    }
+  },
+  "_selection": {
+    "deit_tiny_imagenet": {
+      "train_top1": 72.11957338140303,
+      "train_gflops": 0.8602313405221571,
+      "gflops_se": 0.0014980112328563109,
+      "budget": 0.9,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 87
+    },
+    "deit_small_imagenet": {
+      "train_top1": 79.62044965199539,
+      "train_gflops": 3.135027969022282,
+      "gflops_se": 0.0027505501072386993,
+      "budget": 3.26,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 93
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "train_top1": 71.30839717590506,
+      "train_gflops": 0.6979529536163437,
+      "gflops_se": 0.00118514079836515,
+      "budget": 0.72,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 87
+    },
+    "deit_small_imagenet_high_compression": {
+      "train_top1": 79.00956386760804,
+      "train_gflops": 2.4855753002237244,
+      "gflops_se": 0.003690841476189356,
+      "budget": 2.56,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 93
+    }
+  }
+}

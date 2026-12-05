@@ -1,0 +1,121 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 0.9,
+      "_uncompressed": {
+        "top1_accuracy": 72.09697292617136,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 71.85720470212128,
+          "gflops": 0.8931979256936962
+        },
+        "atm_protect05": {
+          "top1_accuracy": 71.89050584435046,
+          "gflops": 0.8642729636807086
+        },
+        "atm_protect10": {
+          "top1_accuracy": 71.87052515901296,
+          "gflops": 0.8885573037285291
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 3.26,
+      "_uncompressed": {
+        "top1_accuracy": 79.92607146425122,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 79.83948849445537,
+          "gflops": 3.0323522090778914
+        },
+        "atm_protect05": {
+          "top1_accuracy": 79.772886209997,
+          "gflops": 3.1437466931534184
+        },
+        "atm_protect10": {
+          "top1_accuracy": 79.76955609577408,
+          "gflops": 3.203008422377835
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 0.72,
+      "_uncompressed": {
+        "top1_accuracy": 72.09697292617136,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 70.6483732392021,
+          "gflops": 0.7011044814652503
+        },
+        "atm_protect05": {
+          "top1_accuracy": 70.83818974990842,
+          "gflops": 0.7008655680841852
+        },
+        "atm_protect10": {
+          "top1_accuracy": 71.09127843085018,
+          "gflops": 0.7141094241816911
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 2.56,
+      "_uncompressed": {
+        "top1_accuracy": 79.92607146425122,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 79.07023210896133,
+          "gflops": 2.5402101171171867
+        },
+        "atm_protect05": {
+          "top1_accuracy": 79.26337873389058,
+          "gflops": 2.4924560256775785
+        },
+        "atm_protect10": {
+          "top1_accuracy": 79.25671850544474,
+          "gflops": 2.4917958133121982
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    }
+  }
+}

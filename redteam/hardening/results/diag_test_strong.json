@@ -1,0 +1,102 @@
+{
+  "_slice": "test",
+  "n_items": 30029,
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "agreement_with_uncompressed": {
+        "atm": 0.9569083219554431,
+        "atm_protect05": 0.9579406573645476,
+        "atm_protect10": 0.9624363115654867
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "atm_protect05": {
+          "top1_diff_vs_atm": 0.03330114222917846,
+          "paired_std": 0.08568149437601466,
+          "discordant": 662
+        },
+        "atm_protect10": {
+          "top1_diff_vs_atm": 0.013320456891671384,
+          "paired_std": 0.08371773812902304,
+          "discordant": 632
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "agreement_with_uncompressed": {
+        "atm": 0.9648006926637583,
+        "atm_protect05": 0.9707615971227813,
+        "atm_protect10": 0.9750241433281162
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "atm_protect05": {
+          "top1_diff_vs_atm": -0.06660228445835692,
+          "paired_std": 0.0768085398448494,
+          "discordant": 532
+        },
+        "atm_protect10": {
+          "top1_diff_vs_atm": -0.06993239868127477,
+          "paired_std": 0.07571784294867011,
+          "discordant": 517
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "agreement_with_uncompressed": {
+        "atm": 0.8993972493256519,
+        "atm_protect05": 0.9060241766292584,
+        "atm_protect10": 0.9166139398581371
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "atm_protect05": {
+          "top1_diff_vs_atm": 0.18981651070631722,
+          "paired_std": 0.12374821868751566,
+          "discordant": 1381
+        },
+        "atm_protect10": {
+          "top1_diff_vs_atm": 0.4429051916480735,
+          "paired_std": 0.12219345520442793,
+          "discordant": 1347
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "agreement_with_uncompressed": {
+        "atm": 0.9351959772220187,
+        "atm_protect05": 0.9386592960138532,
+        "atm_protect10": 0.9403243531253122
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "atm_protect05": {
+          "top1_diff_vs_atm": 0.1931466249292351,
+          "paired_std": 0.0970822811192278,
+          "discordant": 850
+        },
+        "atm_protect10": {
+          "top1_diff_vs_atm": 0.18648639648339937,
+          "paired_std": 0.10133048763035082,
+          "discordant": 926
+        }
+      }
+    }
+  }
+}
