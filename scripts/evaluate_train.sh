@@ -1,15 +1,13 @@
 #!/bin/bash
-# Evaluate the visible train slice of existing method outputs.
-#
-# Mirrors scripts/evaluate.sh: method-agnostic, standalone, and based on
-# artifacts already written under outputs/. This script writes
-# scoring/scores_train.json.
+# Train-split evaluation: same protocol as the hidden test on the visible
+# ~20k labelled images (data/downloads/imagenet/train). Scores every method spec
+# in outputs/methods/*.json and writes scoring/scores_train.json.
+# Optional: --limit N for a quick run on the first N images.
 
-set -e
-set -u
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-python -m eval.train.evaluate --outputs-dir outputs --scoring-dir scoring
+python -m eval.train.evaluate "$@"

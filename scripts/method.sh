@@ -1,31 +1,15 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method: Adaptive Token Merging (method/atm.py).
 #
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+# ATM is training-free. Its only free parameters are the threshold schedule
+# (alpha, beta, theta_min); like the paper (Appendix D) they are chosen per target
+# FLOPs by a sweep, here on the visible train split under each experiment's budget.
+# Writes the method spec outputs/methods/atm.json, then scores it.
 
-set -e
-set -u
+set -euo pipefail
 
 cd /home/user
 
-MODEL="${MODEL:-deit_tiny_patch16_224}"
-RUN_NAME="${RUN_NAME:-atm_deit_tiny}"
-BATCH_SIZE="${BATCH_SIZE:-128}"
-WORKERS="${WORKERS:-4}"
-MAX_BATCHES_ARG=()
-if [ -n "${MAX_BATCHES:-}" ]; then
-  MAX_BATCHES_ARG=(--max-batches "${MAX_BATCHES}")
-fi
-
-python -m method.atm \
-  --method atm \
-  --model "${MODEL}" \
-  --run-name "${RUN_NAME}" \
-  --batch-size "${BATCH_SIZE}" \
-  --workers "${WORKERS}" \
-  "${MAX_BATCHES_ARG[@]}"
+python -m method.sweep "$@"
 
 bash scripts/evaluate.sh

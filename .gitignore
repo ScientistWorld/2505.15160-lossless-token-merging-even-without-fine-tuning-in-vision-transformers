@@ -68,7 +68,9 @@ docker_*.tar.xz
 # Swarm/worker artifacts
 trajectory/
 .empty_*/
-outputs/
+# method specs are tracked (the evaluators run them); everything else in outputs/ is generated
+outputs/*
+!outputs/methods/
 logs/
 .venv/
 venv/

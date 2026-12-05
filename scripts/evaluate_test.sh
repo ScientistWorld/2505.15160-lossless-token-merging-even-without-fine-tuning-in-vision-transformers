@@ -1,16 +1,16 @@
 #!/bin/bash
-# Evaluate the held-out test slice of existing method outputs.
+# Hidden test. Runs with no arguments and scores every method spec on disk
+# (outputs/methods/*.json, plus every method key listed in scoring/reference.json,
+# which scores as failed if its spec is missing).
 #
-# Mirrors scripts/evaluate.sh: method-agnostic, standalone, and based on
-# artifacts already written under outputs/. When scoring/scores_train.json is
-# present, the test slice scores the same experiment/method entries and writes
-# scoring/scores_test.json.
+# The evaluator runs each method itself on the held-out ImageNet-1K val images
+# (data/downloads/imagenet/test_pool, labels only in eval/test/), meters its
+# compute, recomputes every number and writes scoring/scores_test.json.
 
-set -e
-set -u
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-python -m eval.test.evaluate --outputs-dir outputs --scoring-dir scoring
+python -m eval.test.evaluate

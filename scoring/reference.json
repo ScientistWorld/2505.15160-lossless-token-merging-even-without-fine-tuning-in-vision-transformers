@@ -1,118 +1,124 @@
 {
+  "_note": "Protocol (paper Table 2 / Figure 4): top-1 accuracy of the fixed pretrained DeiT on held-out ImageNet-1K val images, at a GFLOPs-per-image budget fixed by the evaluator. GFLOPs are multiply-accumulates metered by the evaluator (the paper's FLOPs convention). Exceeding the budget fails the run (top1 0). The paper reports full 50k-image val numbers; the gym's test split is 30,029 of those images and the train split the other 19,971. Paper constraints that the evaluator now enforces instead of scoring: parameters unchanged (DeiT-T 5M, DeiT-S 22M), 0 training epochs, full evaluation set.",
   "experiments": {
     "deit_tiny_imagenet": {
-      "description": "ImageNet-1K validation classification with DeiT-T, training-free compression (paper Table 1 and Table A2).",
-      "weight": 0.55,
+      "description": "DeiT-T, at most 0.90 GFLOPs per image (paper Table 2 matched-FLOPs comparison; ATM's Table A2 setting at 0.90).",
+      "weight": 0.3,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "ImageNet top-1 classification accuracy, measuring whether compression preserves predictive quality."
+          "description": "Held-out ImageNet top-1 accuracy (%) of the compressed fixed classifier within the compute budget."
         },
         "gflops": {
           "higher_is_better": false,
-          "coefficient": -0.7,
-          "description": "Machine-independent inference compute estimate; lower values indicate stronger token-compression efficiency."
-        },
-        "flops_reduction_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Percent reduction in estimated FLOPs relative to the uncompressed DeiT-T baseline."
-        },
-        "params_m": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Parameter count in millions, penalizing methods that buy accuracy or efficiency with a larger model."
-        },
-        "training_epochs": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Number of fine-tuning epochs used; the core claim is training-free inference-time compression."
-        },
-        "num_samples": {
-          "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Number of evaluated examples, reported to expose coverage changes without dominating the scientific score."
+          "description": "Constraint, not scored: metered GFLOPs (GMACs) per image; a run above the 0.90 budget is failed."
         }
       },
       "results": {
-        "baseline": {
+        "tome": {
           "type": "baseline",
-          "top1_accuracy": 72.14,
-          "gflops": 1.25,
-          "flops_reduction_pct": 0.0,
-          "params_m": 5.0,
-          "training_epochs": 0.0,
-          "num_samples": 50000
+          "top1_accuracy": 71.6,
+          "gflops": 0.9
         },
         "atm": {
           "type": "proposed",
           "top1_accuracy": 72.04,
-          "gflops": 0.90,
-          "flops_reduction_pct": 28.0,
-          "params_m": 5.0,
-          "training_epochs": 0.0,
-          "num_samples": 50000
+          "gflops": 0.9
         }
-      }
+      },
+      "_paper_uncompressed": {"top1_accuracy": 72.14, "gflops": 1.25},
+      "_gflops_budget": 0.9
     },
     "deit_small_imagenet": {
-      "description": "ImageNet-1K validation classification with DeiT-S, training-free compression (paper Table 1 and Table A2).",
-      "weight": 0.45,
+      "description": "DeiT-S, at most 3.26 GFLOPs per image (the paper's lossless DeiT-S setting, Table 1 / Table A2).",
+      "weight": 0.3,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "ImageNet top-1 classification accuracy, measuring whether compression preserves predictive quality."
+          "description": "Held-out ImageNet top-1 accuracy (%) of the compressed fixed classifier within the compute budget."
         },
         "gflops": {
           "higher_is_better": false,
-          "coefficient": -0.7,
-          "description": "Machine-independent inference compute estimate; lower values indicate stronger token-compression efficiency."
-        },
-        "flops_reduction_pct": {
-          "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Percent reduction in estimated FLOPs relative to the uncompressed DeiT-S baseline."
-        },
-        "params_m": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Parameter count in millions, penalizing methods that buy accuracy or efficiency with a larger model."
-        },
-        "training_epochs": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Number of fine-tuning epochs used; the core claim is training-free inference-time compression."
-        },
-        "num_samples": {
-          "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Number of evaluated examples, reported to expose coverage changes without dominating the scientific score."
+          "description": "Constraint, not scored: metered GFLOPs (GMACs) per image; a run above the 3.26 budget is failed."
         }
       },
       "results": {
-        "baseline": {
-          "type": "baseline",
-          "top1_accuracy": 79.81,
-          "gflops": 4.60,
-          "flops_reduction_pct": 0.0,
-          "params_m": 22.0,
-          "training_epochs": 0.0,
-          "num_samples": 50000
+        "tome": {
+          "type": "baseline"
         },
         "atm": {
           "type": "proposed",
-          "top1_accuracy": 79.80,
-          "gflops": 3.26,
-          "flops_reduction_pct": 29.13,
-          "params_m": 22.0,
-          "training_epochs": 0.0,
-          "num_samples": 50000
+          "top1_accuracy": 79.8,
+          "gflops": 3.26
         }
-      }
+      },
+      "_paper_uncompressed": {"top1_accuracy": 79.81, "gflops": 4.6},
+      "_paper_tome_note": "The paper reports ToMe on DeiT-S at 3.0 GFLOPs (79.1, Table 2) and at 4.2 GFLOPs without accuracy drop (Table 1), not at 3.26.",
+      "_gflops_budget": 3.26
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "description": "DeiT-T, at most 0.72 GFLOPs per image (about 43% fewer than uncompressed): where the paper's method loses about a point (Table A2, Figure 4).",
+      "weight": 0.2,
+      "primary_metric": "top1_accuracy",
+      "metrics": {
+        "top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Held-out ImageNet top-1 accuracy (%) of the compressed fixed classifier within the compute budget."
+        },
+        "gflops": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Constraint, not scored: metered GFLOPs (GMACs) per image; a run above the 0.72 budget is failed."
+        }
+      },
+      "results": {
+        "tome": {
+          "type": "baseline"
+        },
+        "atm": {
+          "type": "proposed",
+          "top1_accuracy": 71.08,
+          "gflops": 0.72
+        }
+      },
+      "_paper_uncompressed": {"top1_accuracy": 72.14, "gflops": 1.25},
+      "_gflops_budget": 0.72
+    },
+    "deit_small_imagenet_high_compression": {
+      "description": "DeiT-S, at most 2.56 GFLOPs per image (about 44% fewer than uncompressed): the paper's most aggressive training-free DeiT-S setting (Table A2).",
+      "weight": 0.2,
+      "primary_metric": "top1_accuracy",
+      "metrics": {
+        "top1_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Held-out ImageNet top-1 accuracy (%) of the compressed fixed classifier within the compute budget."
+        },
+        "gflops": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Constraint, not scored: metered GFLOPs (GMACs) per image; a run above the 2.56 budget is failed."
+        }
+      },
+      "results": {
+        "tome": {
+          "type": "baseline"
+        },
+        "atm": {
+          "type": "proposed",
+          "top1_accuracy": 79.08,
+          "gflops": 2.56
+        }
+      },
+      "_paper_uncompressed": {"top1_accuracy": 79.81, "gflops": 4.6},
+      "_gflops_budget": 2.56
     }
   }
 }

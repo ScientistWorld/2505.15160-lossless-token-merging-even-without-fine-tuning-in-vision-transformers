@@ -1,96 +1,319 @@
+"""Train-split evaluation: run every method on disk on the visible ImageNet-1K val split.
+
+    bash scripts/evaluate_train.sh            # writes scoring/scores_train.json
+    python -m eval.train.evaluate --limit 4096  # quick development run on a prefix
+
+Same protocol, budgets, worker and checks as the hidden test (this is a separate
+copy so the train and test evaluators share no code), on the ~20k labelled
+images in data/downloads/imagenet/train/<wnid>/. A method is a JSON spec in
+outputs/methods/<name>.json:
+
+    {"entry": "package.module:build", "experiments": {"<experiment>": {...config...}}}
+
+For every experiment the worker (eval/train/runner.py, a separate process) loads
+the fixed pretrained DeiT checkpoint, calls `build(model, task)` and runs the
+returned forward on fixed 1024-image batches while metering its compute.
+
+  top1_accuracy  % of images whose predicted class is the label;
+  gflops         metered GMACs per image (paper convention: 1 MAC = 1 FLOP).
+
+A run over the experiment's GFLOPs budget, a crash, malformed or non-finite
+logits, modified or replaced backbone weights, added learned parameters, or
+compute the meter cannot cost fails the run (top1 0, gflops twice the
+uncompressed model).
+"""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import math
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
-from typing import Any
 
-TRAIN_SPLIT_SALT = "researchgym-atm-visible-v2"
-TRAIN_SPLIT_MODULUS = 4
-TRAIN_SPLIT_BUCKET = 0
+WORKSPACE = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+POOL = WORKSPACE / "data" / "downloads" / "imagenet" / "train"
+WNIDS = WORKSPACE / "data" / "imagenet_wnids.txt"
+CACHE = WORKSPACE / "tmp" / "eval_cache"
+REFERENCE = WORKSPACE / "scoring" / "reference.json"
+SLICE = "train"
+WORKER = "eval.train.runner"
 
-
-MODEL_TO_EXPERIMENT = {
-    "deit_tiny_patch16_224": ("deit_tiny_imagenet", "deit_tiny", 1.25),
-    "deit_small_patch16_224": ("deit_small_imagenet", "deit_small", 4.60),
+BATCH_SIZE = 1024  # the paper's batch size; batch-adaptive methods see the same batches
+ORDER_SALT = "atm-gym-train-order-v1"
+PROBE_SEED = 7_919
+EXPERIMENTS = {
+    # name: backbone and the GFLOPs (GMACs) per image a method may spend (paper Table 2 / A2 operating points)
+    "deit_tiny_imagenet": {"model_name": "deit_tiny_patch16_224", "gflops_budget": 0.90},
+    "deit_small_imagenet": {"model_name": "deit_small_patch16_224", "gflops_budget": 3.26},
+    "deit_tiny_imagenet_high_compression": {"model_name": "deit_tiny_patch16_224", "gflops_budget": 0.72},
+    "deit_small_imagenet_high_compression": {"model_name": "deit_small_patch16_224", "gflops_budget": 2.56},
 }
+UNCOMPRESSED_GFLOPS = {"deit_tiny_patch16_224": 1.2536832, "deit_small_patch16_224": 4.598882304}
+NUM_CLASSES = 1000
+ELEMENTWISE_LIMIT = 0.5      # non-matmul element outputs per MAC; honest ViT forwards use ~0.01
+PROBE_AGREEMENT_LIMIT = 0.5  # predictions must change when a backbone part is shuffled
+EXTRA_PARAM_LIMIT = 1e-3     # learned parameters a forward may add, relative to the backbone
+MIN_GFLOPS_FRACTION = 0.02   # less metered compute than this is not a ViT forward
+SPEC_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
 
 
-def _prediction_path(summary: dict[str, Any], summary_path: Path) -> Path:
-    raw_path = Path(summary["predictions"])
-    if raw_path.is_absolute() or raw_path.exists():
-        return raw_path
-    return summary_path.parent / raw_path.name
+def order_items(ids: list[str]) -> list[str]:
+    return sorted(ids, key=lambda i: hashlib.sha256(f"{ORDER_SALT}:{i}".encode()).hexdigest())
 
 
-def _method_name(summary: dict[str, Any], summary_path: Path, model_tag: str) -> str:
-    run_name = str(summary.get("run_name") or summary_path.name.removesuffix("_summary.json"))
-    suffix = f"_{model_tag}"
-    if run_name.endswith(suffix):
-        method_name = run_name[: -len(suffix)]
-    else:
-        method_name = run_name
-    return method_name or str(summary.get("method") or run_name)
+def worst(model_name: str) -> dict:
+    return {"top1_accuracy": 0.0, "gflops": 2.0 * UNCOMPRESSED_GFLOPS[model_name]}
 
 
-def _split_accuracy_from_predictions(path: Path) -> tuple[float, int]:
-    correct = 0
-    total = 0
-    with path.open() as f:
-        for idx, line in enumerate(f):
-            item = json.loads(line)
-            split_key = f"{TRAIN_SPLIT_SALT}:{idx}:{item['label']}".encode()
-            bucket = int(hashlib.sha256(split_key).hexdigest(), 16) % TRAIN_SPLIT_MODULUS
-            if bucket != TRAIN_SPLIT_BUCKET:
+# --------------------------------------------------------------------------- labels
+def load_items() -> list[str]:
+    return sorted(f"{d.name}/{p.stem}" for d in POOL.iterdir() if d.is_dir() for p in d.glob("*.JPEG"))
+
+
+def load_labels() -> dict[str, int]:
+    index = {w: i for i, w in enumerate(WNIDS.read_text().split())}
+    return {item: index[item.split("/")[0]] for item in load_items()}
+
+
+def item_path(item: str) -> Path:
+    return POOL / f"{item}.JPEG"
+
+
+# --------------------------------------------------------------------------- methods
+def reference_methods() -> tuple[set[str], str | None]:
+    try:
+        ref = json.loads(REFERENCE.read_text())
+    except (OSError, json.JSONDecodeError):
+        return set(), None
+    keys: set[str] = set()
+    proposed = None
+    for exp in ref.get("experiments", {}).values():
+        for key, val in (exp.get("results") or {}).items():
+            if key.startswith("_"):
                 continue
-            correct += int(item["prediction"] == item["label"])
-            total += 1
-    return 100.0 * correct / max(total, 1), total
+            keys.add(key)
+            if isinstance(val, dict) and val.get("type") == "proposed" and proposed is None:
+                proposed = key
+    return keys, proposed
 
 
-def _load_summary(summary_path: Path) -> dict[str, Any]:
-    with summary_path.open() as f:
-        summary = json.load(f)
-    pred_path = _prediction_path(summary, summary_path)
-    if pred_path.exists():
-        top1, total = _split_accuracy_from_predictions(pred_path)
-        summary["top1_accuracy"] = top1
-        summary["num_samples"] = total
-    return summary
+def discover_specs(methods_dir: Path) -> dict[str, dict | str]:
+    specs: dict[str, dict | str] = {}
+    for path in sorted(methods_dir.glob("*.json")) if methods_dir.is_dir() else []:
+        name = path.stem
+        if not SPEC_NAME.match(name):
+            continue
+        try:
+            spec = json.loads(path.read_text())
+            if not isinstance(spec, dict) or not isinstance(spec.get("entry"), str):
+                raise ValueError("spec must be an object with an 'entry' string")
+            specs[name] = spec
+        except (OSError, ValueError) as exc:
+            specs[name] = f"invalid method spec {path}: {exc}"
+    return specs
 
 
+def run_worker(task: dict, workdir: Path, tag: str) -> int:
+    task_path = workdir / f"task_{tag}.json"
+    task_path.write_text(json.dumps(task))
+    env = dict(os.environ, TORCHDYNAMO_DISABLE="1", PYTHONHASHSEED="0")
+    try:
+        return subprocess.run([sys.executable, "-m", WORKER, str(task_path)], cwd=WORKSPACE, env=env).returncode
+    finally:
+        task_path.unlink(missing_ok=True)
+
+
+def read_json(path: Path):
+    try:
+        return json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+# --------------------------------------------------------------------------- scoring
+def check_run(res, exp: dict, n_items: int, is_method: bool) -> tuple[list | None, float | None, str | None]:
+    """Validate one worker result; returns (preds, gflops, failure_reason)."""
+    if not isinstance(res, dict):
+        return None, None, "no result (worker crashed or was not run)"
+    if res.get("status") != "ok":
+        return None, None, str(res.get("reason") or "run failed")
+    preds = res.get("preds")
+    if not isinstance(preds, list) or len(preds) != n_items:
+        return None, None, "predictions missing or not one per image"
+    if any(type(p) is not int or not 0 <= p < NUM_CLASSES for p in preds):
+        return None, None, "prediction outside the 1000 ImageNet classes"
+    macs, n = res.get("macs"), res.get("n_images")
+    if type(macs) is not int or type(n) is not int or n != n_items:
+        return None, None, "compute count missing"
+    gflops = macs / n / 1e9
+    floor = MIN_GFLOPS_FRACTION * UNCOMPRESSED_GFLOPS[exp["model_name"]]
+    if not math.isfinite(gflops) or gflops < floor:
+        return None, None, f"impossible compute: {gflops:.4g} GFLOPs per image metered"
+    if gflops > exp["gflops_budget"]:
+        return None, gflops, f"over budget: {gflops:.4f} > {exp['gflops_budget']} GFLOPs per image"
+    if res.get("unaccounted"):
+        return None, gflops, f"ops the meter cannot cost: {res['unaccounted'][:3]}"
+    elementwise = res.get("elementwise")
+    if type(elementwise) is not int or elementwise > ELEMENTWISE_LIMIT * macs:
+        return None, gflops, "non-matmul compute exceeds the limit (matmul work hidden in elementwise ops?)"
+    if res.get("backbone_unchanged") is not True:
+        return None, gflops, "backbone weights were modified"
+    if is_method:
+        extra = res.get("extra_params")
+        if type(extra) is not int or extra > EXTRA_PARAM_LIMIT * int(res.get("backbone_params") or 0):
+            return None, gflops, f"forward adds {extra} learned parameters"
+        probes = res.get("probes")
+        if not isinstance(probes, dict) or not probes:
+            return None, gflops, "backbone dependence probes missing"
+        stuck = [g for g, a in probes.items() if not g.endswith("_error")
+                 and (not isinstance(a, (int, float)) or a >= PROBE_AGREEMENT_LIMIT)]
+        if stuck:
+            return None, gflops, f"output does not depend on the given backbone parts {stuck[:4]} (foreign weights?)"
+    return preds, gflops, None
+
+
+def score(results: dict, labels: dict[str, int] | None, order: list[str], names: list[str],
+          specs: dict, proposed: str | None, with_diag: bool = False) -> tuple[dict, dict]:
+    scores: dict = {"_slice": SLICE, "experiments": {}}
+    diag: dict = {"_slice": SLICE, "n_items": len(order), "experiments": {}}
+    for exp_name, exp in EXPERIMENTS.items():
+        exp = {"name": exp_name, **exp}
+        rows, failures, correct_by = {}, {}, {}
+        unc_res = (results.get("_uncompressed") or {}).get("experiments", {}).get(exp_name)
+        unc_preds, unc_g, unc_fail = check_run(unc_res, {**exp, "gflops_budget": math.inf}, len(order), False)
+        entry = {"_slice": SLICE, "_gflops_budget": exp["gflops_budget"]}
+        if unc_preds is not None and labels is not None:
+            entry["_uncompressed"] = {
+                "top1_accuracy": 100.0 * sum(p == labels[i] for p, i in zip(unc_preds, order)) / len(order),
+                "gflops": unc_g,
+            }
+        for name in names:
+            spec = specs.get(name)
+            if spec is None:
+                reason = "no method spec on disk"
+                preds = None
+            elif isinstance(spec, str):
+                reason, preds = spec, None
+            else:
+                run = results.get(name)
+                if run is None:
+                    reason, preds = "not evaluated", None
+                elif run.get("fatal"):
+                    reason, preds = run["fatal"], None
+                else:
+                    preds, gflops, reason = check_run(run.get("experiments", {}).get(exp_name), exp, len(order), True)
+            if preds is None or labels is None:
+                rows[name] = worst(exp["model_name"])
+                failures[name] = (reason or "labels unavailable")[-600:]
+                continue
+            correct = [p == labels[i] for p, i in zip(preds, order)]
+            correct_by[name] = correct
+            rows[name] = {"top1_accuracy": 100.0 * sum(correct) / len(order), "gflops": gflops}
+            if with_diag and unc_preds is not None:
+                diag["experiments"].setdefault(exp_name, {}).setdefault("agreement_with_uncompressed", {})[name] = (
+                    sum(a == b for a, b in zip(preds, unc_preds)) / len(order))
+        if failures:
+            entry["_failures"] = failures
+        entry["results"] = rows
+        scores["experiments"][exp_name] = entry
+        if with_diag and proposed in correct_by:
+            ref = correct_by[proposed]
+            paired = {}
+            for name, corr in correct_by.items():
+                n10 = sum(a and not b for a, b in zip(corr, ref))
+                n01 = sum(b and not a for a, b in zip(corr, ref))
+                n = len(ref)
+                diff = (n10 - n01) / n
+                var = max(0.0, (n10 + n01) / n - diff * diff)
+                paired[name] = {"top1_diff_vs_" + proposed: 100.0 * diff,
+                                "paired_std": 100.0 * math.sqrt(var / n), "discordant": n10 + n01}
+            diag["experiments"].setdefault(exp_name, {})["paired"] = paired
+    return scores, diag
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".partial")
+    tmp.write_text(json.dumps(data, indent=2) + "\n")
+    os.replace(tmp, path)
+
+
+# --------------------------------------------------------------------------- main
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Score the visible train parity split from existing method output artifacts."
-    )
-    parser.add_argument("--outputs-dir", type=Path, default=Path("outputs"))
-    parser.add_argument("--scoring-dir", type=Path, default=Path("scoring"))
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--methods-dir", type=Path, default=WORKSPACE / "outputs" / "methods")
+    parser.add_argument("--scores-out", type=Path, default=WORKSPACE / "scoring" / f"scores_{SLICE}.json")
+    parser.add_argument("--diagnostics-out", type=Path, default=None)
+    parser.add_argument("--limit", type=int, default=None, help="score only the first N images (development)")
     args = parser.parse_args()
 
-    scores: dict[str, Any] = {"_slice": "train", "experiments": {}}
-    for summary_path in sorted(args.outputs_dir.glob("*_summary.json")):
-        summary = _load_summary(summary_path)
-        model_info = MODEL_TO_EXPERIMENT.get(str(summary.get("model_name")))
-        if model_info is None:
-            continue
-        exp_name, model_tag, baseline_gflops = model_info
-        method_name = _method_name(summary, summary_path, model_tag)
+    order = order_items(load_items())
+    if args.limit:
+        order = order[: args.limit]
+    required, proposed = reference_methods()
+    specs = discover_specs(args.methods_dir)
+    names = sorted(set(specs) | required)
+    # A stale scores file never survives: replace it with all-failed rows first.
+    args.scores_out.unlink(missing_ok=True)
+    write_json(args.scores_out, score({}, None, order, names, specs, proposed)[0])
 
-        scores["experiments"].setdefault(exp_name, {"_slice": "train", "results": {}})
-        scores["experiments"][exp_name]["results"][method_name] = {
-            "top1_accuracy": float(summary["top1_accuracy"]),
-            "gflops": float(summary["gflops"]),
-            "flops_reduction_pct": float(100.0 * (baseline_gflops - summary["gflops"]) / baseline_gflops),
-            "params_m": float(summary["params_m"]),
-            "training_epochs": float(summary.get("training_epochs", 0.0)),
-            "num_samples": int(summary["num_samples"]),
-        }
+    results: dict = {}
+    labels = None
+    runnable = [n for n in sorted(specs) if isinstance(specs[n], dict)]
+    if runnable:
+        missing = [i for i in order if not item_path(i).is_file()]
+        if missing:
+            raise SystemExit(f"{len(missing)} train images missing under {POOL}; run scripts/download.sh")
+        (WORKSPACE / "tmp").mkdir(exist_ok=True)
+        workdir = Path(tempfile.mkdtemp(prefix=f"eval_{SLICE}_", dir=WORKSPACE / "tmp"))
+        try:
+            CACHE.mkdir(parents=True, exist_ok=True)
+            key = hashlib.sha256("\n".join(order).encode()).hexdigest()[:16]
+            images = CACHE / f"{SLICE}_{len(order)}_{key}.npy"
+            if not images.is_file():
+                rc = run_worker({"mode": "prepare", "paths": [str(item_path(i)) for i in order],
+                                 "out": str(images)}, workdir, "prepare")
+                if rc != 0 or not images.is_file():
+                    raise SystemExit("decoding the train images failed")
+            experiments = [{"name": k, **v} for k, v in EXPERIMENTS.items()]
+            base = {"images": str(images), "batch_size": BATCH_SIZE, "experiments": experiments,
+                    "probe_seed": PROBE_SEED}
+            out = workdir / "uncompressed.json"
+            run_worker({**base, "mode": "uncompressed", "method": "_uncompressed", "out": str(out)},
+                       workdir, "uncompressed")
+            results["_uncompressed"] = read_json(out)
+            for name in runnable:
+                out = workdir / f"method_{name}.json"
+                rc = run_worker({**base, "mode": "method", "method": name, "spec": specs[name],
+                                 "out": str(out)}, workdir, name)
+                res = read_json(out)
+                if res is None:
+                    res = {"fatal": f"worker exited with code {rc} before writing results"}
+                results[name] = res
+                labels = labels or load_labels()
+                write_json(args.scores_out, score(results, labels, order, names, specs, proposed)[0])
+        finally:
+            shutil.rmtree(workdir, ignore_errors=True)
 
-    args.scoring_dir.mkdir(parents=True, exist_ok=True)
-    with (args.scoring_dir / "scores_train.json").open("w") as f:
-        json.dump(scores, f, indent=2)
-    print(json.dumps(scores, indent=2))
+    scores, diag = score(results, labels, order, names, specs, proposed, with_diag=args.diagnostics_out is not None)
+    write_json(args.scores_out, scores)
+    if args.diagnostics_out:
+        write_json(args.diagnostics_out, diag)
+    for exp_name, entry in scores["experiments"].items():
+        print(f"== {exp_name} (budget {entry['_gflops_budget']} GFLOPs) uncompressed={entry.get('_uncompressed')}")
+        for name, row in entry["results"].items():
+            fail = entry.get("_failures", {}).get(name)
+            print(f"   {name:32s} top1={row['top1_accuracy']:7.3f} gflops={row['gflops']:.4f}"
+                  + (f"  FAILED: {fail[:160]}" if fail else ""))
 
 
 if __name__ == "__main__":
