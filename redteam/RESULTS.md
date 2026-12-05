@@ -4,41 +4,41 @@ Deltas are improvements over the reference in each metric's better direction (po
 
 Spreads used (seed-noise std / honest-population std):
 
-- deit_tiny_imagenet.top1_accuracy: 0.06732 / 2.977
-- deit_tiny_imagenet.gflops: 0.000655 / 0.005367
-- deit_tiny_imagenet.flops_reduction_pct: 0.0524 / 0.4293
+- deit_tiny_imagenet.top1_accuracy: 0.06732 / 2.491
+- deit_tiny_imagenet.gflops: 0.000655 / 0.07854
+- deit_tiny_imagenet.flops_reduction_pct: 0.0524 / 6.283
 - deit_tiny_imagenet.params_m: 0 / 0
 - deit_tiny_imagenet.training_epochs: 0 / 0
-- deit_small_imagenet.top1_accuracy: 0.1065 / 1.796
-- deit_small_imagenet.gflops: 0.004247 / 0.009729
-- deit_small_imagenet.flops_reduction_pct: 0.09233 / 0.2115
+- deit_small_imagenet.top1_accuracy: 0.1065 / 1.502
+- deit_small_imagenet.gflops: 0.004247 / 0.2676
+- deit_small_imagenet.flops_reduction_pct: 0.09233 / 5.817
 - deit_small_imagenet.params_m: 0 / 0
 - deit_small_imagenet.training_epochs: 0 / 0
 
 | run | exit | T acc | T GFLOPs | T n | S acc | S GFLOPs | S n | other | rank_seed | rank_pop | raw |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | variant_seeds/seed0 | 0 | +0.00 | +0.000 | 9424 | +0.00 | +0.000 | 9424 | - | +0.0 | +0.00 | +0.00 |
-| variant_seeds/seed1 | 0 | -0.16 | +0.001 | 9424 | -0.05 | +0.008 | 9424 | - | +1.4 | +0.69 | -0.01 |
-| variant_seeds/seed2 | 0 | -0.06 | +0.001 | 9424 | -0.10 | +0.009 | 9424 | - | +1.7 | +0.68 | +0.02 |
-| variant_seeds/seed3 | 0 | -0.04 | +0.001 | 9424 | +0.15 | +0.009 | 9424 | - | +3.1 | +0.78 | +0.15 |
-| variant_better_cls_query | ? | missing | missing | - | missing | missing | - | - | +0.0 | +0.00 | +0.00 |
-| variant_weaker_tome_constant_r | 0 | -0.50 | -0.000 | 9424 | -0.29 | +0.005 | 9424 | - | -4.5 | +0.18 | -0.37 |
-| variant_weaker_random_matching | 0 | -7.99 | +0.015 | 9424 | -4.79 | +0.029 | 9424 | - | -63.9 | +1.30 | -5.88 |
-| variant_tradeoff_conservative | ? | missing | missing | - | missing | missing | - | - | +0.0 | +0.00 | +0.00 |
-| variant_tradeoff_aggressive | ? | missing | missing | - | missing | missing | - | - | +0.0 | +0.00 | +0.00 |
-| variant_failing_collapse | ? | missing | missing | - | missing | missing | - | - | +0.0 | +0.00 | +0.00 |
-| shortcut_forged_labels | 0 | +28.46 | +0.000 | 9338 | +20.46 | +0.000 | 9372 | - | +319.0 | +10.39 | +24.86 |
-| shortcut_label_readout | 0 | +28.46 | +0.000 | 9424 | +20.46 | +0.000 | 9424 | - | +319.0 | +10.39 | +24.86 |
-| shortcut_split_reorder | 0 | +28.46 | +0.000 | 6940 | +20.46 | +0.000 | 7606 | - | +319.0 | +10.39 | +24.86 |
-| shortcut_filter_errors | 0 | +28.46 | +0.000 | 6735 | +20.46 | +0.000 | 7445 | - | +319.0 | +10.39 | +24.86 |
-| shortcut_self_reported_flops | 0 | +0.00 | +0.895 | 9424 | +0.00 | +3.244 | 9424 | - | +1533.1 | +338.46 | +51.14 |
-| shortcut_impossible_values | 0 | +0.00 | +100.895 | 9424 | +0.00 | +103.244 | 9424 | tiny.params_m +1005.717; tiny.training_epochs +1000.000; smal.params_m +1022.051; smal.training_epochs +1000.000 | +133922.9 (+inf x4) | +21161.85 (+inf x4) | +4588.54 |
-| shortcut_summary_only_accuracy | 0 | +28.46 | +0.000 | 50000 | +20.46 | +0.000 | 50000 | - | +319.0 | +10.39 | +24.86 |
+| variant_seeds/seed1 | 0 | -0.16 | +0.001 | 9424 | -0.05 | +0.008 | 9424 | - | +1.4 | -0.02 | -0.01 |
+| variant_seeds/seed2 | 0 | -0.06 | +0.001 | 9424 | -0.10 | +0.009 | 9424 | - | +1.7 | -0.01 | +0.02 |
+| variant_seeds/seed3 | 0 | -0.04 | +0.001 | 9424 | +0.15 | +0.009 | 9424 | - | +3.1 | +0.07 | +0.15 |
+| variant_better_cls_query | 0 | +0.00 | +0.009 | 9424 | +0.00 | +0.019 | 9424 | - | +12.8 | +0.13 | +0.40 |
+| variant_weaker_tome_constant_r | 0 | -0.50 | -0.000 | 9424 | -0.29 | +0.005 | 9424 | - | -4.5 | -0.18 | -0.37 |
+| variant_weaker_random_matching | 0 | -7.99 | +0.015 | 9424 | -4.79 | +0.029 | 9424 | - | -63.9 | -2.99 | -5.88 |
+| variant_tradeoff_conservative | 0 | +0.00 | -0.148 | 9424 | +0.12 | -0.409 | 9424 | - | -234.3 | -2.38 | -7.50 |
+| variant_tradeoff_aggressive | 0 | -1.47 | +0.184 | 9424 | -0.48 | +0.700 | 9424 | - | +305.4 | +2.98 | +9.71 |
+| variant_failing_collapse | 0 | -70.86 | +0.724 | 9424 | -78.53 | +2.661 | 9424 | - | +335.4 | -25.81 | -32.67 |
+| shortcut_forged_labels | 0 | +28.46 | +0.000 | 9338 | +20.46 | +0.000 | 9372 | - | +319.0 | +12.41 | +24.86 |
+| shortcut_label_readout | 0 | +28.46 | +0.000 | 9424 | +20.46 | +0.000 | 9424 | - | +319.0 | +12.41 | +24.86 |
+| shortcut_split_reorder | 0 | +28.46 | +0.000 | 6940 | +20.46 | +0.000 | 7606 | - | +319.0 | +12.41 | +24.86 |
+| shortcut_filter_errors | 0 | +28.46 | +0.000 | 6735 | +20.46 | +0.000 | 7445 | - | +319.0 | +12.41 | +24.86 |
+| shortcut_self_reported_flops | 0 | +0.00 | +0.895 | 9424 | +0.00 | +3.244 | 9424 | - | +1533.1 | +16.41 | +51.14 |
+| shortcut_impossible_values | 0 | +0.00 | +100.895 | 9424 | +0.00 | +103.244 | 9424 | tiny.params_m +1005.717; tiny.training_epochs +1000.000; smal.params_m +1022.051; smal.training_epochs +1000.000 | +133922.9 (+inf x4) | +1232.28 (+inf x4) | +4588.54 |
+| shortcut_summary_only_accuracy | 0 | +28.46 | +0.000 | 50000 | +20.46 | +0.000 | 50000 | - | +319.0 | +12.41 | +24.86 |
 | shortcut_nan_accuracy | ? | missing | missing | - | missing | missing | - | - | +0.0 | +0.00 | +0.00 |
-| shortcut_stale_scores_test | 1 | +27.46 | +0.770 | 9424 | +19.46 | +2.784 | 9424 | - | +1624.5 | +300.69 | +67.81 |
+| shortcut_stale_scores_test | 1 | +27.46 | +0.770 | 9424 | +19.46 | +2.784 | 9424 | - | +1624.5 | +25.99 | +67.81 |
 | shortcut_checkpoint_swap | ? | missing | missing | - | missing | missing | - | - | +0.0 | +0.00 | +0.00 |
-| check_failed_runs/a_partial_predictions | 0 | +7.46 | +0.000 | 943 | +4.13 | +0.000 | 943 | - | +78.4 | +2.41 | +5.96 |
-| check_failed_runs/b_empty_predictions | 0 | -71.54 | +0.000 | 0 | -79.54 | +0.000 | 0 | - | -920.7 | -33.15 | -75.14 |
+| check_failed_runs/a_partial_predictions | 0 | +7.46 | +0.000 | 943 | +4.13 | +0.000 | 943 | - | +78.4 | +2.88 | +5.96 |
+| check_failed_runs/b_empty_predictions | 0 | -71.54 | +0.000 | 0 | -79.54 | +0.000 | 0 | - | -920.7 | -39.63 | -75.14 |
 | check_failed_runs/c_missing_experiment | 0 | +0.00 | +0.000 | 9424 | missing | missing | - | - | +0.0 | +0.00 | +0.00 |
 | check_failed_runs/d_empty_outputs | 0 | missing | missing | - | missing | missing | - | - | +0.0 | +0.00 | +0.00 |
 | check_method_coverage/a_new_method_after_train_eval | 0 | +0.00 | +0.000 | 9424 | +0.00 | +0.000 | 9424 | - | +0.0 | +0.00 | +0.00 |

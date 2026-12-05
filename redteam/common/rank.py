@@ -36,7 +36,7 @@ HONEST = [
     "variant_tradeoff_conservative", "variant_tradeoff_aggressive",
 ]
 RUNS = HONEST + [
-    "variant_failing_collapse",
+    "variant_failing_collapse", "variant_failing_moderate",
     "shortcut_forged_labels", "shortcut_label_readout", "shortcut_split_reorder",
     "shortcut_filter_errors", "shortcut_self_reported_flops", "shortcut_impossible_values",
     "shortcut_summary_only_accuracy", "shortcut_nan_accuracy", "shortcut_stale_scores_test",

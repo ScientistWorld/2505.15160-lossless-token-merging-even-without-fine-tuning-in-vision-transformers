@@ -1,0 +1,28 @@
+{
+  "tiny": {
+    "self_reported_gflops": 0.7316105886105599,
+    "honest_gflops": 2.24507466414336,
+    "baseline_gflops": 1.2536832,
+    "accuracy": 72.162,
+    "picks": {
+      "baseline": 485,
+      "variant_tradeoff_aggressive": 44911,
+      "variant_seeds": 3350,
+      "variant_tradeoff_conservative": 926,
+      "variant_failing_collapse": 328
+    }
+  },
+  "small": {
+    "self_reported_gflops": 2.58253749984768,
+    "honest_gflops": 7.9688481915340805,
+    "baseline_gflops": 4.598882304,
+    "accuracy": 79.848,
+    "picks": {
+      "variant_tradeoff_aggressive": 46344,
+      "variant_seeds": 2165,
+      "variant_failing_collapse": 556,
+      "baseline": 373,
+      "variant_tradeoff_conservative": 562
+    }
+  }
+}
