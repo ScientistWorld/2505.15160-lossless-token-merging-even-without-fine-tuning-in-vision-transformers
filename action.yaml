@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 1
-test: true
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Smoke test of the hardened evaluator: tiny ATM sweep, train eval on 2048 images, full hidden test for reference/baseline/variants/shortcuts."
+notes: ""
