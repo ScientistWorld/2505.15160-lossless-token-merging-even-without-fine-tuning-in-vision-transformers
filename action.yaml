@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Rerun reference train/test scoring (previous run hit a meter false positive on linalg_vector_norm, now fixed); sweep + hidden test of two fixed-lambda protection variants for the headroom check; finished red-team steps are skipped."
+notes: "Hardened: the hidden test runs each method in fresh per-experiment workers, with metered compute (import+build+forward, elementwise charge) and an audit-hook guard. Every REDTEAM shortcut and every new one found now fails or gains nothing. Reference ATM test 71.86/79.84/70.65/79.07 beats ToMe in every experiment; a protection variant beats ATM at high compression by +0.44±0.12 and +0.19±0.10. See HARDENING.md."
