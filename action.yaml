@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening check: guard self-check; reference ATM sweep + train/test scores (atm, tome); red-team variant sweeps and all variants/shortcuts through the hardened hidden test; new shortcuts through the pre-fix evaluator; empty-methods check."
+notes: "Resubmit after worker node loss (resumable): reference train/test scores (atm, tome); red-team variant sweeps and all variants/shortcuts through the hardened hidden test in 3 groups; new shortcuts through the pre-fix evaluator; empty-methods check."
