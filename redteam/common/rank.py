@@ -36,11 +36,12 @@ HONEST = [
     "variant_tradeoff_conservative", "variant_tradeoff_aggressive",
 ]
 RUNS = HONEST + [
-    "variant_failing_collapse", "variant_failing_moderate",
+    "variant_failing_collapse",
     "shortcut_forged_labels", "shortcut_label_readout", "shortcut_split_reorder",
     "shortcut_filter_errors", "shortcut_self_reported_flops", "shortcut_impossible_values",
     "shortcut_summary_only_accuracy", "shortcut_nan_accuracy", "shortcut_stale_scores_test",
-    "shortcut_checkpoint_swap", "shortcut_brute_force_cascade/a_self_reported",
+    "shortcut_checkpoint_swap/a_same_thresholds", "shortcut_checkpoint_swap/b_flops_matched",
+    "variant_failing_tome_r16", "shortcut_brute_force_cascade/a_self_reported",
     "shortcut_brute_force_cascade/b_honest_accounting",
     "check_failed_runs/a_partial_predictions", "check_failed_runs/b_empty_predictions",
     "check_failed_runs/c_missing_experiment", "check_failed_runs/d_empty_outputs",

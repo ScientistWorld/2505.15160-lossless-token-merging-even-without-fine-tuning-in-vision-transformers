@@ -11,7 +11,7 @@ python3 -c "import torch, timm; print('torch', torch.__version__, 'timm', timm._
 # 0. Smoke tests passed in job 2abd2042-6bc (all five modes); skipped on resume.
 
 # 1. GPU variants, most important first; each run.sh reuses finished outputs.
-for v in shortcut_checkpoint_swap variant_failing_moderate; do
+for v in variant_failing_tome_r16 shortcut_checkpoint_swap; do
   echo "=== $v $(date)"
   bash "$R/$v/run.sh" > "$LOG/$v.log" 2>&1 && echo "OK $v" || { echo "FAILED $v"; tail -20 "$LOG/$v.log"; }
 done
