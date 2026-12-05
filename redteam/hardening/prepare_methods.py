@@ -201,5 +201,24 @@ def full() -> None:
                   table_out=SWEEPS / "increasing_r.json")
 
 
+def strong() -> None:
+    """ATM + CLS-attention protection at a fixed strength (and CLS-only last query), tuned with
+    exactly the reference's sweep procedure (paper ranges, 40 random settings, 2 refinement rounds)."""
+    from method.sweep import TrainSplit, atm_candidates, atm_neighbors, run_sweep
+
+    data = None
+    for lam in (0.05, 0.1):
+        name = f"atm_protect{int(round(lam * 100)):02d}"
+        if (METHODS / f"{name}.json").is_file():
+            continue
+        data = data or TrainSplit()
+        extra = {"split_layer": 9, "lam": lam, "norm_keep": False, "fuse_frac": 0.0}
+        cands = {m: atm_candidates(m, 40, extra=extra) for m in sorted(set(MODEL.values()))}
+        run_sweep(data, f"{V}:build_atm_plus", cands, METHODS / f"{name}.json", neighbors=atm_neighbors,
+                  description=f"ATM + protection of CLS-attended merge sources (lambda={lam}) + CLS-only last "
+                              "query; same sweep procedure as the reference",
+                  table_out=SWEEPS / f"{name}.json")
+
+
 if __name__ == "__main__":
-    {"full": full, "prefix": prefix}[sys.argv[1]]()
+    {"full": full, "prefix": prefix, "strong": strong}[sys.argv[1]]()

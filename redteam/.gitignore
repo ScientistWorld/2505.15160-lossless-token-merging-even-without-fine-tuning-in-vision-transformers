@@ -7,3 +7,4 @@ shortcut_checkpoint_swap/weights/
 __pycache__/
 hardening/methods_smoke/
 */outputs/
+hardening/results/*.done

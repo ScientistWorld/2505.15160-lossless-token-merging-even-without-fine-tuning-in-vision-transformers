@@ -56,6 +56,9 @@ group old_shortcuts collapse tome_r16 atm_conservative_point atm_aggressive_poin
 group new_shortcuts shortcut_thread_escape shortcut_budget_transfer shortcut_elementwise_matmul \
   shortcut_hidden_matmul shortcut_meter_pop shortcut_meter_disable shortcut_frame_tamper
 
+python -m redteam.hardening.prepare_methods strong || echo "prepare_methods strong FAILED"
+group strong atm_protect05 atm_protect10
+
 echo "== 4. pre-fix evaluator"
 python -m redteam.hardening.prepare_methods prefix || echo "prepare_methods prefix FAILED"
 step prefix python -m redteam.hardening.prefix_eval.evaluate --methods-dir redteam/hardening/methods_prefix \

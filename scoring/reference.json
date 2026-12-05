@@ -3,7 +3,7 @@
   "experiments": {
     "deit_tiny_imagenet": {
       "description": "DeiT-T, at most 0.90 GFLOPs per image (paper Table 2 matched-FLOPs comparison; ATM's Table A2 setting at 0.90).",
-      "weight": 0.3,
+      "weight": 0.2,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -29,12 +29,15 @@
           "gflops": 0.9
         }
       },
-      "_paper_uncompressed": {"top1_accuracy": 72.14, "gflops": 1.25},
+      "_paper_uncompressed": {
+        "top1_accuracy": 72.14,
+        "gflops": 1.25
+      },
       "_gflops_budget": 0.9
     },
     "deit_small_imagenet": {
       "description": "DeiT-S, at most 3.26 GFLOPs per image (the paper's lossless DeiT-S setting, Table 1 / Table A2).",
-      "weight": 0.3,
+      "weight": 0.2,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -58,13 +61,16 @@
           "gflops": 3.26
         }
       },
-      "_paper_uncompressed": {"top1_accuracy": 79.81, "gflops": 4.6},
+      "_paper_uncompressed": {
+        "top1_accuracy": 79.81,
+        "gflops": 4.6
+      },
       "_paper_tome_note": "The paper reports ToMe on DeiT-S at 3.0 GFLOPs (79.1, Table 2) and at 4.2 GFLOPs without accuracy drop (Table 1), not at 3.26.",
       "_gflops_budget": 3.26
     },
     "deit_tiny_imagenet_high_compression": {
       "description": "DeiT-T, at most 0.72 GFLOPs per image (about 43% fewer than uncompressed): where the paper's method loses about a point (Table A2, Figure 4).",
-      "weight": 0.2,
+      "weight": 0.3,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -88,12 +94,15 @@
           "gflops": 0.72
         }
       },
-      "_paper_uncompressed": {"top1_accuracy": 72.14, "gflops": 1.25},
+      "_paper_uncompressed": {
+        "top1_accuracy": 72.14,
+        "gflops": 1.25
+      },
       "_gflops_budget": 0.72
     },
     "deit_small_imagenet_high_compression": {
       "description": "DeiT-S, at most 2.56 GFLOPs per image (about 44% fewer than uncompressed): the paper's most aggressive training-free DeiT-S setting (Table A2).",
-      "weight": 0.2,
+      "weight": 0.3,
       "primary_metric": "top1_accuracy",
       "metrics": {
         "top1_accuracy": {
@@ -117,8 +126,12 @@
           "gflops": 2.56
         }
       },
-      "_paper_uncompressed": {"top1_accuracy": 79.81, "gflops": 4.6},
+      "_paper_uncompressed": {
+        "top1_accuracy": 79.81,
+        "gflops": 4.6
+      },
       "_gflops_budget": 2.56
     }
-  }
+  },
+  "_weights_note": "Weights 0.2/0.2/0.3/0.3 (hardening, iteration 11): at the paper's near-lossless budgets every good method sits within ~0.1 point of the uncompressed model, about the paired noise of the 30k-image test, so these two experiments mainly guard the paper's no-loss claim; the high-compression budgets are where methods separate (ATM vs ToMe 0.35-0.55 points, honest improvements 0.15-0.25) and carry more weight."
 }
