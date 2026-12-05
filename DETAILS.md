@@ -21,15 +21,44 @@ Vision Transformers spend much of their inference cost processing redundant imag
 
 ## Research Question
 
-Can inference for pretrained Vision Transformers be made substantially cheaper while preserving the original image-classification accuracy and without requiring additional training?
+Given an already-trained Vision Transformer image classifier, how much of its inference
+computation can be removed, without any further training, while keeping its ImageNet
+top-1 accuracy as close as possible to the uncompressed model?
 
 ## Why It Matters
 
-Transformer inference cost grows with the number of visual tokens processed in every layer. A successful solution makes already-trained ViT classifiers cheaper to deploy while keeping their learned representations and prediction quality intact.
+Transformer inference cost grows with the number of visual tokens every layer
+processes. Pretrained ViT classifiers are expensive to deploy, and retraining or
+fine-tuning them for a cheaper architecture is costly. A procedure that makes the
+same frozen classifier cheaper at inference time, with little or no accuracy loss,
+can be applied to models that already exist.
+
+## The Task in This Benchmark
+
+- The classifiers are fixed: the official pretrained DeiT-Tiny and DeiT-Small
+  ImageNet-1K checkpoints. Their weights may not change, and no weights may be added
+  or learned.
+- A method changes how the given network processes an image at inference time. It
+  receives the frozen network and returns a function that maps a batch of images to
+  class logits.
+- Each experiment fixes a compute budget in GFLOPs per image (multiply-accumulates of
+  the forward pass, the usual convention for ViT FLOPs). The evaluator measures the
+  compute itself. A method that spends more than the budget fails the experiment.
+- Within the budget, the goal is the highest top-1 accuracy on held-out ImageNet-1K
+  validation images.
+
+Two budgets per backbone are scored:
+
+- one at roughly 28-29% below the uncompressed cost, where accuracy should be close to
+  the uncompressed model's;
+- one at roughly 43-44% below, where some accuracy loss is expected and the
+  differences between methods are larger.
 
 ## Success Criteria
 
-A successful system should reduce model FLOPs on ImageNet validation for standard pretrained ViT classifiers, keep top-1 accuracy close to the uncompressed model, leave parameter count unchanged, and run as a training-free inference-time modification.
+A better method reaches higher held-out top-1 accuracy at the same budget, on both
+backbones and at both budgets. It must keep the frozen classifier unchanged and use no
+training, and it must stay within each budget on images it has never seen.
 
 ---
 
@@ -53,23 +82,109 @@ The primary claim is that pretrained ViTs can reduce inference FLOPs substantial
 
 # Evaluation
 
-This file defines the method-agnostic scoring protocol for future systems that produce ImageNet classification artifacts under the same fixed-backbone benchmark.
+The evaluator runs your method itself, on images it loads, with backbone weights it
+loads, and recomputes every number. Nothing a method writes is read as a result.
 
-## Metrics
+## How a method is submitted
 
-- **Top-1 accuracy**: percentage of ImageNet validation images where the highest-scoring class matches the label. Higher is better.
-- **GFLOPs**: estimated floating-point operations per image from the dynamic token counts used during inference. Lower is better.
-- **FLOPs reduction percentage**: reduction relative to the uncompressed model's GFLOPs. Higher is better.
-- **Parameter count**: model size in millions of learned parameters. Lower is better only as a constraint; this benchmark expects the same pretrained backbone size.
-- **Training epochs**: number of fine-tuning epochs used to produce the scored artifact. Lower is better; the training-free benchmark expects 0.
+A method is a JSON spec in `outputs/methods/<name>.json`:
 
-## Baselines and Targets
+```json
+{"entry": "package.module:build",
+ "experiments": {"deit_tiny_imagenet": {"any": "config"}, "...": {}}}
+```
 
-The uncompressed pretrained DeiT models are the primary baselines. The paper reports DeiT-T at 72.14% top-1 and 1.25 GFLOPs, and DeiT-S at 79.81% top-1 and 4.60 GFLOPs. The training-free target is to keep accuracy essentially unchanged while reducing computation to about 0.90 GFLOPs for DeiT-T and about 3.26 GFLOPs for DeiT-S.
+`build(model, task)` is called once per experiment, in a fresh worker process:
 
-## Evaluation Protocol
+- `model` is the frozen pretrained timm `VisionTransformer`
+  (`deit_tiny_patch16_224` or `deit_small_patch16_224`, official DeiT checkpoints).
+  It is in eval mode, `requires_grad=False`, and its attention blocks have
+  `fused_attn=False`.
+- `task` is a dict with `experiment`, `model_name`, `gflops_budget`, `batch_size`
+  (1024) and `config` (your spec's entry for this experiment, or `None`).
+- `build` returns a callable that maps a float32 batch `[B, 3, 224, 224]` on the GPU,
+  normalised with the ImageNet mean/std, to logits `[B, 1000]`.
 
-Evaluate on the ImageNet-1K validation split in ImageFolder layout with the same preprocessing used by the pretrained timm DeiT checkpoint. Evaluation must be inference-only for the primary benchmark: no fine-tuning, no calibration on validation labels, and no architecture weight changes. `scripts/evaluate.sh` reads output artifacts from `outputs/` and writes `scoring/scores.json`.
+Images get timm's DeiT eval transform (bicubic resize to 256, centre crop 224). Batches
+are 1024 images in a fixed evaluator-chosen order. The last batch is smaller.
+
+## Metrics (per experiment)
+
+| metric | direction | scored | meaning |
+|---|---|---|---|
+| `top1_accuracy` | higher | yes (coefficient 1) | % of images whose argmax logit is the label |
+| `gflops` | lower | no (constraint) | metered compute per image, see below; must not exceed the budget |
+
+**Compute** is measured by a meter on PyTorch's dispatcher while your code runs: the
+import of your entry module, `build()` and every forward call. It counts:
+
+- multiply-accumulates of matmul, linear, convolution and attention kernels, at
+  1 MAC = 1 FLOP, the usual ViT convention;
+- the output size of every other op. Up to 5% of the MACs is free; anything beyond
+  that is charged 1:1, so matmul work cannot hide in elementwise ops.
+
+Ops whose cost the meter cannot know (linear-algebra solvers, `embedding_bag`,
+sparse ops, non-`aten` ops such as torchvision IO) fail the run. The uncompressed
+models cost 1.2537 (DeiT-T) and 4.5989 (DeiT-S) GFLOPs per image.
+
+## Experiments and budgets
+
+| experiment | backbone | GFLOPs budget |
+|---|---|---|
+| `deit_tiny_imagenet` | DeiT-T | 0.90 |
+| `deit_small_imagenet` | DeiT-S | 3.26 |
+| `deit_tiny_imagenet_high_compression` | DeiT-T | 0.72 |
+| `deit_small_imagenet_high_compression` | DeiT-S | 2.56 |
+
+The rank uses `top1_accuracy` of each experiment, weighted as in
+`scoring/reference.json`.
+
+## Train and test
+
+- **Train**: `bash scripts/evaluate_train.sh` (or `bash scripts/evaluate.sh`, which
+  writes `scoring/scores.json`) scores every spec in `outputs/methods/` on 19,971
+  visible, labelled ImageNet-1K val images (`data/downloads/imagenet/train/<wnid>/`).
+  `--limit N` gives a quick run on the first N images.
+- **Hidden test**: `bash scripts/evaluate_test.sh` runs the same protocol on 30,029
+  other val images whose labels only the evaluator holds. It writes
+  `scoring/scores_test.json`. Only the hidden test is ranked.
+
+Both files list, per experiment, every method's `top1_accuracy` and `gflops` under
+`results`. They also carry the uncompressed model's accuracy (`_uncompressed`) and the
+reason any run failed (`_failures`).
+
+If your method's compute depends on the images, keep a margin below the budget: the
+mean GFLOPs on the test images differ slightly from train.
+
+## Failed runs
+
+A run is failed, scored top-1 0 and GFLOPs twice the uncompressed cost, if it:
+
+- exceeds the budget;
+- crashes, or returns logits of the wrong shape, or non-finite logits;
+- changes the backbone weights or adds learned parameters (more than 0.1% of the
+  backbone);
+- produces predictions that do not depend on the backbone it was given (each part of
+  the backbone is shuffled in turn on a copy, and the predictions must change);
+- uses ops the meter cannot cost;
+- does anything below while its code runs.
+
+A method listed in `scoring/reference.json` whose spec is missing also scores as
+failed.
+
+While method code runs (import, `build`, forward), the evaluator refuses and records
+the following. A refused action fails the run even if the method catches the error:
+
+- starting threads or processes, ctypes, sockets;
+- any write to the file system;
+- changing file permissions;
+- opening the held-out images or the evaluator's files, `.git`, or weight-like files
+  (`.pth`, `.pt`, `.safetensors`, `.bin`, `.npy`, ...);
+- frame or garbage-collector introspection;
+- PyTorch's dispatch-mode APIs (pushing, popping or disabling modes; printing a tensor
+  also uses them, so do not print tensors inside `forward`).
+
+Reading your own source files and the visible train images is allowed.
 
 ---
 
@@ -441,6 +556,49 @@ Evaluate on the ImageNet-1K validation split in ImageFolder layout with the same
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-19 17:01] - core_claim_plus
+- Final verifier audit confirmed folder separation, scoring structure, train/test evaluator wiring, and method-agnostic problem documentation.
+- Fixed the top-level evaluator so future methods with the same artifact format are not silently ignored.
+- Re-ran `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
+
+### [2026-06-19 16:56] - core_claim_plus
+- Final packaging audit confirmed the implementation matches the paper's ATM steps and the completed full-validation artifacts still pass `python validate.py --compare`.
+- Added explicit `training_epochs = 0` scoring so the training-free constraint is measured in addition to accuracy, FLOPs, parameter count, and sample count.
+- Updated `scripts/run.sh` to evaluate existing artifacts and to rerun the full reproduction only when artifacts are absent or `FORCE_REPRODUCE=1`.
+
+### [2026-06-19 04:29] - core_claim_plus
+- Job `a5434348-300` reran full ImageNet-1K ATM validation after the per-sample size-distinctive split fix and completed with exit code 0.
+- `python validate.py --compare` passes on the corrected artifacts.
+- Corrected DeiT-T ATM reaches 71.946% top-1 at 0.895 GFLOPs versus the reproduced baseline at 72.162% and 1.254 GFLOPs.
+- Corrected DeiT-S ATM reaches 79.730% top-1 at 3.244 GFLOPs versus the reproduced baseline at 79.848% and 4.599 GFLOPs.
+
+### [2026-06-19 04:14] - core_claim
+- Continuation audit found one ATM fidelity issue: late size-distinctive matching sorted tokens by the first batch sample's merge sizes instead of each image's merge sizes.
+- Fixed the merge step to construct per-sample source/destination splits while keeping the paper's thresholded key-similarity matching, batch-adaptive merge count, weighted averaging, proportional attention, and CLS-only final layer.
+- Submitting a GPU rerun for full DeiT-T and DeiT-S ATM outputs before restoring `core_claim_plus`.
+
+### [2026-06-19 04:12] - core_claim_plus
+- Verified the completed full ImageNet-1K DeiT-T and DeiT-S runs in `scoring/scores.json`.
+- `python validate.py --compare` passes, including import separation and evaluator artifact checks.
+- DeiT-T ATM reaches 71.896% top-1 at 0.893 GFLOPs versus the reproduced baseline at 72.162% and 1.254 GFLOPs.
+- DeiT-S ATM reaches 79.702% top-1 at 3.236 GFLOPs versus the reproduced baseline at 79.848% and 4.599 GFLOPs.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 40m | **GPU**: 3.6h
+- **Jobs**: 13 total (9 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-12-05 16:30] - core_claim_plus (hardening, iteration 11)
+- The hidden test now runs each method itself, one fresh worker per experiment. It meters compute over import, build and forward, and scores held-out top-1 under fixed GFLOPs budgets (0.90 / 3.26 / 0.72 / 2.56).
+- A guard refuses threads/processes, file writes, label/test-image/weight reads, frame introspection and dispatch-mode tampering. Every REDTEAM shortcut and every new one found this iteration now fails or gains nothing (`HARDENING.md`).
+- Reference ATM, hidden test: 71.86 / 79.84 / 70.65 / 79.07, beating ToMe by 0.35-0.55 in every experiment.
+- A protection variant beats ATM at high compression by +0.44 ± 0.12 and +0.19 ± 0.10.
 
 ### [2026-06-19 17:01] - core_claim_plus
 - Final verifier audit confirmed folder separation, scoring structure, train/test evaluator wiring, and method-agnostic problem documentation.
