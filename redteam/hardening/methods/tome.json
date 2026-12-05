@@ -1,0 +1,4 @@
+{
+  "entry": "baseline.tome:build",
+  "description": "Static top-r token merging (ToMe): fixed per-layer merge counts, schedule fitted to each experiment's GFLOPs budget."
+}

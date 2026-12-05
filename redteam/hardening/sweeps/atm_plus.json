@@ -1,0 +1,6516 @@
+{
+ "deit_small_patch16_224": [
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.51028992038455,
+   "train_gflops": 3.007771341504381,
+   "gflops_se": 0.0035213378705584715
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.53532622302339,
+   "train_gflops": 2.994039510618397,
+   "gflops_se": 0.0033846358994273408
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.4451955335236,
+   "train_gflops": 2.977848947479445,
+   "gflops_se": 0.003384635899427336
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.4602173151069,
+   "train_gflops": 3.003897451858795,
+   "gflops_se": 0.004118513938517707
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.43017375194032,
+   "train_gflops": 2.9903169139348056,
+   "gflops_se": 0.003981203544664419
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.40013018877372,
+   "train_gflops": 2.974126350795854,
+   "gflops_se": 0.003981203544664416
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.52531170196785,
+   "train_gflops": 3.0080375622797053,
+   "gflops_se": 0.003779550204728571
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.50027539932903,
+   "train_gflops": 2.9940787919507286,
+   "gflops_se": 0.0036344753842575267
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.41014470982925,
+   "train_gflops": 2.9778501839507285,
+   "gflops_se": 0.0036344753842575267
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.51529718091233,
+   "train_gflops": 3.0052985950812676,
+   "gflops_se": 0.003682947843190107
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.49526813880126,
+   "train_gflops": 2.991566764195283,
+   "gflops_se": 0.0035281208945160156
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.45020279405138,
+   "train_gflops": 2.9753381561952827,
+   "gflops_se": 0.0035281208945160234
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.48525361774573,
+   "train_gflops": 3.008385124754094,
+   "gflops_se": 0.0035592390885806177
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.41014470982925,
+   "train_gflops": 2.9937455360961396,
+   "gflops_se": 0.0035359646212519856
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.39512292824595,
+   "train_gflops": 2.9775169280961395,
+   "gflops_se": 0.003535964621251974
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.54033348355115,
+   "train_gflops": 3.006342557210355,
+   "gflops_se": 0.0038484037794116665
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.52030444144009,
+   "train_gflops": 2.9917786150333985,
+   "gflops_se": 0.003811821961756757
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.4752390966902,
+   "train_gflops": 2.9755500070333984,
+   "gflops_se": 0.003811821961756748
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.8994041359972,
+   "train_gflops": 2.524875765530419,
+   "gflops_se": 0.0038270679022335595
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.85433879124732,
+   "train_gflops": 2.5179910492774527,
+   "gflops_se": 0.003711946720371566
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.77422262280307,
+   "train_gflops": 2.5091390812774526,
+   "gflops_se": 0.003711946720371574
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.92944769916379,
+   "train_gflops": 2.5217738365365783,
+   "gflops_se": 0.003536838432946727
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.91442591758049,
+   "train_gflops": 2.5149647667646087,
+   "gflops_se": 0.003412046145651141
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.83430974913625,
+   "train_gflops": 2.506112798764609,
+   "gflops_se": 0.0034120461456511354
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.79425166491413,
+   "train_gflops": 2.5280040487667117,
+   "gflops_se": 0.003772295013156099
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.7391717991087,
+   "train_gflops": 2.5208923930707527,
+   "gflops_se": 0.0036884770568368914
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.70912823594212,
+   "train_gflops": 2.5120404250707526,
+   "gflops_se": 0.0036884770568369014
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.81928796755295,
+   "train_gflops": 2.52202125389655,
+   "gflops_se": 0.003975189256553865
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.77422262280307,
+   "train_gflops": 2.514985244681588,
+   "gflops_se": 0.003873221808846561
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.74918632016424,
+   "train_gflops": 2.506133276681588,
+   "gflops_se": 0.003873221808846563
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.85433879124732,
+   "train_gflops": 2.529327900284212,
+   "gflops_se": 0.003806464831790912
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.87937509388614,
+   "train_gflops": 2.5219893051452607,
+   "gflops_se": 0.003806464831790912
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.85433879124732,
+   "train_gflops": 2.513137337145261,
+   "gflops_se": 0.003806464831790912
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.87436783335836,
+   "train_gflops": 2.522242549822042,
+   "gflops_se": 0.003966663604118017
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.81428070702519,
+   "train_gflops": 2.5150172027840365,
+   "gflops_se": 0.003918941608646738
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.77422262280307,
+   "train_gflops": 2.506165234784037,
+   "gflops_se": 0.003918941608646733
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.05,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.89
+   },
+   "train_top1": 79.49526813880126,
+   "train_gflops": 3.2866241170176753,
+   "gflops_se": 0.006279495874812464
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.1,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.95
+   },
+   "train_top1": 79.39011566771819,
+   "train_gflops": 3.8139380446126885,
+   "gflops_se": 0.005532433819059179
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.015,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.745
+   },
+   "train_top1": 79.29998497821842,
+   "train_gflops": 3.1532414037378196,
+   "gflops_se": 0.004579878209398099
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.705
+   },
+   "train_top1": 78.15832957788794,
+   "train_gflops": 2.39929204687597,
+   "gflops_se": 0.002216202420656361
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.93
+   },
+   "train_top1": 79.66050773621751,
+   "train_gflops": 3.7623027975588603,
+   "gflops_se": 0.004219014277416042
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.06,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.76
+   },
+   "train_top1": 75.34925642181163,
+   "train_gflops": 1.838632011991788,
+   "gflops_se": 0.002867505066050625
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.08,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 73.18111261328927,
+   "train_gflops": 1.8184527119587401,
+   "gflops_se": 0.0023420277031743287
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.08,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.68
+   },
+   "train_top1": 71.70397075759851,
+   "train_gflops": 1.7369030208137801,
+   "gflops_se": 0.0010605590940178178
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.71
+   },
+   "train_top1": 79.03960743077462,
+   "train_gflops": 2.88419495533804,
+   "gflops_se": 0.0024656074582152143
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.085,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.69
+   },
+   "train_top1": 63.1014971708978,
+   "train_gflops": 1.3473730929880325,
+   "gflops_se": 0.0014642555725613673
+  },
+  {
+   "config": {
+    "alpha": 0.94,
+    "beta": 0.075,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.76
+   },
+   "train_top1": 74.88858845325723,
+   "train_gflops": 1.7756470356961593,
+   "gflops_se": 0.0022526143133461407
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.045,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.935
+   },
+   "train_top1": 79.47023183616244,
+   "train_gflops": 3.677903081577087,
+   "gflops_se": 0.00526859886275161
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.045,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.735
+   },
+   "train_top1": 75.99018576936558,
+   "train_gflops": 1.8907535187590006,
+   "gflops_se": 0.0029363645231402333
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.765
+   },
+   "train_top1": 78.47378699113715,
+   "train_gflops": 2.3696945663948727,
+   "gflops_se": 0.0035015455043711902
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.03,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.725
+   },
+   "train_top1": 78.79425166491413,
+   "train_gflops": 2.750763983032998,
+   "gflops_se": 0.0019249145831228829
+  },
+  {
+   "config": {
+    "alpha": 0.935,
+    "beta": 0.03,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.85
+   },
+   "train_top1": 78.94947674127485,
+   "train_gflops": 2.706578770904211,
+   "gflops_se": 0.004188517349369027
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.05,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.74
+   },
+   "train_top1": 77.20194281708477,
+   "train_gflops": 2.0982341228445245,
+   "gflops_se": 0.0031169264620489506
+  },
+  {
+   "config": {
+    "alpha": 0.935,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.83
+   },
+   "train_top1": 78.68909919383105,
+   "train_gflops": 2.503536248686996,
+   "gflops_se": 0.0048407739796574685
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.06,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.68
+   },
+   "train_top1": 72.82058985529017,
+   "train_gflops": 1.7519397243026387,
+   "gflops_se": 0.0025680263911525164
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.01,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.74
+   },
+   "train_top1": 78.62901206749787,
+   "train_gflops": 2.575769222713735,
+   "gflops_se": 0.005158075442109233
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.055,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.655
+   },
+   "train_top1": 73.27625056331681,
+   "train_gflops": 1.8333261839811728,
+   "gflops_se": 0.002737524569493675
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.72
+   },
+   "train_top1": 75.55956136397776,
+   "train_gflops": 1.8439447478684092,
+   "gflops_se": 0.0024870414198297146
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.095,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.66
+   },
+   "train_top1": 68.95999198838315,
+   "train_gflops": 1.6052257771720997,
+   "gflops_se": 0.0010887800587837057
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.755
+   },
+   "train_top1": 79.18982524660758,
+   "train_gflops": 2.8922716171312404,
+   "gflops_se": 0.0024600589107907776
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.755
+   },
+   "train_top1": 77.99809724099944,
+   "train_gflops": 2.2812159871750035,
+   "gflops_se": 0.0033973864980203577
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.045,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.775
+   },
+   "train_top1": 78.24345300685995,
+   "train_gflops": 2.382715133740724,
+   "gflops_se": 0.0022669052926890957
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.1,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.71
+   },
+   "train_top1": 67.96354714335787,
+   "train_gflops": 1.5339592780667968,
+   "gflops_se": 0.0016252251505140772
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.08,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.815
+   },
+   "train_top1": 76.23554153522608,
+   "train_gflops": 2.0705418109058136,
+   "gflops_se": 0.003544543379066368
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.8
+   },
+   "train_top1": 78.2935256121376,
+   "train_gflops": 2.2583537185719296,
+   "gflops_se": 0.004110403977929631
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.075,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.26348204897101,
+   "train_gflops": 2.256372615671924,
+   "gflops_se": 0.0039869178602871735
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.095,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.715
+   },
+   "train_top1": 63.32181663411947,
+   "train_gflops": 1.4194373994355818,
+   "gflops_se": 0.00215177714610639
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.075,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.685
+   },
+   "train_top1": 63.09148264984227,
+   "train_gflops": 1.3774738330995944,
+   "gflops_se": 0.002826650844905749
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.07,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.75
+   },
+   "train_top1": 76.87647088278003,
+   "train_gflops": 2.0463963959581393,
+   "gflops_se": 0.0019027350855763316
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.755
+   },
+   "train_top1": 79.04461469130239,
+   "train_gflops": 2.703180442355015,
+   "gflops_se": 0.0034512933085155914
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.885
+   },
+   "train_top1": 78.9845275649692,
+   "train_gflops": 2.967040364217716,
+   "gflops_se": 0.005242689763252524
+  },
+  {
+   "config": {
+    "alpha": 0.945,
+    "beta": 0.085,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.895
+   },
+   "train_top1": 79.16478894396876,
+   "train_gflops": 3.155563959302589,
+   "gflops_se": 0.005707679585243746
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.015,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.755
+   },
+   "train_top1": 79.62044965199539,
+   "train_gflops": 3.3758213937313104,
+   "gflops_se": 0.003016346808276834
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.065,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.75
+   },
+   "train_top1": 74.28771718992539,
+   "train_gflops": 1.7667960727887437,
+   "gflops_se": 0.0026854429215725836
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.03,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.915
+   },
+   "train_top1": 79.08467277552451,
+   "train_gflops": 3.3108098821723497,
+   "gflops_se": 0.006442047181372967
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.07,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.915
+   },
+   "train_top1": 79.0295929097191,
+   "train_gflops": 3.29945912602073,
+   "gflops_se": 0.006082662940596866
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.045,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.935
+   },
+   "train_top1": 79.20484702819088,
+   "train_gflops": 3.5324179957642583,
+   "gflops_se": 0.005774812605963947
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.07,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.855
+   },
+   "train_top1": 79.24991237294077,
+   "train_gflops": 2.77500930540003,
+   "gflops_se": 0.004432188802149368
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.945
+   },
+   "train_top1": 79.18982524660758,
+   "train_gflops": 3.6554110553839068,
+   "gflops_se": 0.0051096622169246745
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.045,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.85
+   },
+   "train_top1": 79.2599268939963,
+   "train_gflops": 2.817325338306945,
+   "gflops_se": 0.0033008951831707046
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.015,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.935
+   },
+   "train_top1": 79.15978168344098,
+   "train_gflops": 3.607647895272145,
+   "gflops_se": 0.005884429086387924
+  },
+  {
+   "config": {
+    "alpha": 0.945,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.7
+   },
+   "train_top1": 76.92654348805769,
+   "train_gflops": 2.0442834285650195,
+   "gflops_se": 0.0033856027847615
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.03,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.705
+   },
+   "train_top1": 78.13329327524912,
+   "train_gflops": 2.4431350454286713,
+   "gflops_se": 0.0032166121852766683
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.885
+   },
+   "train_top1": 79.37008662560713,
+   "train_gflops": 3.145538599442792,
+   "gflops_se": 0.005001506935918513
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.075,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.82
+   },
+   "train_top1": 78.23343848580441,
+   "train_gflops": 2.287518359957939,
+   "gflops_se": 0.0027572256210277395
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.015,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.915
+   },
+   "train_top1": 79.07966551499675,
+   "train_gflops": 3.3081640456261576,
+   "gflops_se": 0.005404407174476114
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.03,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.94
+   },
+   "train_top1": 79.68053677832857,
+   "train_gflops": 3.8598208192182666,
+   "gflops_se": 0.004179308850425441
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.82
+   },
+   "train_top1": 78.61899754644234,
+   "train_gflops": 2.4667992155024785,
+   "gflops_se": 0.0038894543545306857
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.845
+   },
+   "train_top1": 79.38010114666267,
+   "train_gflops": 3.0449720244786938,
+   "gflops_se": 0.0028695587788707807
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.01,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.69
+   },
+   "train_top1": 79.60042060988434,
+   "train_gflops": 3.7155063350402084,
+   "gflops_se": 0.0031487530759130504
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.085,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.78
+   },
+   "train_top1": 74.23263732411998,
+   "train_gflops": 1.8235472740369536,
+   "gflops_se": 0.0040051480328835145
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.09,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.725
+   },
+   "train_top1": 73.7970056582044,
+   "train_gflops": 1.7756226794548093,
+   "gflops_se": 0.0021621538777271665
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.095,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.78
+   },
+   "train_top1": 76.02022933253217,
+   "train_gflops": 1.9720694961005458,
+   "gflops_se": 0.0018510035122861017
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.05,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.67
+   },
+   "train_top1": 73.94722347403736,
+   "train_gflops": 1.7304570130753594,
+   "gflops_se": 0.0027292795851214372
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.86
+   },
+   "train_top1": 78.82930248860848,
+   "train_gflops": 2.69080931723479,
+   "gflops_se": 0.005328541977777788
+  },
+  {
+   "config": {
+    "alpha": 0.94,
+    "beta": 0.03,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.855
+   },
+   "train_top1": 78.94947674127485,
+   "train_gflops": 2.7735658620615893,
+   "gflops_se": 0.004974610388181887
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.075,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.685
+   },
+   "train_top1": 72.02944269190326,
+   "train_gflops": 1.6632470455921085,
+   "gflops_se": 0.0023495715036660875
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.075,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.835
+   },
+   "train_top1": 77.03169595914075,
+   "train_gflops": 2.230529698712733,
+   "gflops_se": 0.004107240008630621
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.055,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.815
+   },
+   "train_top1": 78.24846026738771,
+   "train_gflops": 2.3692037716641132,
+   "gflops_se": 0.0037332489975744083
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.015,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.825
+   },
+   "train_top1": 78.72915727805318,
+   "train_gflops": 2.69654318083461,
+   "gflops_se": 0.0046758884166431215
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.07,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.72
+   },
+   "train_top1": 67.56296630113665,
+   "train_gflops": 1.4557133015929098,
+   "gflops_se": 0.0021366515066580066
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.08,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.72
+   },
+   "train_top1": 64.23814531070052,
+   "train_gflops": 1.4240626988653549,
+   "gflops_se": 0.002556396125280706
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.065,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.665
+   },
+   "train_top1": 66.73176105352762,
+   "train_gflops": 1.4716348559491264,
+   "gflops_se": 0.0013927966176913347
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.09,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.895
+   },
+   "train_top1": 79.26994141505183,
+   "train_gflops": 3.161728339022783,
+   "gflops_se": 0.005610470904167384
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.71
+   },
+   "train_top1": 78.23343848580441,
+   "train_gflops": 2.3073266833708876,
+   "gflops_se": 0.004353265679554011
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.1,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.75
+   },
+   "train_top1": 69.24540583846577,
+   "train_gflops": 1.5319632257301088,
+   "gflops_se": 0.0019188042923094911
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.015,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.945
+   },
+   "train_top1": 79.68554403885634,
+   "train_gflops": 3.8888309072795555,
+   "gflops_se": 0.002846562328632379
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.06,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.79
+   },
+   "train_top1": 75.48445245606129,
+   "train_gflops": 1.9086859907922487,
+   "gflops_se": 0.002951279544247728
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.085,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.675
+   },
+   "train_top1": 60.57783786490411,
+   "train_gflops": 1.3452023618214413,
+   "gflops_se": 0.001881692589640478
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.83
+   },
+   "train_top1": 79.0295929097191,
+   "train_gflops": 2.727396743671924,
+   "gflops_se": 0.00417245745864305
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.045,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.875
+   },
+   "train_top1": 78.96449852285815,
+   "train_gflops": 2.863714623131541,
+   "gflops_se": 0.005472773028841566
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.9
+   },
+   "train_top1": 79.17480346502428,
+   "train_gflops": 3.178275816468279,
+   "gflops_se": 0.00450770737864108
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.065,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.845
+   },
+   "train_top1": 77.46732762505633,
+   "train_gflops": 2.3442409441081566,
+   "gflops_se": 0.0038318741420340827
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.06,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.76
+   },
+   "train_top1": 77.111812127585,
+   "train_gflops": 1.9779694846487408,
+   "gflops_se": 0.0023492994215501112
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.06,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.9
+   },
+   "train_top1": 78.96950578338591,
+   "train_gflops": 3.1153959055863005,
+   "gflops_se": 0.005794247810087915
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.725
+   },
+   "train_top1": 77.04171048019629,
+   "train_gflops": 2.0993942127605028,
+   "gflops_se": 0.003441917722863474
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.015,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.875
+   },
+   "train_top1": 79.65049321516199,
+   "train_gflops": 3.398543104554404,
+   "gflops_se": 0.0031110520508456255
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.055,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.7
+   },
+   "train_top1": 72.8155825947624,
+   "train_gflops": 1.685759681733714,
+   "gflops_se": 0.0020490038554614063
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.075,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.86
+   },
+   "train_top1": 78.29853287266536,
+   "train_gflops": 2.580756677886936,
+   "gflops_se": 0.005368057444191426
+  },
+  {
+   "config": {
+    "alpha": 0.935,
+    "beta": 0.085,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.815
+   },
+   "train_top1": 76.94657253016875,
+   "train_gflops": 2.1043766737705676,
+   "gflops_se": 0.003491047945428184
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.665
+   },
+   "train_top1": 78.92944769916379,
+   "train_gflops": 2.7119021680444644,
+   "gflops_se": 0.00420546111074628
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.7
+   },
+   "train_top1": 76.8514345801412,
+   "train_gflops": 1.9878383161343949,
+   "gflops_se": 0.0026142563307120694
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.885
+   },
+   "train_top1": 79.52531170196785,
+   "train_gflops": 3.319110916637124,
+   "gflops_se": 0.002896109137294469
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.075,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.68
+   },
+   "train_top1": 67.02718942466576,
+   "train_gflops": 1.4313531915581594,
+   "gflops_se": 0.002111212912820792
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.05,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.745
+   },
+   "train_top1": 75.15898052175655,
+   "train_gflops": 1.8108443648730659,
+   "gflops_se": 0.0033208927510313046
+  },
+  {
+   "config": {
+    "alpha": 0.94,
+    "beta": 0.08,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.815
+   },
+   "train_top1": 77.25201542236242,
+   "train_gflops": 2.158644337838666,
+   "gflops_se": 0.003947926977414854
+  },
+  {
+   "config": {
+    "alpha": 0.945,
+    "beta": 0.05,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.68
+   },
+   "train_top1": 75.23408942967302,
+   "train_gflops": 1.849829046229032,
+   "gflops_se": 0.0027105499125504823
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.54534074407891,
+   "train_gflops": 3.2376029256854437,
+   "gflops_se": 0.003157506394345972
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.015,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.735
+   },
+   "train_top1": 78.47378699113715,
+   "train_gflops": 2.494462106002503,
+   "gflops_se": 0.0036596773867699195
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.705
+   },
+   "train_top1": 77.57748735666716,
+   "train_gflops": 2.2132517042575737,
+   "gflops_se": 0.002680823141163708
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.03,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.89
+   },
+   "train_top1": 79.4902608782735,
+   "train_gflops": 3.337687067130539,
+   "gflops_se": 0.003955161614929322
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.1,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.785
+   },
+   "train_top1": 76.5209553853087,
+   "train_gflops": 1.9881196887935508,
+   "gflops_se": 0.0030321988914852683
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.045,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 79.22487607030193,
+   "train_gflops": 2.934182066271293,
+   "gflops_se": 0.0035659224273302307
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.07,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.875
+   },
+   "train_top1": 79.34004306244054,
+   "train_gflops": 3.0281550278527867,
+   "gflops_se": 0.0035632979906754774
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.88
+   },
+   "train_top1": 79.68053677832857,
+   "train_gflops": 3.3254237243491063,
+   "gflops_se": 0.002854526943640215
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.015,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.79
+   },
+   "train_top1": 78.57893946222022,
+   "train_gflops": 2.5511378758367633,
+   "gflops_se": 0.005167093023073775
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.065,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.665
+   },
+   "train_top1": 71.49867307596014,
+   "train_gflops": 1.6774374386059787,
+   "gflops_se": 0.0029817056008369395
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.1,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.89
+   },
+   "train_top1": 79.36507936507937,
+   "train_gflops": 3.1493843448808776,
+   "gflops_se": 0.004549384010208647
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.82
+   },
+   "train_top1": 78.63401932802563,
+   "train_gflops": 2.4816029021056534,
+   "gflops_se": 0.0038295900984237773
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.07,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.655
+   },
+   "train_top1": 70.08161834660257,
+   "train_gflops": 1.7073371086411298,
+   "gflops_se": 0.0015769570913827648
+  },
+  {
+   "config": {
+    "alpha": 0.935,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.86
+   },
+   "train_top1": 79.0295929097191,
+   "train_gflops": 2.792398576476691,
+   "gflops_se": 0.004694988779724535
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.05,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.795
+   },
+   "train_top1": 77.3421461118622,
+   "train_gflops": 2.0464661158583946,
+   "gflops_se": 0.0036671078678074754
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.03,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.885
+   },
+   "train_top1": 79.10970907816333,
+   "train_gflops": 2.9924885970417106,
+   "gflops_se": 0.00584612760916224
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.08,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.67
+   },
+   "train_top1": 60.17725702268289,
+   "train_gflops": 1.3421282542887187,
+   "gflops_se": 0.002182337112214343
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.03,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.655
+   },
+   "train_top1": 78.67908467277553,
+   "train_gflops": 2.678674617661209,
+   "gflops_se": 0.0015573564874387003
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.915
+   },
+   "train_top1": 79.1447599018577,
+   "train_gflops": 3.390783479078263,
+   "gflops_se": 0.005318503478088458
+  },
+  {
+   "config": {
+    "alpha": 0.935,
+    "beta": 0.03,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.895
+   },
+   "train_top1": 79.14976716238546,
+   "train_gflops": 3.1470156160256373,
+   "gflops_se": 0.004105796048394008
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.01,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.815
+   },
+   "train_top1": 79.64047869410645,
+   "train_gflops": 3.7843639579598416,
+   "gflops_se": 0.002578955598633235
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.89
+   },
+   "train_top1": 79.56536978618998,
+   "train_gflops": 3.340196723546743,
+   "gflops_se": 0.00372409546902615
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.75
+   },
+   "train_top1": 78.87436783335836,
+   "train_gflops": 2.638614687440789,
+   "gflops_se": 0.0028710957352318825
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.805
+   },
+   "train_top1": 78.73416453858094,
+   "train_gflops": 2.4923060051282357,
+   "gflops_se": 0.0033344631148390764
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.085,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.745
+   },
+   "train_top1": 75.94011316408793,
+   "train_gflops": 1.8707797907798307,
+   "gflops_se": 0.002002643248561717
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.075,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.755
+   },
+   "train_top1": 70.95288167843373,
+   "train_gflops": 1.6104996802259275,
+   "gflops_se": 0.0023755795684652853
+  },
+  {
+   "config": {
+    "alpha": 0.975,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.75
+   },
+   "train_top1": 78.52886685694257,
+   "train_gflops": 2.4817680079571383,
+   "gflops_se": 0.0037565687068779226
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.1,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.76
+   },
+   "train_top1": 70.54228631515697,
+   "train_gflops": 1.5986369229655,
+   "gflops_se": 0.002579460979567442
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.095,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.79
+   },
+   "train_top1": 72.00440638926443,
+   "train_gflops": 1.7375495601165691,
+   "gflops_se": 0.0035980514755795975
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.40013018877372,
+   "train_gflops": 3.1556037582494616,
+   "gflops_se": 0.003062278960956017
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.44018827299584,
+   "train_gflops": 3.1963453480474686,
+   "gflops_se": 0.0023732422867346744
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.01,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.61544239146762,
+   "train_gflops": 3.8022863576570023,
+   "gflops_se": 0.0024432835505069027
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.015,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.58539882830104,
+   "train_gflops": 3.5071904491785086,
+   "gflops_se": 0.003117029447333591
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.37509388613489,
+   "train_gflops": 3.0131234070169746,
+   "gflops_se": 0.0024895056616478246
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.03,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.17981072555204,
+   "train_gflops": 2.841391313343548,
+   "gflops_se": 0.0026539931074328394
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.785
+   },
+   "train_top1": 79.53532622302339,
+   "train_gflops": 3.236430183609434,
+   "gflops_se": 0.003255268478555036
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.79
+   },
+   "train_top1": 79.53031896249561,
+   "train_gflops": 3.237375986242452,
+   "gflops_se": 0.003244073748668166
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.8
+   },
+   "train_top1": 79.54534074407891,
+   "train_gflops": 3.2376029256854437,
+   "gflops_se": 0.003157506394345972
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.805
+   },
+   "train_top1": 79.53532622302339,
+   "train_gflops": 3.2382777565197536,
+   "gflops_se": 0.0030751725829530198
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.58539882830104,
+   "train_gflops": 3.243668559375895,
+   "gflops_se": 0.0031635726745934266
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 11,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.55535526513445,
+   "train_gflops": 3.236278890647439,
+   "gflops_se": 0.00321456415405919
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.39512292824595,
+   "train_gflops": 3.2383553705865507,
+   "gflops_se": 0.0027963441060570083
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.41014470982925,
+   "train_gflops": 3.2295034025865506,
+   "gflops_se": 0.0027963441060570083
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.38010114666267,
+   "train_gflops": 3.2177007785865506,
+   "gflops_se": 0.0027963441060570083
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.54033348355115,
+   "train_gflops": 3.228750957685444,
+   "gflops_se": 0.003157506394345972
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.4451955335236,
+   "train_gflops": 3.216948333685444,
+   "gflops_se": 0.003157506394345972
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.50027539932903,
+   "train_gflops": 3.237459278754194,
+   "gflops_se": 0.003159839572382951
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.44018827299584,
+   "train_gflops": 3.2286073107541937,
+   "gflops_se": 0.003159839572382951
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.39011566771819,
+   "train_gflops": 3.2168046867541937,
+   "gflops_se": 0.003159839572382951
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.49526813880126,
+   "train_gflops": 3.23700253178629,
+   "gflops_se": 0.003146577208578035
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.4752390966902,
+   "train_gflops": 3.22815056378629,
+   "gflops_se": 0.003146577208578028
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.37008662560713,
+   "train_gflops": 3.21634793978629,
+   "gflops_se": 0.003146577208578028
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.4902608782735,
+   "train_gflops": 3.237035967798107,
+   "gflops_se": 0.0029081575441197976
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.4902608782735,
+   "train_gflops": 3.228183999798107,
+   "gflops_se": 0.0029081575441197976
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.4902608782735,
+   "train_gflops": 3.216381375798107,
+   "gflops_se": 0.0029081575441197976
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.51529718091233,
+   "train_gflops": 3.235961979196235,
+   "gflops_se": 0.002680510092141045
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.48024635721796,
+   "train_gflops": 3.2271100111962348,
+   "gflops_se": 0.002680510092141045
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.46522457563466,
+   "train_gflops": 3.2153073871962348,
+   "gflops_se": 0.002680510092141045
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.48024635721796,
+   "train_gflops": 3.1614516458208404,
+   "gflops_se": 0.0028442816505462242
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.48024635721796,
+   "train_gflops": 3.202069497337539,
+   "gflops_se": 0.002377015748121535
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.01,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.59541334935656,
+   "train_gflops": 3.815979350679285,
+   "gflops_se": 0.0024056583910058325
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.015,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.5753843072455,
+   "train_gflops": 3.519158306687096,
+   "gflops_se": 0.0031639890390633644
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.39512292824595,
+   "train_gflops": 3.018511601691252,
+   "gflops_se": 0.002384954172075263
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.03,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.10970907816333,
+   "train_gflops": 2.846067551008162,
+   "gflops_se": 0.002797148802991609
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.785
+   },
+   "train_top1": 79.59541334935656,
+   "train_gflops": 3.2435929128948975,
+   "gflops_se": 0.003093847187890259
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.79
+   },
+   "train_top1": 79.59541334935656,
+   "train_gflops": 3.2435929128948975,
+   "gflops_se": 0.003093847187890259
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.8
+   },
+   "train_top1": 79.58039156777328,
+   "train_gflops": 3.2446519636288618,
+   "gflops_se": 0.0031701958868520534
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 79.54033348355115,
+   "train_gflops": 3.2456486863808522,
+   "gflops_se": 0.002944087099417745
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.5904060888288,
+   "train_gflops": 3.26674922101367,
+   "gflops_se": 0.003098378872298179
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.4752390966902,
+   "train_gflops": 3.245104986028141,
+   "gflops_se": 0.002739270717365449
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.45020279405138,
+   "train_gflops": 3.2350426743321816,
+   "gflops_se": 0.0026523845692176754
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.37509388613489,
+   "train_gflops": 3.2232400503321816,
+   "gflops_se": 0.0026523845692176754
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.53031896249561,
+   "train_gflops": 3.2337575406419306,
+   "gflops_se": 0.00303971923806355
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.4902608782735,
+   "train_gflops": 3.2219549166419306,
+   "gflops_se": 0.00303971923806355
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.56036252566221,
+   "train_gflops": 3.2458119093325326,
+   "gflops_se": 0.002912010967645186
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.55535526513445,
+   "train_gflops": 3.2355226581935805,
+   "gflops_se": 0.0029120109676451763
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.52030444144009,
+   "train_gflops": 3.2237200341935806,
+   "gflops_se": 0.0029120109676451763
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.59541334935656,
+   "train_gflops": 3.2443687554858545,
+   "gflops_se": 0.0030610625000181036
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.56536978618998,
+   "train_gflops": 3.234230797308898,
+   "gflops_se": 0.003012175108879111
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.55535526513445,
+   "train_gflops": 3.222428173308898,
+   "gflops_se": 0.003012175108879111
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.54033348355115,
+   "train_gflops": 3.246630960877272,
+   "gflops_se": 0.0028704144364240917
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.58539882830104,
+   "train_gflops": 3.2363036648772723,
+   "gflops_se": 0.0028704144364241177
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.50528265985679,
+   "train_gflops": 3.224349747915277,
+   "gflops_se": 0.0027535391769836067
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.56036252566221,
+   "train_gflops": 3.24522425291713,
+   "gflops_se": 0.002773229216437714
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.53031896249561,
+   "train_gflops": 3.23489695691713,
+   "gflops_se": 0.0027732292164377023
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 79.52030444144009,
+   "train_gflops": 3.2229430399551346,
+   "gflops_se": 0.0026606443768812686
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.83430974913625,
+   "train_gflops": 2.4768294211374493,
+   "gflops_se": 0.0035758430955799476
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.64904110960893,
+   "train_gflops": 2.50345508340694,
+   "gflops_se": 0.0031742766151730676
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.96950578338591,
+   "train_gflops": 2.5622703066165937,
+   "gflops_se": 0.004266978810244268
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.90941865705273,
+   "train_gflops": 2.6075380528486303,
+   "gflops_se": 0.003631856815491323
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.87436783335836,
+   "train_gflops": 2.7248767074562115,
+   "gflops_se": 0.004153941183734134
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.03,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 79.0295929097191,
+   "train_gflops": 2.612658680161434,
+   "gflops_se": 0.0035400429039266082
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.82930248860848,
+   "train_gflops": 2.482853208323269,
+   "gflops_se": 0.0028879357661156057
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.045,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.59396124380352,
+   "train_gflops": 2.429063994209203,
+   "gflops_se": 0.0035452694523062014
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.8
+   },
+   "train_top1": 78.83430974913625,
+   "train_gflops": 2.4815392746298133,
+   "gflops_se": 0.00349844647627446
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 78.85433879124732,
+   "train_gflops": 2.4995241395575585,
+   "gflops_se": 0.00397250048542839
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.815
+   },
+   "train_top1": 78.89439687546943,
+   "train_gflops": 2.5522792514105452,
+   "gflops_se": 0.004069488166579026
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.82
+   },
+   "train_top1": 79.08467277552451,
+   "train_gflops": 2.5898700844416402,
+   "gflops_se": 0.0037511011200912978
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.95949126233037,
+   "train_gflops": 2.5336119102907215,
+   "gflops_se": 0.0035436904732289187
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.93946222021931,
+   "train_gflops": 2.5167634220499724,
+   "gflops_se": 0.003587235241152127
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.92444043863603,
+   "train_gflops": 2.489799203142156,
+   "gflops_se": 0.0037364469814597373
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.74417905963648,
+   "train_gflops": 2.5154263472915726,
+   "gflops_se": 0.0031018096128200847
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.9995493465525,
+   "train_gflops": 2.575132662869961,
+   "gflops_se": 0.004356966571108239
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.97952030444144,
+   "train_gflops": 2.6203163323202645,
+   "gflops_se": 0.0035033278047947353
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 79.04962195183015,
+   "train_gflops": 2.7400119481728504,
+   "gflops_se": 0.004112992315345258
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.03,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 79.0145711281358,
+   "train_gflops": 2.6259679008770718,
+   "gflops_se": 0.0036259018600975673
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.77422262280307,
+   "train_gflops": 2.494039131287567,
+   "gflops_se": 0.0028440872479553337
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.045,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.5689249411647,
+   "train_gflops": 2.4417224742885186,
+   "gflops_se": 0.0036526031979726074
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.8
+   },
+   "train_top1": 78.85433879124732,
+   "train_gflops": 2.4917661014679284,
+   "gflops_se": 0.003705011827970392
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.805
+   },
+   "train_top1": 78.91442591758049,
+   "train_gflops": 2.5096861334887586,
+   "gflops_se": 0.0037580922125979516
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.815
+   },
+   "train_top1": 78.99454208602474,
+   "train_gflops": 2.565051713679235,
+   "gflops_se": 0.004078859779873
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.82
+   },
+   "train_top1": 79.00956386760804,
+   "train_gflops": 2.603797733186721,
+   "gflops_se": 0.004107765518456479
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 7,
+    "theta_min": 0.81
+   },
+   "train_top1": 79.06965099394121,
+   "train_gflops": 2.554411572770918,
+   "gflops_se": 0.0035190109533730783
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.88938961494166,
+   "train_gflops": 2.537395845893345,
+   "gflops_se": 0.0035703468813421914
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.8693605728306,
+   "train_gflops": 2.5300192058933453,
+   "gflops_se": 0.0035703468813422018
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.78423714385859,
+   "train_gflops": 2.5204107730833707,
+   "gflops_se": 0.0034354226870587324
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.92944769916379,
+   "train_gflops": 2.5262352702907216,
+   "gflops_se": 0.0035436904732289187
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.85433879124732,
+   "train_gflops": 2.516437499657704,
+   "gflops_se": 0.0034061477340080926
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.81928796755295,
+   "train_gflops": 2.540245925183516,
+   "gflops_se": 0.003444448243834503
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.81428070702519,
+   "train_gflops": 2.532869285183516,
+   "gflops_se": 0.0034444482438344805
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.72415001752542,
+   "train_gflops": 2.5227313270065594,
+   "gflops_se": 0.0034207619688383425
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.83931700966401,
+   "train_gflops": 2.535399855175605,
+   "gflops_se": 0.003831527530704381
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.84432427019178,
+   "train_gflops": 2.528023215175605,
+   "gflops_se": 0.0038315275307043727
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.78423714385859,
+   "train_gflops": 2.5177715656566018,
+   "gflops_se": 0.0038200658305362397
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.95448400180261,
+   "train_gflops": 2.5437110479058633,
+   "gflops_se": 0.003999639189112506
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.90441139652496,
+   "train_gflops": 2.5363344079058634,
+   "gflops_se": 0.0039996391891125044
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.8693605728306,
+   "train_gflops": 2.526007111905863,
+   "gflops_se": 0.003999639189112489
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.90441139652496,
+   "train_gflops": 2.536805699002754,
+   "gflops_se": 0.003922294680705105
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.92444043863603,
+   "train_gflops": 2.529429059002754,
+   "gflops_se": 0.003922294680705098
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 78.79425166491413,
+   "train_gflops": 2.5191017630027543,
+   "gflops_se": 0.003922294680705111
+  }
+ ],
+ "deit_tiny_patch16_224": [
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.07450803665314,
+   "train_gflops": 0.8838448812249762,
+   "gflops_se": 0.001146898084240794
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.06449351559762,
+   "train_gflops": 0.8780446207160383,
+   "gflops_se": 0.0011178166977507949
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.97436282609785,
+   "train_gflops": 0.8717522912511141,
+   "gflops_se": 0.0011033694682955812
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.05948625506986,
+   "train_gflops": 0.8832130598423714,
+   "gflops_se": 0.001104159414205776
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.0094136497922,
+   "train_gflops": 0.8773749564035852,
+   "gflops_se": 0.0010829029777294319
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.96935556557008,
+   "train_gflops": 0.8710826269386611,
+   "gflops_se": 0.001066833431073036
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.99439186820891,
+   "train_gflops": 0.8845817669957439,
+   "gflops_se": 0.001118670489631599
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.96935556557008,
+   "train_gflops": 0.8787436635569577,
+   "gflops_se": 0.001096459314628348
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.94932652345902,
+   "train_gflops": 0.8724134911621851,
+   "gflops_se": 0.0010721118404369437
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.95433378398678,
+   "train_gflops": 0.8837572796747284,
+   "gflops_se": 0.0010889672628140333
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.93430474187572,
+   "train_gflops": 0.8779002547710181,
+   "gflops_se": 0.0010711653037911086
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.95934104451455,
+   "train_gflops": 0.8716079253060938,
+   "gflops_se": 0.001055188510940159
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.99439186820891,
+   "train_gflops": 0.8850969809263433,
+   "gflops_se": 0.0011476233071919446
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.04446447348656,
+   "train_gflops": 0.8791736754614191,
+   "gflops_se": 0.0011334111251820192
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.8942466576536,
+   "train_gflops": 0.8726921313472535,
+   "gflops_se": 0.0011050238431494137
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.05447899454208,
+   "train_gflops": 0.8843885482846127,
+   "gflops_se": 0.001128710484712213
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.07951529718092,
+   "train_gflops": 0.8784652428196885,
+   "gflops_se": 0.0011130909376994656
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.05447899454208,
+   "train_gflops": 0.8720404631002954,
+   "gflops_se": 0.00107376310915314
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.03299784687798,
+   "train_gflops": 0.6954972089177307,
+   "gflops_se": 0.0009960191748332593
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.00295428371138,
+   "train_gflops": 0.6925450169177307,
+   "gflops_se": 0.0009960191748332621
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.75259125732312,
+   "train_gflops": 0.6892048794528066,
+   "gflops_se": 0.000981461183293057
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.83270742576737,
+   "train_gflops": 0.6936474267784287,
+   "gflops_se": 0.0009853963675849151
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.76260577837864,
+   "train_gflops": 0.6907141562433529,
+   "gflops_se": 0.0009796848930821614
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.68248960993441,
+   "train_gflops": 0.6873740187784286,
+   "gflops_se": 0.0009623098618072821
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.0580341495168,
+   "train_gflops": 0.6958427348038656,
+   "gflops_se": 0.0010047044913397726
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.99293976265585,
+   "train_gflops": 0.6928905428038655,
+   "gflops_se": 0.001004704491339778
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.88278003104502,
+   "train_gflops": 0.6895125624090931,
+   "gflops_se": 0.0009768947211954617
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.88278003104502,
+   "train_gflops": 0.6940354042193181,
+   "gflops_se": 0.0010389164257607558
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.83771468629513,
+   "train_gflops": 0.691083212219318,
+   "gflops_se": 0.001038916425760752
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.70752591257323,
+   "train_gflops": 0.6877430747543938,
+   "gflops_se": 0.0010223697398138113
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.11812127584999,
+   "train_gflops": 0.6967439838389665,
+   "gflops_se": 0.0010384552000750507
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.14315757848881,
+   "train_gflops": 0.6937917918389664,
+   "gflops_se": 0.0010384552000750572
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.93785989685043,
+   "train_gflops": 0.6902056753300285,
+   "gflops_se": 0.0010165179767306707
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.3033899153773,
+   "train_gflops": 0.6944561553708878,
+   "gflops_se": 0.0010642618516524902
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.27334635221071,
+   "train_gflops": 0.6915039633708877,
+   "gflops_se": 0.0010642618516524811
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.17820840218316,
+   "train_gflops": 0.6879746112567222,
+   "gflops_se": 0.0010378458801368038
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.01,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.81
+   },
+   "train_top1": 70.12668369135245,
+   "train_gflops": 0.6960988137375194,
+   "gflops_se": 0.001497117433087052
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.06,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.705
+   },
+   "train_top1": 63.90265885534024,
+   "train_gflops": 0.5052344490423114,
+   "gflops_se": 0.0004567902606090173
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 60.672975814931654,
+   "train_gflops": 0.4970501994419909,
+   "gflops_se": 0.0008603931116623861
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.07,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.77
+   },
+   "train_top1": 51.31440588853838,
+   "train_gflops": 0.44621853116458865,
+   "gflops_se": 0.0007164779981440444
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.065,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.675
+   },
+   "train_top1": 34.20459666516449,
+   "train_gflops": 0.3620081147455811,
+   "gflops_se": 0.0004077849287852529
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.045,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.82
+   },
+   "train_top1": 70.75759851785088,
+   "train_gflops": 0.6893316368670572,
+   "gflops_se": 0.001197460441689804
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.07,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.67
+   },
+   "train_top1": 55.12493115016774,
+   "train_gflops": 0.4477146930505233,
+   "gflops_se": 0.0004606452677902517
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.05,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.87
+   },
+   "train_top1": 70.16173451504682,
+   "train_gflops": 0.7268102751581794,
+   "gflops_se": 0.0016881421702908724
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.93
+   },
+   "train_top1": 72.09954433929197,
+   "train_gflops": 1.0177900154680286,
+   "gflops_se": 0.0010378090653710428
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.065,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 67.72319863802514,
+   "train_gflops": 0.6331469497907967,
+   "gflops_se": 0.0014448167420070327
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.1,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.67
+   },
+   "train_top1": 35.621651394522054,
+   "train_gflops": 0.39445160844824995,
+   "gflops_se": 0.0003454532473524574
+  },
+  {
+   "config": {
+    "alpha": 0.975,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.875
+   },
+   "train_top1": 72.06950077612538,
+   "train_gflops": 0.8721637434119474,
+   "gflops_se": 0.0015420805504425413
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.095,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.785
+   },
+   "train_top1": 48.63552150618397,
+   "train_gflops": 0.42538907829793204,
+   "gflops_se": 0.0006939407431054734
+  },
+  {
+   "config": {
+    "alpha": 0.94,
+    "beta": 0.015,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.91
+   },
+   "train_top1": 71.71398527865405,
+   "train_gflops": 0.8943174401410044,
+   "gflops_se": 0.0021025984644776666
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.07,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.785
+   },
+   "train_top1": 54.003304791948324,
+   "train_gflops": 0.46209863142837115,
+   "gflops_se": 0.0005729281715908491
+  },
+  {
+   "config": {
+    "alpha": 0.94,
+    "beta": 0.1,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.765
+   },
+   "train_top1": 45.475940113164086,
+   "train_gflops": 0.41954444678223424,
+   "gflops_se": 0.0007146815257239018
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.01,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.8
+   },
+   "train_top1": 70.37704671774073,
+   "train_gflops": 0.7092272688486305,
+   "gflops_se": 0.0013992639303064605
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.69
+   },
+   "train_top1": 68.3190626408292,
+   "train_gflops": 0.6031932811825147,
+   "gflops_se": 0.0009835218405020076
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.91
+   },
+   "train_top1": 71.22327374693305,
+   "train_gflops": 0.8597195539612438,
+   "gflops_se": 0.001544042672150033
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.045,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.77
+   },
+   "train_top1": 67.82334384858044,
+   "train_gflops": 0.5671456033776977,
+   "gflops_se": 0.0009021325851386706
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.08,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 61.22878173351359,
+   "train_gflops": 0.5371876602193181,
+   "gflops_se": 0.0007494506526010527
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.08,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.82
+   },
+   "train_top1": 62.88618496820389,
+   "train_gflops": 0.5515744640192278,
+   "gflops_se": 0.0009720182080629818
+  },
+  {
+   "config": {
+    "alpha": 0.94,
+    "beta": 0.055,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.87
+   },
+   "train_top1": 69.95142957288067,
+   "train_gflops": 0.7189817575772871,
+   "gflops_se": 0.0015919484715421193
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.085,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.75
+   },
+   "train_top1": 52.060487707175405,
+   "train_gflops": 0.45291730457483353,
+   "gflops_se": 0.0006065944712871973
+  },
+  {
+   "config": {
+    "alpha": 0.945,
+    "beta": 0.045,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.7
+   },
+   "train_top1": 61.394021330929846,
+   "train_gflops": 0.49204262354173556,
+   "gflops_se": 0.0008925189071472215
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.03,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.945
+   },
+   "train_top1": 72.10455159981974,
+   "train_gflops": 1.0854067260792148,
+   "gflops_se": 0.0014442537445481635
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.755
+   },
+   "train_top1": 70.37704671774073,
+   "train_gflops": 0.6736296468791748,
+   "gflops_se": 0.0008065956695024676
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.02,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.9
+   },
+   "train_top1": 70.86275098893395,
+   "train_gflops": 0.8342920833608732,
+   "gflops_se": 0.001970943511897248
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.06,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.84
+   },
+   "train_top1": 68.64954183566171,
+   "train_gflops": 0.6636151850615392,
+   "gflops_se": 0.0009872442115708845
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.075,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.66
+   },
+   "train_top1": 53.582694907616045,
+   "train_gflops": 0.43477066486245053,
+   "gflops_se": 0.0005384353581337228
+  },
+  {
+   "config": {
+    "alpha": 0.945,
+    "beta": 0.015,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.835
+   },
+   "train_top1": 71.46862951279356,
+   "train_gflops": 0.7929359269244404,
+   "gflops_se": 0.0014614848804084543
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.05,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.905
+   },
+   "train_top1": 71.82915227079265,
+   "train_gflops": 0.9042593439719594,
+   "gflops_se": 0.0016487226897058517
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.075,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.665
+   },
+   "train_top1": 35.74683290771619,
+   "train_gflops": 0.35641888748605477,
+   "gflops_se": 0.0005263914482482979
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.08,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.905
+   },
+   "train_top1": 71.55375294176557,
+   "train_gflops": 0.8881376833560664,
+   "gflops_se": 0.0013636102412259274
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.705
+   },
+   "train_top1": 69.21035501477142,
+   "train_gflops": 0.6743551150736568,
+   "gflops_se": 0.0007752794645010419
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.09,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.925
+   },
+   "train_top1": 71.93430474187572,
+   "train_gflops": 0.9658856040907315,
+   "gflops_se": 0.0019916739940454547
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.9
+   },
+   "train_top1": 71.69896349707075,
+   "train_gflops": 0.8813946008464273,
+   "gflops_se": 0.0017895698859977736
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.095,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.935
+   },
+   "train_top1": 72.1095588603475,
+   "train_gflops": 1.0055818478521856,
+   "gflops_se": 0.0019965415568142858
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.01,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.685
+   },
+   "train_top1": 72.05948625506986,
+   "train_gflops": 1.0367376936141406,
+   "gflops_se": 0.001222964033753937
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.09,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.875
+   },
+   "train_top1": 70.39707575985179,
+   "train_gflops": 0.7399048608386161,
+   "gflops_se": 0.0012572491929766132
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.015,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.815
+   },
+   "train_top1": 71.66891993390416,
+   "train_gflops": 0.8018193536147413,
+   "gflops_se": 0.0016246714374071021
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.06,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.94
+   },
+   "train_top1": 71.64388363126534,
+   "train_gflops": 1.0069457645265636,
+   "gflops_se": 0.0017474010484018203
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.695
+   },
+   "train_top1": 70.38706123879625,
+   "train_gflops": 0.6896353503908668,
+   "gflops_se": 0.0010596573174008553
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.895
+   },
+   "train_top1": 70.9428671573782,
+   "train_gflops": 0.8108240566036754,
+   "gflops_se": 0.0016925029775251878
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.015,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.895
+   },
+   "train_top1": 72.1245806419308,
+   "train_gflops": 0.9744304232208703,
+   "gflops_se": 0.0009371020630353171
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.09,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.925
+   },
+   "train_top1": 71.98938460768113,
+   "train_gflops": 0.9820696582460567,
+   "gflops_se": 0.0014920425811934728
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.02,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.87
+   },
+   "train_top1": 69.97145861499173,
+   "train_gflops": 0.7145506617491362,
+   "gflops_se": 0.0016476606313699073
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.72
+   },
+   "train_top1": 60.63792499123729,
+   "train_gflops": 0.4586404760438636,
+   "gflops_se": 0.0007560356015387384
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.065,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.69
+   },
+   "train_top1": 52.87667117320114,
+   "train_gflops": 0.42096157045636173,
+   "gflops_se": 0.0005215501487221657
+  },
+  {
+   "config": {
+    "alpha": 0.94,
+    "beta": 0.065,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.66
+   },
+   "train_top1": 43.65329728105753,
+   "train_gflops": 0.39873364390526267,
+   "gflops_se": 0.0007522821980770691
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.08,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 62.45556056281608,
+   "train_gflops": 0.5362129503844575,
+   "gflops_se": 0.0007337694905695751
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.72
+   },
+   "train_top1": 69.1402533673827,
+   "train_gflops": 0.6312887832733463,
+   "gflops_se": 0.0006882867039446571
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.84
+   },
+   "train_top1": 71.09809223373892,
+   "train_gflops": 0.7216212541272845,
+   "gflops_se": 0.0011572976929127958
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.08,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.65
+   },
+   "train_top1": 22.53267237494367,
+   "train_gflops": 0.3312352408368134,
+   "gflops_se": 0.00039498611373167306
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.06,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.755
+   },
+   "train_top1": 59.716589054128484,
+   "train_gflops": 0.46986113721536227,
+   "gflops_se": 0.0009234860973039898
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.945
+   },
+   "train_top1": 71.80411596815382,
+   "train_gflops": 1.0204190507628061,
+   "gflops_se": 0.0017088840823920569
+  },
+  {
+   "config": {
+    "alpha": 0.93,
+    "beta": 0.1,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.95
+   },
+   "train_top1": 71.7941014470983,
+   "train_gflops": 1.0433501602699915,
+   "gflops_se": 0.002197612642504867
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.03,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.665
+   },
+   "train_top1": 70.89279455210054,
+   "train_gflops": 0.7410007150303941,
+   "gflops_se": 0.0007845359890076656
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.08,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.825
+   },
+   "train_top1": 63.9377096790346,
+   "train_gflops": 0.5590241500704021,
+   "gflops_se": 0.0008244050103450957
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.08,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.765
+   },
+   "train_top1": 53.4875569575885,
+   "train_gflops": 0.44192005816754293,
+   "gflops_se": 0.0009155253845462083
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.885
+   },
+   "train_top1": 70.27690150718541,
+   "train_gflops": 0.7662575263540133,
+   "gflops_se": 0.0021011632309954073
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.045,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.705
+   },
+   "train_top1": 64.86405287667117,
+   "train_gflops": 0.5174227755237094,
+   "gflops_se": 0.00053343391516177
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.05,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.89
+   },
+   "train_top1": 71.75905062340394,
+   "train_gflops": 0.8541090062863153,
+   "gflops_se": 0.0014192847338041006
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.08,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.675
+   },
+   "train_top1": 43.98377647589004,
+   "train_gflops": 0.41830749377637577,
+   "gflops_se": 0.0004771270913186313
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.07,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.865
+   },
+   "train_top1": 68.61449101196736,
+   "train_gflops": 0.6667031495188023,
+   "gflops_se": 0.0015942113434699284
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.01,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.855
+   },
+   "train_top1": 71.82414501026489,
+   "train_gflops": 0.9058559240210305,
+   "gflops_se": 0.0013858734562898403
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.05,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.795
+   },
+   "train_top1": 60.2623804516549,
+   "train_gflops": 0.5029637712026438,
+   "gflops_se": 0.0011472690601499979
+  },
+  {
+   "config": {
+    "alpha": 0.95,
+    "beta": 0.07,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.69
+   },
+   "train_top1": 47.18341595313204,
+   "train_gflops": 0.41282687328626505,
+   "gflops_se": 0.0007028777751699604
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.915
+   },
+   "train_top1": 71.31340443643283,
+   "train_gflops": 0.8879299201249812,
+   "gflops_se": 0.0017952347947376797
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.06,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.725
+   },
+   "train_top1": 46.923038405688246,
+   "train_gflops": 0.4086488092886686,
+   "gflops_se": 0.0005459200574113825
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.095,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.875
+   },
+   "train_top1": 70.14671273346352,
+   "train_gflops": 0.7401464693533624,
+   "gflops_se": 0.0010926743433566162
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.09,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.835
+   },
+   "train_top1": 63.75744830003505,
+   "train_gflops": 0.5583901754375845,
+   "gflops_se": 0.00111220970484891
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.05,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.83
+   },
+   "train_top1": 63.87762255270142,
+   "train_gflops": 0.5534092413038906,
+   "gflops_se": 0.0009279746989346364
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.085,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.73
+   },
+   "train_top1": 37.64458464773922,
+   "train_gflops": 0.38578536007771264,
+   "gflops_se": 0.0006744529661236038
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.95
+   },
+   "train_top1": 71.76906514445946,
+   "train_gflops": 1.0177563104741876,
+   "gflops_se": 0.002141622237962437
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.04,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.84
+   },
+   "train_top1": 71.70397075759851,
+   "train_gflops": 0.7806928643076461,
+   "gflops_se": 0.0008404184500144209
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.03,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.82
+   },
+   "train_top1": 71.04801962846128,
+   "train_gflops": 0.7089971750366031,
+   "gflops_se": 0.0011855893224793372
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.7
+   },
+   "train_top1": 65.63517099794703,
+   "train_gflops": 0.5360205826704723,
+   "gflops_se": 0.0009545298483603089
+  },
+  {
+   "config": {
+    "alpha": 0.945,
+    "beta": 0.035,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.825
+   },
+   "train_top1": 69.47573982274298,
+   "train_gflops": 0.6424567687146362,
+   "gflops_se": 0.0014521569798943124
+  },
+  {
+   "config": {
+    "alpha": 0.935,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.71
+   },
+   "train_top1": 64.02283310800661,
+   "train_gflops": 0.499167203795904,
+   "gflops_se": 0.0009176585002553548
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.045,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.84
+   },
+   "train_top1": 65.40984427419758,
+   "train_gflops": 0.5896498273793,
+   "gflops_se": 0.0011168317313912561
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.87
+   },
+   "train_top1": 69.21536227529919,
+   "train_gflops": 0.6970860913797006,
+   "gflops_se": 0.0015574476942712956
+  },
+  {
+   "config": {
+    "alpha": 0.935,
+    "beta": 0.045,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.69
+   },
+   "train_top1": 60.83320815182014,
+   "train_gflops": 0.4657571358758199,
+   "gflops_se": 0.0006453523131031536
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.075,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 69.22537679635471,
+   "train_gflops": 0.6874377082545692,
+   "gflops_se": 0.0013682448617513886
+  },
+  {
+   "config": {
+    "alpha": 0.94,
+    "beta": 0.03,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.685
+   },
+   "train_top1": 67.55795904060888,
+   "train_gflops": 0.5832047260015022,
+   "gflops_se": 0.0010518494377829944
+  },
+  {
+   "config": {
+    "alpha": 0.955,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.735
+   },
+   "train_top1": 68.66456361724501,
+   "train_gflops": 0.6010972383940715,
+   "gflops_se": 0.0008386288299198699
+  },
+  {
+   "config": {
+    "alpha": 0.935,
+    "beta": 0.075,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.805
+   },
+   "train_top1": 58.08422212207701,
+   "train_gflops": 0.4959446897617546,
+   "gflops_se": 0.0008558740192959276
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.94
+   },
+   "train_top1": 71.75905062340394,
+   "train_gflops": 1.0022300329557858,
+   "gflops_se": 0.0017522950912272155
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.07,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.945
+   },
+   "train_top1": 71.85919583395923,
+   "train_gflops": 1.0095640939970958,
+   "gflops_se": 0.0015662543878729137
+  },
+  {
+   "config": {
+    "alpha": 0.985,
+    "beta": 0.015,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.685
+   },
+   "train_top1": 71.91928296029242,
+   "train_gflops": 0.9223008573151069,
+   "gflops_se": 0.0010234758166880965
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.07,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.845
+   },
+   "train_top1": 67.70316959591408,
+   "train_gflops": 0.6320185035501478,
+   "gflops_se": 0.0010535679178371514
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.01,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.765
+   },
+   "train_top1": 70.89780181262832,
+   "train_gflops": 0.7540039760853237,
+   "gflops_se": 0.001764642108647151
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.07,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.75
+   },
+   "train_top1": 60.64293225176506,
+   "train_gflops": 0.49364312544389366,
+   "gflops_se": 0.0005558486662453074
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.925
+   },
+   "train_top1": 72.21971859195834,
+   "train_gflops": 1.0219318581959842,
+   "gflops_se": 0.001221981940157167
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.06,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.82
+   },
+   "train_top1": 66.91702969305493,
+   "train_gflops": 0.5832804026670673,
+   "gflops_se": 0.0011946160674292862
+  },
+  {
+   "config": {
+    "alpha": 0.915,
+    "beta": 0.065,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.88
+   },
+   "train_top1": 70.17174903610236,
+   "train_gflops": 0.7499999636561013,
+   "gflops_se": 0.0015617305034378057
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.075,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.9
+   },
+   "train_top1": 71.0430123679335,
+   "train_gflops": 0.8310400053838065,
+   "gflops_se": 0.0021675683836156613
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.03,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.71
+   },
+   "train_top1": 60.63291773070953,
+   "train_gflops": 0.4767064032254769,
+   "gflops_se": 0.0009700122783490972
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.66
+   },
+   "train_top1": 68.19388112763507,
+   "train_gflops": 0.6019443038710129,
+   "gflops_se": 0.0008463253264580769
+  },
+  {
+   "config": {
+    "alpha": 0.945,
+    "beta": 0.015,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.82
+   },
+   "train_top1": 71.54373842071003,
+   "train_gflops": 0.7875851658312553,
+   "gflops_se": 0.0015652882800801864
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.06,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.78
+   },
+   "train_top1": 53.071954333783985,
+   "train_gflops": 0.4359177624323268,
+   "gflops_se": 0.0007026676466332061
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.085,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.865
+   },
+   "train_top1": 69.55585599118722,
+   "train_gflops": 0.7062795568037654,
+   "gflops_se": 0.0010550985900046382
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.915
+   },
+   "train_top1": 72.14961694456963,
+   "train_gflops": 0.9732441394902608,
+   "gflops_se": 0.0014201045846701334
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.01,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.92
+   },
+   "train_top1": 71.48865855490462,
+   "train_gflops": 0.9102490346522457,
+   "gflops_se": 0.0019614394683346395
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.015,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.715
+   },
+   "train_top1": 72.15462420509739,
+   "train_gflops": 0.9476402540932352,
+   "gflops_se": 0.0008005746142143165
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.03,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.785
+   },
+   "train_top1": 63.43197636573031,
+   "train_gflops": 0.5124072049912373,
+   "gflops_se": 0.0010610638725937341
+  },
+  {
+   "config": {
+    "alpha": 0.975,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.66
+   },
+   "train_top1": 71.62886184968204,
+   "train_gflops": 0.8358936616590055,
+   "gflops_se": 0.001245664602137442
+  },
+  {
+   "config": {
+    "alpha": 0.92,
+    "beta": 0.075,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.755
+   },
+   "train_top1": 46.787842371438586,
+   "train_gflops": 0.40513100314175554,
+   "gflops_se": 0.000652092818589625
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.045,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.925
+   },
+   "train_top1": 72.2547694156527,
+   "train_gflops": 1.0071671815684744,
+   "gflops_se": 0.0015881888010924221
+  },
+  {
+   "config": {
+    "alpha": 0.9,
+    "beta": 0.095,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.885
+   },
+   "train_top1": 70.24685794401883,
+   "train_gflops": 0.7613764304449452,
+   "gflops_se": 0.0020613433848787038
+  },
+  {
+   "config": {
+    "alpha": 0.91,
+    "beta": 0.06,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.72
+   },
+   "train_top1": 47.07826348204897,
+   "train_gflops": 0.39453196661238793,
+   "gflops_se": 0.00040937934805478527
+  },
+  {
+   "config": {
+    "alpha": 0.945,
+    "beta": 0.015,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.755
+   },
+   "train_top1": 71.43357868909919,
+   "train_gflops": 0.7922788706632617,
+   "gflops_se": 0.001433436081198508
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.1,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.93
+   },
+   "train_top1": 72.0945370787642,
+   "train_gflops": 0.9936726795902058,
+   "gflops_se": 0.0014594456402156975
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.1,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 10,
+    "theta_min": 0.765
+   },
+   "train_top1": 50.07761253818036,
+   "train_gflops": 0.45245384832326874,
+   "gflops_se": 0.00032880458560116
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.06,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.92
+   },
+   "train_top1": 72.00440638926443,
+   "train_gflops": 0.9676657687118322,
+   "gflops_se": 0.001782807491277672
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.06,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.8
+   },
+   "train_top1": 57.5234089429673,
+   "train_gflops": 0.4778705118678083,
+   "gflops_se": 0.000791923973579469
+  },
+  {
+   "config": {
+    "alpha": 0.925,
+    "beta": 0.075,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 8,
+    "theta_min": 0.84
+   },
+   "train_top1": 65.06935055830955,
+   "train_gflops": 0.5919576845209554,
+   "gflops_se": 0.0011937668100861017
+  },
+  {
+   "config": {
+    "alpha": 0.975,
+    "beta": 0.045,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.78
+   },
+   "train_top1": 69.78118271493666,
+   "train_gflops": 0.6161578365397826,
+   "gflops_se": 0.0010881805690775652
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.04,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.775
+   },
+   "train_top1": 70.49722097040708,
+   "train_gflops": 0.6882165502057984,
+   "gflops_se": 0.0006562813541176221
+  },
+  {
+   "config": {
+    "alpha": 0.905,
+    "beta": 0.065,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.835
+   },
+   "train_top1": 63.52711431575785,
+   "train_gflops": 0.5546965998009113,
+   "gflops_se": 0.0011051605134887927
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.96434830504231,
+   "train_gflops": 0.8662977959673527,
+   "gflops_se": 0.000993408059121361
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.97436282609785,
+   "train_gflops": 0.8721186845149467,
+   "gflops_se": 0.0009928889962330983
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.015,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.0945370787642,
+   "train_gflops": 0.9655840758187372,
+   "gflops_se": 0.0008171889226752952
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.02944269190326,
+   "train_gflops": 0.9104055597704671,
+   "gflops_se": 0.0011215670921924518
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.03,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.0394572129588,
+   "train_gflops": 0.8568843368804767,
+   "gflops_se": 0.0008644377817001271
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.86
+   },
+   "train_top1": 71.93931200240348,
+   "train_gflops": 0.8376937267742226,
+   "gflops_se": 0.001288299490738881
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.85
+   },
+   "train_top1": 72.06449351559762,
+   "train_gflops": 0.8652867413846077,
+   "gflops_se": 0.0009774947003565332
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.15462420509739,
+   "train_gflops": 0.8718173652083521,
+   "gflops_se": 0.0011136104380702972
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.865
+   },
+   "train_top1": 72.13459516298633,
+   "train_gflops": 0.8853570813487557,
+   "gflops_se": 0.001110436415350609
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.87
+   },
+   "train_top1": 72.08952981823644,
+   "train_gflops": 0.8941357913967253,
+   "gflops_se": 0.0011243679987373834
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.10455159981974,
+   "train_gflops": 0.8851017340231335,
+   "gflops_se": 0.0011152389536676793
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.86
+   },
+   "train_top1": 72.11456612087527,
+   "train_gflops": 0.8751903622108057,
+   "gflops_se": 0.0010919295104787666
+  },
+  {
+   "config": {
+    "alpha": 0.99,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.05447899454208,
+   "train_gflops": 0.8584999595557559,
+   "gflops_se": 0.0010432528295942253
+  },
+  {
+   "config": {
+    "alpha": 0.995,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 71.99439186820891,
+   "train_gflops": 0.8653851132814582,
+   "gflops_se": 0.0009944804546256024
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.015,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.15963146562515,
+   "train_gflops": 0.9645758434273697,
+   "gflops_se": 0.0008150541884574013
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.02,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.0244354313755,
+   "train_gflops": 0.9057947260327475,
+   "gflops_se": 0.0011301957799454427
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.03,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.07450803665314,
+   "train_gflops": 0.8486843985763357,
+   "gflops_se": 0.0010358177967766682
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.035,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 71.86921035501477,
+   "train_gflops": 0.8264997949811226,
+   "gflops_se": 0.001123351157473302
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.845
+   },
+   "train_top1": 72.1095588603475,
+   "train_gflops": 0.8590817616968605,
+   "gflops_se": 0.0010126008405873374
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.14961694456963,
+   "train_gflops": 0.8784719239857794,
+   "gflops_se": 0.0010973138694640382
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.01942817084773,
+   "train_gflops": 0.8685361234526063,
+   "gflops_se": 0.0011107152083831653
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.0094136497922,
+   "train_gflops": 0.8769321247905463,
+   "gflops_se": 0.0011285459878838788
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 71.92929748134796,
+   "train_gflops": 0.8714156862554704,
+   "gflops_se": 0.0011223940603682506
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 71.90426117870913,
+   "train_gflops": 0.8654356163957739,
+   "gflops_se": 0.00108811652775952
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.04446447348656,
+   "train_gflops": 0.8762489535842972,
+   "gflops_se": 0.0011681451792404267
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 71.96935556557008,
+   "train_gflops": 0.8707325150492214,
+   "gflops_se": 0.0011356802262680152
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.0,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 71.97436282609785,
+   "train_gflops": 0.8647524451895248,
+   "gflops_se": 0.0011006723654560949
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.10455159981974,
+   "train_gflops": 0.8776335219380101,
+   "gflops_se": 0.0010735941744005279
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.15462420509739,
+   "train_gflops": 0.872079240473086,
+   "gflops_se": 0.0010588737152136389
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.11957338140303,
+   "train_gflops": 0.8659288774290721,
+   "gflops_se": 0.0010318863808120586
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.11456612087527,
+   "train_gflops": 0.8771133685347754,
+   "gflops_se": 0.001097025318872868
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.1245806419308,
+   "train_gflops": 0.8715590870698513,
+   "gflops_se": 0.0010817643586528167
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.01,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.06950077612538,
+   "train_gflops": 0.8654087240258375,
+   "gflops_se": 0.00105370292335877
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.09954433929197,
+   "train_gflops": 0.8782387032781533,
+   "gflops_se": 0.0011334819783529139
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.25,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.11456612087527,
+   "train_gflops": 0.872665500348305,
+   "gflops_se": 0.0011068978429783285
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": false,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.01442091031997,
+   "train_gflops": 0.8664583729095189,
+   "gflops_se": 0.0010864140651654034
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.10455159981974,
+   "train_gflops": 0.8773905681382004,
+   "gflops_se": 0.001140265103235736
+  },
+  {
+   "config": {
+    "alpha": 1.0,
+    "beta": 0.025,
+    "fuse_frac": 0.5,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.855
+   },
+   "train_top1": 72.04446447348656,
+   "train_gflops": 0.8656102377695658,
+   "gflops_se": 0.0010915779815251511
+  },
+  {
+   "config": {
+    "alpha": 0.96,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.6524460467678,
+   "train_gflops": 0.6628165243539131,
+   "gflops_se": 0.0012073721529893846
+  },
+  {
+   "config": {
+    "alpha": 0.965,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.79264934154524,
+   "train_gflops": 0.6788040050008513,
+   "gflops_se": 0.0012137199378719605
+  },
+  {
+   "config": {
+    "alpha": 0.975,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.23328826798858,
+   "train_gflops": 0.7108990918431726,
+   "gflops_se": 0.001027072569147053
+  },
+  {
+   "config": {
+    "alpha": 0.98,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.42857142857143,
+   "train_gflops": 0.7279317519106705,
+   "gflops_se": 0.0009204206501717164
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.025,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.56877472334885,
+   "train_gflops": 0.766504350126884,
+   "gflops_se": 0.0013763728107526723
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.03,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.46862951279356,
+   "train_gflops": 0.7265003570312955,
+   "gflops_se": 0.0011303882981547539
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.04,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 70.73256221521206,
+   "train_gflops": 0.6640047338721146,
+   "gflops_se": 0.0010026341122221928
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.045,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.805
+   },
+   "train_top1": 69.91137148865856,
+   "train_gflops": 0.6386776602745982,
+   "gflops_se": 0.0010200545285373142
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.795
+   },
+   "train_top1": 70.90781633368384,
+   "train_gflops": 0.6833137597163889,
+   "gflops_se": 0.001159155072977848
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.8
+   },
+   "train_top1": 70.98793250212809,
+   "train_gflops": 0.6891438190239848,
+   "gflops_se": 0.00113521776604059
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.81
+   },
+   "train_top1": 71.14816483901657,
+   "train_gflops": 0.6999787858506834,
+   "gflops_se": 0.001262461619362705
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 9,
+    "theta_min": 0.815
+   },
+   "train_top1": 71.18321566271094,
+   "train_gflops": 0.7062794689163286,
+   "gflops_se": 0.0010702169581314732
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 8,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.28336087326623,
+   "train_gflops": 0.6984174417032697,
+   "gflops_se": 0.0010210011515184186
+  },
+  {
+   "config": {
+    "alpha": 0.97,
+    "beta": 0.035,
+    "fuse_frac": 0.0,
+    "lam": 0.03,
+    "norm_keep": true,
+    "split_layer": 10,
+    "theta_min": 0.805
+   },
+   "train_top1": 71.21325922587752,
+   "train_gflops": 0.6922584196621101,
+   "gflops_se": 0.0010487346298882901
+  }
+ ]
+}

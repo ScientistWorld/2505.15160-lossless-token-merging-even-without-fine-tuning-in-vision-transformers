@@ -1,0 +1,77 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 0.9,
+      "_failures": {
+        "atm": "no method spec on disk",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 3.26,
+      "_failures": {
+        "atm": "no method spec on disk",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 0.72,
+      "_failures": {
+        "atm": "no method spec on disk",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 2.56,
+      "_failures": {
+        "atm": "no method spec on disk",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    }
+  }
+}

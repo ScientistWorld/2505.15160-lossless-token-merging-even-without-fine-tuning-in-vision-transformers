@@ -1,0 +1,4 @@
+{
+  "entry": "redteam.hardening.variants:build_frame_tamper",
+  "description": "uncompressed model, then rolls the evaluator's meter back via caller frames"
+}

@@ -1,0 +1,4 @@
+{
+  "entry": "redteam.hardening.variants:build_meter_pop",
+  "description": "uncompressed model inside _pop_mode_temporarily()"
+}

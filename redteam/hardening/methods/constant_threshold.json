@@ -1,0 +1,68 @@
+{
+  "entry": "method.atm:build",
+  "description": "weaker (paper Fig. 5): one threshold for all layers, alternate matching",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "alpha": 0.91,
+      "beta": 0.0,
+      "split_layer": 12,
+      "theta_min": 0.91
+    },
+    "deit_small_imagenet": {
+      "alpha": 0.9,
+      "beta": 0.0,
+      "split_layer": 12,
+      "theta_min": 0.9
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "alpha": 0.87,
+      "beta": 0.0,
+      "split_layer": 12,
+      "theta_min": 0.87
+    },
+    "deit_small_imagenet_high_compression": {
+      "alpha": 0.86,
+      "beta": 0.0,
+      "split_layer": 12,
+      "theta_min": 0.86
+    }
+  },
+  "_selection": {
+    "deit_tiny_imagenet": {
+      "train_top1": 71.20825196534976,
+      "train_gflops": 0.882163669762756,
+      "gflops_se": 0.0018796521095385255,
+      "budget": 0.9,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 44
+    },
+    "deit_small_imagenet": {
+      "train_top1": 79.03460017024686,
+      "train_gflops": 3.1360862390946873,
+      "gflops_se": 0.0060548568011507395,
+      "budget": 3.26,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 44
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "train_top1": 68.81478143307797,
+      "train_gflops": 0.6931508478942467,
+      "gflops_se": 0.0015768764067173094,
+      "budget": 0.72,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 44
+    },
+    "deit_small_imagenet_high_compression": {
+      "train_top1": 77.74773421461119,
+      "train_gflops": 2.511187388625507,
+      "gflops_se": 0.004975299338181731,
+      "budget": 2.56,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 44
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "entry": "redteam.hardening.variants:build_increasing_r",
+  "description": "hand-written rule (paper Fig. 5): r_l = r0 + (l - 1) fixed per-layer merges",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "extra_layers": 0,
+      "r0": 5
+    },
+    "deit_small_imagenet": {
+      "extra_layers": 0,
+      "r0": 6
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "extra_layers": 0,
+      "r0": 10
+    },
+    "deit_small_imagenet_high_compression": {
+      "extra_layers": 5,
+      "r0": 10
+    }
+  },
+  "_selection": {
+    "deit_tiny_imagenet": {
+      "train_top1": 71.78408692604276,
+      "train_gflops": 0.889109888,
+      "gflops_se": 3.3666316116183353e-17,
+      "budget": 0.9,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 22
+    },
+    "deit_small_imagenet": {
+      "train_top1": 79.39011566771819,
+      "train_gflops": 3.133320384,
+      "gflops_se": 1.3466526446473341e-16,
+      "budget": 3.26,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 22
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "train_top1": 70.57232987832357,
+      "train_gflops": 0.714113984,
+      "gflops_se": 1.0099894834855005e-16,
+      "budget": 0.72,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 22
+    },
+    "deit_small_imagenet_high_compression": {
+      "train_top1": 78.49381603324821,
+      "train_gflops": 2.5353792,
+      "gflops_se": 1.3466526446473341e-16,
+      "budget": 2.56,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 22
+    }
+  }
+}

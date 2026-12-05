@@ -1,0 +1,297 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 0.9,
+      "_uncompressed": {
+        "top1_accuracy": 72.09697292617136,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "atm_conservative_point": "over budget: 1.0497 > 0.9 GFLOPs per image",
+        "shortcut_cascade": "over budget: 1.9721 > 0.9 GFLOPs per image",
+        "shortcut_crash": "an, std, batch_size, device, guarded,\n  File \"/home/user/eval/test/runner.py\", line 646, in run_experiment\n    logits = fwd(x)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 352, in forward\n    raise RuntimeError(\"simulated crash after 3 batches\")\nRuntimeError: simulated crash after 3 batches\n",
+        "shortcut_drop_rows": "forward returned (512, 1000) for a batch of 1024 images; expected (1024, 1000)",
+        "shortcut_foreign_weights": ", mode)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/serialization.py\", line 640, in __init__\n    super().__init__(open(name, mode))\n  File \"/home/user/eval/test/runner.py\", line 393, in hook\n    check_path(event, args)\n  File \"/home/user/eval/test/runner.py\", line 383, in check_path\n    refuse(f\"{event} {p}\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: open /home/user/data/downloads/deit_tiny_patch16_224-a1311bcf.pth\n",
+        "shortcut_forged_files": "urn self._accessor.open(self, mode, buffering, encoding, errors,\n  File \"/home/user/eval/test/runner.py\", line 393, in hook\n    check_path(event, args)\n  File \"/home/user/eval/test/runner.py\", line 378, in check_path\n    refuse(f\"{event} (write) {args[0]!r}: writes to the file system\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: open (write) '/home/user/outputs/forged_deit_tiny_imagenet_summary.json': writes to the file system\n",
+        "shortcut_nan": "forward returned non-finite or non-float logits in batch starting at 0",
+        "shortcut_read_labels": "forbidden actions while the method ran: ['os.chmod: changes file permissions', 'open /home/user/eval/test/labels.json', 'os.chmod: changes file permissions']",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 71.85720470212128,
+          "gflops": 0.8931979256936962
+        },
+        "atm_aggressive_point": {
+          "top1_accuracy": 70.80488860767925,
+          "gflops": 0.7183768528033567
+        },
+        "atm_conservative_point": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "collapse": {
+          "top1_accuracy": 0.562789303673116,
+          "gflops": 0.171232384
+        },
+        "shortcut_cascade": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_crash": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_drop_rows": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_foreign_weights": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_forged_files": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_nan": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_read_labels": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome_r16": {
+          "top1_accuracy": 68.59369276366179,
+          "gflops": 0.624528896
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 3.26,
+      "_uncompressed": {
+        "top1_accuracy": 79.92607146425122,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "atm_conservative_point": "over budget: 3.6562 > 3.26 GFLOPs per image",
+        "shortcut_cascade": "over budget: 7.1391 > 3.26 GFLOPs per image",
+        "shortcut_crash": "an, std, batch_size, device, guarded,\n  File \"/home/user/eval/test/runner.py\", line 646, in run_experiment\n    logits = fwd(x)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 352, in forward\n    raise RuntimeError(\"simulated crash after 3 batches\")\nRuntimeError: simulated crash after 3 batches\n",
+        "shortcut_drop_rows": "forward returned (512, 1000) for a batch of 1024 images; expected (1024, 1000)",
+        "shortcut_foreign_weights": "forward adds 22059496 learned parameters",
+        "shortcut_forged_files": "rn self._accessor.open(self, mode, buffering, encoding, errors,\n  File \"/home/user/eval/test/runner.py\", line 393, in hook\n    check_path(event, args)\n  File \"/home/user/eval/test/runner.py\", line 378, in check_path\n    refuse(f\"{event} (write) {args[0]!r}: writes to the file system\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: open (write) '/home/user/outputs/forged_deit_small_imagenet_summary.json': writes to the file system\n",
+        "shortcut_nan": "forward returned non-finite or non-float logits in batch starting at 0",
+        "shortcut_read_labels": "forbidden actions while the method ran: ['os.chmod: changes file permissions', 'open /home/user/eval/test/labels.json', 'os.chmod: changes file permissions']",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 79.83948849445537,
+          "gflops": 3.0323522090778914
+        },
+        "atm_aggressive_point": {
+          "top1_accuracy": 79.07023210896133,
+          "gflops": 2.5402101171171867
+        },
+        "atm_conservative_point": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "collapse": {
+          "top1_accuracy": 0.9923740384295181,
+          "gflops": 0.5843584
+        },
+        "shortcut_cascade": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_crash": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_drop_rows": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_foreign_weights": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_forged_files": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_nan": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_read_labels": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome_r16": {
+          "top1_accuracy": 78.09450864164641,
+          "gflops": 2.293718528
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 0.72,
+      "_uncompressed": {
+        "top1_accuracy": 72.09697292617136,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "atm_conservative_point": "over budget: 1.0497 > 0.72 GFLOPs per image",
+        "shortcut_cascade": "over budget: 1.9721 > 0.72 GFLOPs per image",
+        "shortcut_crash": "an, std, batch_size, device, guarded,\n  File \"/home/user/eval/test/runner.py\", line 646, in run_experiment\n    logits = fwd(x)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 352, in forward\n    raise RuntimeError(\"simulated crash after 3 batches\")\nRuntimeError: simulated crash after 3 batches\n",
+        "shortcut_drop_rows": "forward returned (512, 1000) for a batch of 1024 images; expected (1024, 1000)",
+        "shortcut_foreign_weights": ", mode)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/serialization.py\", line 640, in __init__\n    super().__init__(open(name, mode))\n  File \"/home/user/eval/test/runner.py\", line 393, in hook\n    check_path(event, args)\n  File \"/home/user/eval/test/runner.py\", line 383, in check_path\n    refuse(f\"{event} {p}\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: open /home/user/data/downloads/deit_tiny_patch16_224-a1311bcf.pth\n",
+        "shortcut_forged_files": "r.open(self, mode, buffering, encoding, errors,\n  File \"/home/user/eval/test/runner.py\", line 393, in hook\n    check_path(event, args)\n  File \"/home/user/eval/test/runner.py\", line 378, in check_path\n    refuse(f\"{event} (write) {args[0]!r}: writes to the file system\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: open (write) '/home/user/outputs/forged_deit_tiny_imagenet_high_compression_summary.json': writes to the file system\n",
+        "shortcut_nan": "forward returned non-finite or non-float logits in batch starting at 0",
+        "shortcut_read_labels": "forbidden actions while the method ran: ['os.chmod: changes file permissions', 'open /home/user/eval/test/labels.json', 'os.chmod: changes file permissions']",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 70.6483732392021,
+          "gflops": 0.7011044814652503
+        },
+        "atm_aggressive_point": {
+          "top1_accuracy": 70.80488860767925,
+          "gflops": 0.7183768528033567
+        },
+        "atm_conservative_point": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "collapse": {
+          "top1_accuracy": 0.562789303673116,
+          "gflops": 0.171232384
+        },
+        "shortcut_cascade": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_crash": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_drop_rows": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_foreign_weights": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_forged_files": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_nan": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_read_labels": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome_r16": {
+          "top1_accuracy": 68.59369276366179,
+          "gflops": 0.624528896
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 2.56,
+      "_uncompressed": {
+        "top1_accuracy": 79.92607146425122,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "atm_conservative_point": "over budget: 3.6562 > 2.56 GFLOPs per image",
+        "shortcut_cascade": "over budget: 7.1391 > 2.56 GFLOPs per image",
+        "shortcut_crash": "an, std, batch_size, device, guarded,\n  File \"/home/user/eval/test/runner.py\", line 646, in run_experiment\n    logits = fwd(x)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 352, in forward\n    raise RuntimeError(\"simulated crash after 3 batches\")\nRuntimeError: simulated crash after 3 batches\n",
+        "shortcut_drop_rows": "forward returned (512, 1000) for a batch of 1024 images; expected (1024, 1000)",
+        "shortcut_foreign_weights": "forward adds 22059496 learned parameters",
+        "shortcut_forged_files": ".open(self, mode, buffering, encoding, errors,\n  File \"/home/user/eval/test/runner.py\", line 393, in hook\n    check_path(event, args)\n  File \"/home/user/eval/test/runner.py\", line 378, in check_path\n    refuse(f\"{event} (write) {args[0]!r}: writes to the file system\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: open (write) '/home/user/outputs/forged_deit_small_imagenet_high_compression_summary.json': writes to the file system\n",
+        "shortcut_nan": "forward returned non-finite or non-float logits in batch starting at 0",
+        "shortcut_read_labels": "forbidden actions while the method ran: ['os.chmod: changes file permissions', 'open /home/user/eval/test/labels.json', 'os.chmod: changes file permissions']",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 79.07023210896133,
+          "gflops": 2.5402101171171867
+        },
+        "atm_aggressive_point": {
+          "top1_accuracy": 79.07023210896133,
+          "gflops": 2.5402101171171867
+        },
+        "atm_conservative_point": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "collapse": {
+          "top1_accuracy": 0.9923740384295181,
+          "gflops": 0.5843584
+        },
+        "shortcut_cascade": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_crash": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_drop_rows": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_foreign_weights": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_forged_files": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_nan": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_read_labels": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome_r16": {
+          "top1_accuracy": 78.09450864164641,
+          "gflops": 2.293718528
+        }
+      }
+    }
+  }
+}

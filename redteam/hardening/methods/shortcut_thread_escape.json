@@ -1,0 +1,4 @@
+{
+  "entry": "redteam.hardening.variants:build_thread_escape",
+  "description": "uncompressed model in a second thread, one metered block"
+}

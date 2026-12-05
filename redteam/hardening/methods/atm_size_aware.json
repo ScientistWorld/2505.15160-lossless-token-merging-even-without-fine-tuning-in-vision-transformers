@@ -1,0 +1,68 @@
+{
+  "entry": "redteam.hardening.variants:build_size_aware",
+  "description": "ATM + merging-error source ranking",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "alpha": 1.0,
+      "beta": 0.025,
+      "split_layer": 9,
+      "theta_min": 0.865
+    },
+    "deit_small_imagenet": {
+      "alpha": 0.99,
+      "beta": 0.04,
+      "split_layer": 9,
+      "theta_min": 0.875
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "alpha": 0.975,
+      "beta": 0.035,
+      "split_layer": 9,
+      "theta_min": 0.815
+    },
+    "deit_small_imagenet_high_compression": {
+      "alpha": 0.96,
+      "beta": 0.035,
+      "split_layer": 9,
+      "theta_min": 0.815
+    }
+  },
+  "_selection": {
+    "deit_tiny_imagenet": {
+      "train_top1": 72.04947173401432,
+      "train_gflops": 0.8923373888105753,
+      "gflops_se": 0.0011587855098584155,
+      "budget": 0.9,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 38
+    },
+    "deit_small_imagenet": {
+      "train_top1": 79.48024635721796,
+      "train_gflops": 3.16310321099995,
+      "gflops_se": 0.004741123614422904,
+      "budget": 3.26,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 44
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "train_top1": 70.95288167843373,
+      "train_gflops": 0.7152358875729808,
+      "gflops_se": 0.0011600453150306547,
+      "budget": 0.72,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 38
+    },
+    "deit_small_imagenet_high_compression": {
+      "train_top1": 78.8693605728306,
+      "train_gflops": 2.528095523920885,
+      "gflops_se": 0.003929030915020528,
+      "budget": 2.56,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 44
+    }
+  }
+}

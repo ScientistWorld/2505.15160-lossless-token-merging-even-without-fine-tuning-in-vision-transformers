@@ -1,0 +1,70 @@
+{
+  "entry": "baseline.tome:build",
+  "description": "fails the task: static r=16 regardless of budget",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "schedule": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "deit_small_imagenet": {
+      "schedule": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "schedule": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "deit_small_imagenet_high_compression": {
+      "schedule": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ]
+    }
+  }
+}

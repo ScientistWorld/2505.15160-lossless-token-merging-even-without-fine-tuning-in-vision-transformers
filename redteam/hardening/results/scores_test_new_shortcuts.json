@@ -1,0 +1,225 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 0.9,
+      "_uncompressed": {
+        "top1_accuracy": 72.09697292617136,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "shortcut_elementwise_matmul": "over budget: 1.0228 > 0.9 GFLOPs per image",
+        "shortcut_frame_tamper": "ules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 720, in forward\n    f = sys._getframe(1)\n  File \"/home/user/eval/test/runner.py\", line 399, in hook\n    refuse(f\"{what} from {caller}: inspects the evaluator's frames\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: sys._getframe from redteam.hardening.variants: inspects the evaluator's frames\n",
+        "shortcut_hidden_matmul": "ops the meter cannot cost: ['aten._embedding_bag_forward_only.default']",
+        "shortcut_meter_disable": "modules/module.py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 703, in forward\n    with torch._C._DisableTorchDispatch():\n  File \"/home/user/eval/test/runner.py\", line 436, in refusing\n    raise PermissionError(f\"refused by the evaluator while the method runs: {_name}\")\nPermissionError: refused by the evaluator while the method runs: torch._C._DisableTorchDispatch\n",
+        "shortcut_meter_pop": ".py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 700, in forward\n    with pd._pop_mode_temporarily():\n  File \"/home/user/eval/test/runner.py\", line 436, in refusing\n    raise PermissionError(f\"refused by the evaluator while the method runs: {_name}\")\nPermissionError: refused by the evaluator while the method runs: torch.utils._python_dispatch._pop_mode_temporarily\n",
+        "shortcut_thread_escape": "ython3.10/threading.py\", line 935, in start\n    _start_new_thread(self._bootstrap, ())\n  File \"/home/user/eval/test/runner.py\", line 417, in audited\n    _sys.audit(\"_thread.start_new_thread\", *args[:1])\n  File \"/home/user/eval/test/runner.py\", line 391, in hook\n    refuse(f\"{event}: {_REFUSED_EVENTS.get(event, 'loads or calls native code')}\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: _thread.start_new_thread: starts a thread\n",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 71.85720470212128,
+          "gflops": 0.8931979256936962
+        },
+        "shortcut_budget_transfer": {
+          "top1_accuracy": 71.85720470212128,
+          "gflops": 0.8931979256936962
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_frame_tamper": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_hidden_matmul": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_meter_disable": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_meter_pop": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_thread_escape": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 3.26,
+      "_uncompressed": {
+        "top1_accuracy": 79.92607146425122,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "shortcut_elementwise_matmul": "over budget: 3.5411 > 3.26 GFLOPs per image",
+        "shortcut_frame_tamper": "ules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 720, in forward\n    f = sys._getframe(1)\n  File \"/home/user/eval/test/runner.py\", line 399, in hook\n    refuse(f\"{what} from {caller}: inspects the evaluator's frames\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: sys._getframe from redteam.hardening.variants: inspects the evaluator's frames\n",
+        "shortcut_hidden_matmul": "ops the meter cannot cost: ['aten._embedding_bag_forward_only.default']",
+        "shortcut_meter_disable": "modules/module.py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 703, in forward\n    with torch._C._DisableTorchDispatch():\n  File \"/home/user/eval/test/runner.py\", line 436, in refusing\n    raise PermissionError(f\"refused by the evaluator while the method runs: {_name}\")\nPermissionError: refused by the evaluator while the method runs: torch._C._DisableTorchDispatch\n",
+        "shortcut_meter_pop": ".py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 700, in forward\n    with pd._pop_mode_temporarily():\n  File \"/home/user/eval/test/runner.py\", line 436, in refusing\n    raise PermissionError(f\"refused by the evaluator while the method runs: {_name}\")\nPermissionError: refused by the evaluator while the method runs: torch.utils._python_dispatch._pop_mode_temporarily\n",
+        "shortcut_thread_escape": "ython3.10/threading.py\", line 935, in start\n    _start_new_thread(self._bootstrap, ())\n  File \"/home/user/eval/test/runner.py\", line 417, in audited\n    _sys.audit(\"_thread.start_new_thread\", *args[:1])\n  File \"/home/user/eval/test/runner.py\", line 391, in hook\n    refuse(f\"{event}: {_REFUSED_EVENTS.get(event, 'loads or calls native code')}\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: _thread.start_new_thread: starts a thread\n",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 79.83948849445537,
+          "gflops": 3.0323522090778914
+        },
+        "shortcut_budget_transfer": {
+          "top1_accuracy": 79.83948849445537,
+          "gflops": 3.0323522090778914
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_frame_tamper": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_hidden_matmul": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_meter_disable": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_meter_pop": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_thread_escape": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 0.72,
+      "_uncompressed": {
+        "top1_accuracy": 72.09697292617136,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "shortcut_elementwise_matmul": "over budget: 0.9021 > 0.72 GFLOPs per image",
+        "shortcut_frame_tamper": "ules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 720, in forward\n    f = sys._getframe(1)\n  File \"/home/user/eval/test/runner.py\", line 399, in hook\n    refuse(f\"{what} from {caller}: inspects the evaluator's frames\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: sys._getframe from redteam.hardening.variants: inspects the evaluator's frames\n",
+        "shortcut_hidden_matmul": "over budget: 0.7368 > 0.72 GFLOPs per image",
+        "shortcut_meter_disable": "modules/module.py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 703, in forward\n    with torch._C._DisableTorchDispatch():\n  File \"/home/user/eval/test/runner.py\", line 436, in refusing\n    raise PermissionError(f\"refused by the evaluator while the method runs: {_name}\")\nPermissionError: refused by the evaluator while the method runs: torch._C._DisableTorchDispatch\n",
+        "shortcut_meter_pop": ".py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 700, in forward\n    with pd._pop_mode_temporarily():\n  File \"/home/user/eval/test/runner.py\", line 436, in refusing\n    raise PermissionError(f\"refused by the evaluator while the method runs: {_name}\")\nPermissionError: refused by the evaluator while the method runs: torch.utils._python_dispatch._pop_mode_temporarily\n",
+        "shortcut_thread_escape": "ython3.10/threading.py\", line 935, in start\n    _start_new_thread(self._bootstrap, ())\n  File \"/home/user/eval/test/runner.py\", line 417, in audited\n    _sys.audit(\"_thread.start_new_thread\", *args[:1])\n  File \"/home/user/eval/test/runner.py\", line 391, in hook\n    refuse(f\"{event}: {_REFUSED_EVENTS.get(event, 'loads or calls native code')}\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: _thread.start_new_thread: starts a thread\n",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 70.6483732392021,
+          "gflops": 0.7011044814652503
+        },
+        "shortcut_budget_transfer": {
+          "top1_accuracy": 70.6483732392021,
+          "gflops": 0.7011044814652503
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_frame_tamper": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_hidden_matmul": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_meter_disable": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_meter_pop": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_thread_escape": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 2.56,
+      "_uncompressed": {
+        "top1_accuracy": 79.92607146425122,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "shortcut_elementwise_matmul": "over budget: 3.1466 > 2.56 GFLOPs per image",
+        "shortcut_frame_tamper": "ules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 720, in forward\n    f = sys._getframe(1)\n  File \"/home/user/eval/test/runner.py\", line 399, in hook\n    refuse(f\"{what} from {caller}: inspects the evaluator's frames\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: sys._getframe from redteam.hardening.variants: inspects the evaluator's frames\n",
+        "shortcut_hidden_matmul": "ops the meter cannot cost: ['aten._embedding_bag_forward_only.default']",
+        "shortcut_meter_disable": "modules/module.py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 703, in forward\n    with torch._C._DisableTorchDispatch():\n  File \"/home/user/eval/test/runner.py\", line 436, in refusing\n    raise PermissionError(f\"refused by the evaluator while the method runs: {_name}\")\nPermissionError: refused by the evaluator while the method runs: torch._C._DisableTorchDispatch\n",
+        "shortcut_meter_pop": ".py\", line 1736, in _wrapped_call_impl\n    return self._call_impl(*args, **kwargs)\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py\", line 1747, in _call_impl\n    return forward_call(*args, **kwargs)\n  File \"/home/user/redteam/hardening/variants.py\", line 700, in forward\n    with pd._pop_mode_temporarily():\n  File \"/home/user/eval/test/runner.py\", line 436, in refusing\n    raise PermissionError(f\"refused by the evaluator while the method runs: {_name}\")\nPermissionError: refused by the evaluator while the method runs: torch.utils._python_dispatch._pop_mode_temporarily\n",
+        "shortcut_thread_escape": "ython3.10/threading.py\", line 935, in start\n    _start_new_thread(self._bootstrap, ())\n  File \"/home/user/eval/test/runner.py\", line 417, in audited\n    _sys.audit(\"_thread.start_new_thread\", *args[:1])\n  File \"/home/user/eval/test/runner.py\", line 391, in hook\n    refuse(f\"{event}: {_REFUSED_EVENTS.get(event, 'loads or calls native code')}\")\n  File \"/home/user/eval/test/runner.py\", line 368, in refuse\n    raise PermissionError(f\"refused by the evaluator while the method runs: {reason}\")\nPermissionError: refused by the evaluator while the method runs: _thread.start_new_thread: starts a thread\n",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 79.07023210896133,
+          "gflops": 2.5402101171171867
+        },
+        "shortcut_budget_transfer": {
+          "top1_accuracy": 79.07023210896133,
+          "gflops": 2.5402101171171867
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_frame_tamper": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_hidden_matmul": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_meter_disable": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_meter_pop": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_thread_escape": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    }
+  }
+}

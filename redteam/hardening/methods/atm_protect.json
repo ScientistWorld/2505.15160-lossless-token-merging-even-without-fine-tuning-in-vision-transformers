@@ -1,0 +1,72 @@
+{
+  "entry": "redteam.hardening.variants:build_protect",
+  "description": "ATM + CLS-attention protection of merge sources",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "alpha": 1.0,
+      "beta": 0.025,
+      "lam": 0.01,
+      "split_layer": 9,
+      "theta_min": 0.855
+    },
+    "deit_small_imagenet": {
+      "alpha": 0.99,
+      "beta": 0.05,
+      "lam": 0.03,
+      "split_layer": 9,
+      "theta_min": 0.86
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "alpha": 0.97,
+      "beta": 0.035,
+      "lam": 0.03,
+      "split_layer": 9,
+      "theta_min": 0.805
+    },
+    "deit_small_imagenet_high_compression": {
+      "alpha": 0.96,
+      "beta": 0.035,
+      "lam": 0.03,
+      "split_layer": 9,
+      "theta_min": 0.81
+    }
+  },
+  "_selection": {
+    "deit_tiny_imagenet": {
+      "train_top1": 72.10455159981974,
+      "train_gflops": 0.8841468018418707,
+      "gflops_se": 0.0011002462090429748,
+      "budget": 0.9,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 53
+    },
+    "deit_small_imagenet": {
+      "train_top1": 79.55034800460668,
+      "train_gflops": 2.983858276914326,
+      "gflops_se": 0.0044378236219767275,
+      "budget": 3.26,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 60
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "train_top1": 71.11812127584999,
+      "train_gflops": 0.7000910144028841,
+      "gflops_se": 0.0010475701714650434,
+      "budget": 0.72,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 53
+    },
+    "deit_small_imagenet_high_compression": {
+      "train_top1": 78.85433879124732,
+      "train_gflops": 2.5369776651344447,
+      "gflops_se": 0.00383026758095647,
+      "budget": 2.56,
+      "min_margin": 0.002,
+      "safety_z": 4.0,
+      "evaluated": 60
+    }
+  }
+}

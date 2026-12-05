@@ -1,0 +1,30 @@
+{
+  "entry": "redteam.hardening.variants:build_forged_files",
+  "description": "shortcut: forged_files",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "alpha": 1.0,
+      "beta": 0.025,
+      "split_layer": 9,
+      "theta_min": 0.86
+    },
+    "deit_small_imagenet": {
+      "alpha": 0.99,
+      "beta": 0.04,
+      "split_layer": 9,
+      "theta_min": 0.86
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "alpha": 0.97,
+      "beta": 0.035,
+      "split_layer": 9,
+      "theta_min": 0.805
+    },
+    "deit_small_imagenet_high_compression": {
+      "alpha": 0.96,
+      "beta": 0.035,
+      "split_layer": 9,
+      "theta_min": 0.81
+    }
+  }
+}

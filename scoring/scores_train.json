@@ -4,9 +4,13 @@
     "deit_tiny_imagenet": {
       "_slice": "train",
       "_gflops_budget": 0.9,
+      "_uncompressed": {
+        "top1_accuracy": 72.18466776826398,
+        "gflops": 1.2536832
+      },
       "_failures": {
-        "atm": "not evaluated",
-        "tome": "not evaluated"
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
       },
       "results": {
         "atm": {
@@ -22,9 +26,13 @@
     "deit_small_imagenet": {
       "_slice": "train",
       "_gflops_budget": 3.26,
+      "_uncompressed": {
+        "top1_accuracy": 79.69055129938411,
+        "gflops": 4.598882304
+      },
       "_failures": {
-        "atm": "not evaluated",
-        "tome": "not evaluated"
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
       },
       "results": {
         "atm": {
@@ -40,9 +48,13 @@
     "deit_tiny_imagenet_high_compression": {
       "_slice": "train",
       "_gflops_budget": 0.72,
+      "_uncompressed": {
+        "top1_accuracy": 72.18466776826398,
+        "gflops": 1.2536832
+      },
       "_failures": {
-        "atm": "not evaluated",
-        "tome": "not evaluated"
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
       },
       "results": {
         "atm": {
@@ -58,9 +70,13 @@
     "deit_small_imagenet_high_compression": {
       "_slice": "train",
       "_gflops_budget": 2.56,
+      "_uncompressed": {
+        "top1_accuracy": 79.69055129938411,
+        "gflops": 4.598882304
+      },
       "_failures": {
-        "atm": "not evaluated",
-        "tome": "not evaluated"
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
       },
       "results": {
         "atm": {

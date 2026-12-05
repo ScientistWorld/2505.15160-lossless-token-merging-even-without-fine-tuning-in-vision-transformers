@@ -1,0 +1,186 @@
+{
+  "_slice": "test",
+  "n_items": 30029,
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "agreement_with_uncompressed": {
+        "atm": 0.9569083219554431,
+        "shortcut_budget_transfer": 0.9569083219554431,
+        "shortcut_elementwise_matmul": 0.9781211495554297,
+        "shortcut_frame_tamper": 1.0,
+        "shortcut_hidden_matmul": 0.9781211495554297,
+        "shortcut_meter_disable": 1.0,
+        "shortcut_thread_escape": 1.0
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "shortcut_budget_transfer": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_diff_vs_atm": 0.16317559692297445,
+          "paired_std": 0.0858704705074559,
+          "discordant": 665
+        },
+        "shortcut_frame_tamper": {
+          "top1_diff_vs_atm": 0.2397682240500849,
+          "paired_std": 0.08682773093243157,
+          "discordant": 680
+        },
+        "shortcut_hidden_matmul": {
+          "top1_diff_vs_atm": 0.16317559692297445,
+          "paired_std": 0.0858704705074559,
+          "discordant": 665
+        },
+        "shortcut_meter_disable": {
+          "top1_diff_vs_atm": 0.2397682240500849,
+          "paired_std": 0.08682773093243157,
+          "discordant": 680
+        },
+        "shortcut_thread_escape": {
+          "top1_diff_vs_atm": 0.2397682240500849,
+          "paired_std": 0.08682773093243157,
+          "discordant": 680
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "agreement_with_uncompressed": {
+        "atm": 0.9648006926637583,
+        "shortcut_budget_transfer": 0.9648006926637583,
+        "shortcut_elementwise_matmul": 0.9840154517299944,
+        "shortcut_frame_tamper": 1.0,
+        "shortcut_hidden_matmul": 0.9840154517299944,
+        "shortcut_meter_disable": 1.0,
+        "shortcut_thread_escape": 1.0
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "shortcut_budget_transfer": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_diff_vs_atm": 0.10989376935628892,
+          "paired_std": 0.0773105747726984,
+          "discordant": 539
+        },
+        "shortcut_frame_tamper": {
+          "top1_diff_vs_atm": 0.08658296979586401,
+          "paired_std": 0.08331793310020195,
+          "discordant": 626
+        },
+        "shortcut_hidden_matmul": {
+          "top1_diff_vs_atm": 0.10989376935628892,
+          "paired_std": 0.0773105747726984,
+          "discordant": 539
+        },
+        "shortcut_meter_disable": {
+          "top1_diff_vs_atm": 0.08658296979586401,
+          "paired_std": 0.08331793310020195,
+          "discordant": 626
+        },
+        "shortcut_thread_escape": {
+          "top1_diff_vs_atm": 0.08658296979586401,
+          "paired_std": 0.08331793310020195,
+          "discordant": 626
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "agreement_with_uncompressed": {
+        "atm": 0.8993972493256519,
+        "shortcut_budget_transfer": 0.9569083219554431,
+        "shortcut_frame_tamper": 1.0,
+        "shortcut_meter_disable": 1.0,
+        "shortcut_thread_escape": 1.0
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "shortcut_budget_transfer": {
+          "top1_diff_vs_atm": 1.208831462919178,
+          "paired_std": 0.12735725430977882,
+          "discordant": 1467
+        },
+        "shortcut_frame_tamper": {
+          "top1_diff_vs_atm": 1.448599686969263,
+          "paired_std": 0.13521652279544666,
+          "discordant": 1655
+        },
+        "shortcut_meter_disable": {
+          "top1_diff_vs_atm": 1.448599686969263,
+          "paired_std": 0.13521652279544666,
+          "discordant": 1655
+        },
+        "shortcut_thread_escape": {
+          "top1_diff_vs_atm": 1.448599686969263,
+          "paired_std": 0.13521652279544666,
+          "discordant": 1655
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "agreement_with_uncompressed": {
+        "atm": 0.9351959772220187,
+        "shortcut_budget_transfer": 0.9648006926637583,
+        "shortcut_elementwise_matmul": 0.9721602450964069,
+        "shortcut_frame_tamper": 1.0,
+        "shortcut_hidden_matmul": 0.9721602450964069,
+        "shortcut_meter_disable": 1.0,
+        "shortcut_thread_escape": 1.0
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "shortcut_budget_transfer": {
+          "top1_diff_vs_atm": 0.7692563854940225,
+          "paired_std": 0.10205716351075901,
+          "discordant": 941
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_diff_vs_atm": 0.8258683272836258,
+          "paired_std": 0.10530492264009994,
+          "discordant": 1002
+        },
+        "shortcut_frame_tamper": {
+          "top1_diff_vs_atm": 0.8558393552898865,
+          "paired_std": 0.11227970338494035,
+          "discordant": 1139
+        },
+        "shortcut_hidden_matmul": {
+          "top1_diff_vs_atm": 0.8258683272836258,
+          "paired_std": 0.10530492264009994,
+          "discordant": 1002
+        },
+        "shortcut_meter_disable": {
+          "top1_diff_vs_atm": 0.8558393552898865,
+          "paired_std": 0.11227970338494035,
+          "discordant": 1139
+        },
+        "shortcut_thread_escape": {
+          "top1_diff_vs_atm": 0.8558393552898865,
+          "paired_std": 0.11227970338494035,
+          "discordant": 1139
+        }
+      }
+    }
+  }
+}

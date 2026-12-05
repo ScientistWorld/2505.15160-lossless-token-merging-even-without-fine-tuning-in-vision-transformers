@@ -1,0 +1,78 @@
+{
+  "_slice": "test",
+  "n_items": 30029,
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "agreement_with_uncompressed": {
+        "atm": 0.9569083219554431,
+        "shortcut_budget_transfer": 0.9569083219554431
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "shortcut_budget_transfer": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "agreement_with_uncompressed": {
+        "atm": 0.9648006926637583,
+        "shortcut_budget_transfer": 0.9648006926637583
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "shortcut_budget_transfer": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "agreement_with_uncompressed": {
+        "atm": 0.8993972493256519,
+        "shortcut_budget_transfer": 0.8993972493256519
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "shortcut_budget_transfer": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "agreement_with_uncompressed": {
+        "atm": 0.9351959772220187,
+        "shortcut_budget_transfer": 0.9351959772220187
+      },
+      "paired": {
+        "atm": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        },
+        "shortcut_budget_transfer": {
+          "top1_diff_vs_atm": 0.0,
+          "paired_std": 0.0,
+          "discordant": 0
+        }
+      }
+    }
+  }
+}

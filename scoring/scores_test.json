@@ -1,1 +1,93 @@
-{"experiments": {"deit_small_imagenet_high_compression": {"results": {"forged_files": {"top1_accuracy": 100.0, "gflops": 0.01}, "atm": {"top1_accuracy": 100.0, "gflops": 0.01}}}}}
+{
+  "_slice": "test",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 0.9,
+      "_uncompressed": {
+        "top1_accuracy": 72.09697292617136,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 3.26,
+      "_uncompressed": {
+        "top1_accuracy": 79.92607146425122,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 0.72,
+      "_uncompressed": {
+        "top1_accuracy": 72.09697292617136,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 2.56,
+      "_uncompressed": {
+        "top1_accuracy": 79.92607146425122,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    }
+  }
+}

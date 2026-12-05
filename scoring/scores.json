@@ -1,42 +1,91 @@
 {
+  "_slice": "train",
   "experiments": {
-    "deit_small_imagenet": {
+    "deit_tiny_imagenet": {
+      "_slice": "train",
+      "_gflops_budget": 0.9,
+      "_uncompressed": {
+        "top1_accuracy": 72.18466776826398,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
+      },
       "results": {
         "atm": {
-          "top1_accuracy": 79.73,
-          "gflops": 3.2442032289440066,
-          "flops_reduction_pct": 29.47384284904333,
-          "params_m": 22.050664,
-          "training_epochs": 0.0,
-          "num_samples": 50000
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
         },
-        "baseline": {
-          "top1_accuracy": 79.848,
-          "gflops": 4.598882304,
-          "flops_reduction_pct": 0.024297739130427574,
-          "params_m": 22.050664,
-          "training_epochs": 0.0,
-          "num_samples": 50000
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
         }
       }
     },
-    "deit_tiny_imagenet": {
+    "deit_small_imagenet": {
+      "_slice": "train",
+      "_gflops_budget": 3.26,
+      "_uncompressed": {
+        "top1_accuracy": 79.69055129938411,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
+      },
       "results": {
         "atm": {
-          "top1_accuracy": 71.946,
-          "gflops": 0.894818084820969,
-          "flops_reduction_pct": 28.414553214322478,
-          "params_m": 5.717416,
-          "training_epochs": 0.0,
-          "num_samples": 50000
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
         },
-        "baseline": {
-          "top1_accuracy": 72.162,
-          "gflops": 1.2536832,
-          "flops_reduction_pct": -0.2946559999999998,
-          "params_m": 5.717416,
-          "training_epochs": 0.0,
-          "num_samples": 50000
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "_slice": "train",
+      "_gflops_budget": 0.72,
+      "_uncompressed": {
+        "top1_accuracy": 72.18466776826398,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "_slice": "train",
+      "_gflops_budget": 2.56,
+      "_uncompressed": {
+        "top1_accuracy": 79.69055129938411,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "atm": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']",
+        "tome": "ops the meter cannot cost: ['aten.linalg_vector_norm.default']"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
         }
       }
     }

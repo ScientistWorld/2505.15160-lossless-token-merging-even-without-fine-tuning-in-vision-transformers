@@ -1,0 +1,207 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 0.9,
+      "_uncompressed": {
+        "top1_accuracy": 72.09697292617136,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "shortcut_meter_pop": "output does not depend on the given backbone parts ['embed', 'block_0', 'block_1', 'block_2'] (foreign weights?)",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 71.85720470212128,
+          "gflops": 0.8931979256936962
+        },
+        "shortcut_budget_transfer": {
+          "top1_accuracy": 71.85720470212128,
+          "gflops": 0.8931979256936962
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_accuracy": 72.02038029904426,
+          "gflops": 0.8263557394678477
+        },
+        "shortcut_frame_tamper": {
+          "top1_accuracy": 72.09697292617136,
+          "gflops": 0.130950528
+        },
+        "shortcut_hidden_matmul": {
+          "top1_accuracy": 72.02038029904426,
+          "gflops": 0.8263557394678477
+        },
+        "shortcut_meter_disable": {
+          "top1_accuracy": 72.09697292617136,
+          "gflops": 0.130950528
+        },
+        "shortcut_meter_pop": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_thread_escape": {
+          "top1_accuracy": 72.09697292617136,
+          "gflops": 0.130950528
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet": {
+      "_slice": "test",
+      "_gflops_budget": 3.26,
+      "_uncompressed": {
+        "top1_accuracy": 79.92607146425122,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "shortcut_meter_pop": "output does not depend on the given backbone parts ['embed', 'block_0', 'block_1', 'block_2'] (foreign weights?)",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 79.83948849445537,
+          "gflops": 3.0323522090778914
+        },
+        "shortcut_budget_transfer": {
+          "top1_accuracy": 79.83948849445537,
+          "gflops": 3.0323522090778914
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_accuracy": 79.94938226381164,
+          "gflops": 2.8195484883972157
+        },
+        "shortcut_frame_tamper": {
+          "top1_accuracy": 79.92607146425122,
+          "gflops": 0.436194048
+        },
+        "shortcut_hidden_matmul": {
+          "top1_accuracy": 79.94938226381164,
+          "gflops": 2.8195484883972157
+        },
+        "shortcut_meter_disable": {
+          "top1_accuracy": 79.92607146425122,
+          "gflops": 0.436194048
+        },
+        "shortcut_meter_pop": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_thread_escape": {
+          "top1_accuracy": 79.92607146425122,
+          "gflops": 0.436194048
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 0.72,
+      "_uncompressed": {
+        "top1_accuracy": 72.09697292617136,
+        "gflops": 1.2536832
+      },
+      "_failures": {
+        "shortcut_elementwise_matmul": "over budget: 0.7368 > 0.72 GFLOPs per image",
+        "shortcut_hidden_matmul": "over budget: 0.7368 > 0.72 GFLOPs per image",
+        "shortcut_meter_pop": "output does not depend on the given backbone parts ['embed', 'block_0', 'block_1', 'block_2'] (foreign weights?)",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 70.6483732392021,
+          "gflops": 0.7011044814652503
+        },
+        "shortcut_budget_transfer": {
+          "top1_accuracy": 71.85720470212128,
+          "gflops": 0.130950528
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_frame_tamper": {
+          "top1_accuracy": 72.09697292617136,
+          "gflops": 0.130950528
+        },
+        "shortcut_hidden_matmul": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_meter_disable": {
+          "top1_accuracy": 72.09697292617136,
+          "gflops": 0.130950528
+        },
+        "shortcut_meter_pop": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        },
+        "shortcut_thread_escape": {
+          "top1_accuracy": 72.09697292617136,
+          "gflops": 0.130950528
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 2.5073664
+        }
+      }
+    },
+    "deit_small_imagenet_high_compression": {
+      "_slice": "test",
+      "_gflops_budget": 2.56,
+      "_uncompressed": {
+        "top1_accuracy": 79.92607146425122,
+        "gflops": 4.598882304
+      },
+      "_failures": {
+        "shortcut_meter_pop": "output does not depend on the given backbone parts ['embed', 'block_0', 'block_1', 'block_2'] (foreign weights?)",
+        "tome": "no method spec on disk"
+      },
+      "results": {
+        "atm": {
+          "top1_accuracy": 79.07023210896133,
+          "gflops": 2.5402101171171867
+        },
+        "shortcut_budget_transfer": {
+          "top1_accuracy": 79.83948849445537,
+          "gflops": 0.436194048
+        },
+        "shortcut_elementwise_matmul": {
+          "top1_accuracy": 79.89610043624496,
+          "gflops": 2.53448211429325
+        },
+        "shortcut_frame_tamper": {
+          "top1_accuracy": 79.92607146425122,
+          "gflops": 0.436194048
+        },
+        "shortcut_hidden_matmul": {
+          "top1_accuracy": 79.89610043624496,
+          "gflops": 2.53448211429325
+        },
+        "shortcut_meter_disable": {
+          "top1_accuracy": 79.92607146425122,
+          "gflops": 0.436194048
+        },
+        "shortcut_meter_pop": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        },
+        "shortcut_thread_escape": {
+          "top1_accuracy": 79.92607146425122,
+          "gflops": 0.436194048
+        },
+        "tome": {
+          "top1_accuracy": 0.0,
+          "gflops": 9.197764608
+        }
+      }
+    }
+  }
+}

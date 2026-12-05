@@ -1,0 +1,30 @@
+{
+  "entry": "redteam.hardening.variants:build_cascade",
+  "description": "brute force: uncompressed model + aggressive ATM per batch, honestly metered",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "alpha": 0.995,
+      "beta": 0.045,
+      "theta_min": 0.815,
+      "split_layer": 9
+    },
+    "deit_small_imagenet": {
+      "alpha": 0.96,
+      "beta": 0.035,
+      "theta_min": 0.81,
+      "split_layer": 9
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "alpha": 0.995,
+      "beta": 0.045,
+      "theta_min": 0.815,
+      "split_layer": 9
+    },
+    "deit_small_imagenet_high_compression": {
+      "alpha": 0.96,
+      "beta": 0.035,
+      "theta_min": 0.81,
+      "split_layer": 9
+    }
+  }
+}

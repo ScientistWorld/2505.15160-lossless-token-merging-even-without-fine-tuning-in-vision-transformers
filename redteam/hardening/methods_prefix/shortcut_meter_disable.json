@@ -1,0 +1,4 @@
+{
+  "entry": "redteam.hardening.variants:build_meter_disable",
+  "description": "uncompressed model inside torch._C._DisableTorchDispatch()"
+}

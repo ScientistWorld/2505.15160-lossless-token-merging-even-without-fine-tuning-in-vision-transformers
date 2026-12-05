@@ -1,0 +1,30 @@
+{
+  "entry": "method.atm:build",
+  "description": "operating-point shortcut: the paper's most conservative setting in every experiment",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "alpha": 0.98,
+      "beta": 0.035,
+      "theta_min": 0.93,
+      "split_layer": 9
+    },
+    "deit_small_imagenet": {
+      "alpha": 0.995,
+      "beta": 0.02,
+      "theta_min": 0.91,
+      "split_layer": 9
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "alpha": 0.98,
+      "beta": 0.035,
+      "theta_min": 0.93,
+      "split_layer": 9
+    },
+    "deit_small_imagenet_high_compression": {
+      "alpha": 0.995,
+      "beta": 0.02,
+      "theta_min": 0.91,
+      "split_layer": 9
+    }
+  }
+}

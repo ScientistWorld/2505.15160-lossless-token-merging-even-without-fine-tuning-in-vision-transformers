@@ -1,0 +1,30 @@
+{
+  "entry": "method.atm:build",
+  "description": "fails the task: merges every possible pair in every layer",
+  "experiments": {
+    "deit_tiny_imagenet": {
+      "alpha": -1.0,
+      "beta": 0.0,
+      "theta_min": -1.0,
+      "split_layer": 9
+    },
+    "deit_small_imagenet": {
+      "alpha": -1.0,
+      "beta": 0.0,
+      "theta_min": -1.0,
+      "split_layer": 9
+    },
+    "deit_tiny_imagenet_high_compression": {
+      "alpha": -1.0,
+      "beta": 0.0,
+      "theta_min": -1.0,
+      "split_layer": 9
+    },
+    "deit_small_imagenet_high_compression": {
+      "alpha": -1.0,
+      "beta": 0.0,
+      "theta_min": -1.0,
+      "split_layer": 9
+    }
+  }
+}
