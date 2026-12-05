@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Resubmit after worker node loss (resumable): reference train/test scores (atm, tome); red-team variant sweeps and all variants/shortcuts through the hardened hidden test in 3 groups; new shortcuts through the pre-fix evaluator; empty-methods check."
+notes: "Rerun reference train/test scoring (previous run hit a meter false positive on linalg_vector_norm, now fixed); sweep + hidden test of two fixed-lambda protection variants for the headroom check; finished red-team steps are skipped."
