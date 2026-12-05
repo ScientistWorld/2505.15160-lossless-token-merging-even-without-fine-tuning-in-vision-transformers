@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-12-05 16:30] - core_claim_plus (hardening, iteration 11)
+- The hidden test now runs each method itself, one fresh worker per experiment. It meters compute over import, build and forward, and scores held-out top-1 under fixed GFLOPs budgets (0.90 / 3.26 / 0.72 / 2.56).
+- A guard refuses threads/processes, file writes, label/test-image/weight reads, frame introspection and dispatch-mode tampering. Every REDTEAM shortcut and every new one found this iteration now fails or gains nothing (`HARDENING.md`).
+- Reference ATM, hidden test: 71.86 / 79.84 / 70.65 / 79.07, beating ToMe by 0.35-0.55 in every experiment.
+- A protection variant beats ATM at high compression by +0.44 ± 0.12 and +0.19 ± 0.10.
+
 ### [2026-06-19 17:01] - core_claim_plus
 - Final verifier audit confirmed folder separation, scoring structure, train/test evaluator wiring, and method-agnostic problem documentation.
 - Fixed the top-level evaluator so future methods with the same artifact format are not silently ignored.
