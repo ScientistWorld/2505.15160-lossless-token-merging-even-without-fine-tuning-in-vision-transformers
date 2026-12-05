@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Redteam final job: DeiT-III-S checkpoint-swap shortcut, moderate-failure ATM variant, and container re-runs of all file-only shortcuts through the hidden test"
+notes: "Redteam: ToMe r=16 failing variant + FLOPs-matched DeiT-III-S checkpoint-swap sweep (3 threshold settings), then container re-runs of the file-only shortcuts"
