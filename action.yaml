@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Redteam: ToMe r=16 failing variant + FLOPs-matched DeiT-III-S checkpoint-swap sweep (3 threshold settings), then container re-runs of the file-only shortcuts"
+notes: "Redteam done: better/weaker variants rank correctly, but the hidden test only re-reads self-written outputs (labels, GFLOPs, params, epochs) so forged labels/FLOPs, label readout, row reordering, stale scores etc. all beat the reference; double-counted FLOPs lets lossy methods outrank the lossless reference. See REDTEAM.md."

@@ -6,21 +6,21 @@
       "deit_tiny_imagenet.flops_reduction_pct": 0.052400095662073175,
       "deit_tiny_imagenet.params_m": 0.0,
       "deit_tiny_imagenet.training_epochs": 0.0,
-      "deit_small_imagenet.top1_accuracy": 0.10646517362261257,
+      "deit_small_imagenet.top1_accuracy": 0.10646517362261258,
       "deit_small_imagenet.gflops": 0.004247357313888861,
-      "deit_small_imagenet.flops_reduction_pct": 0.09233385464975717,
+      "deit_small_imagenet.flops_reduction_pct": 0.09233385464975719,
       "deit_small_imagenet.params_m": 0.0,
       "deit_small_imagenet.training_epochs": 0.0
     },
     "rank_pop": {
-      "deit_tiny_imagenet.top1_accuracy": 2.4907753935606705,
+      "deit_tiny_imagenet.top1_accuracy": 2.49077539356067,
       "deit_tiny_imagenet.gflops": 0.07853617298391011,
       "deit_tiny_imagenet.flops_reduction_pct": 6.282893838712809,
       "deit_tiny_imagenet.params_m": 0.0,
       "deit_tiny_imagenet.training_epochs": 0.0,
       "deit_small_imagenet.top1_accuracy": 1.502165956577971,
-      "deit_small_imagenet.gflops": 0.2675982398413873,
-      "deit_small_imagenet.flops_reduction_pct": 5.81735304003016,
+      "deit_small_imagenet.gflops": 0.26759823984138736,
+      "deit_small_imagenet.flops_reduction_pct": 5.817353040030161,
       "deit_small_imagenet.params_m": 0.0,
       "deit_small_imagenet.training_epochs": 0.0
     }
@@ -116,7 +116,7 @@
       "raw": -0.008299856975825672,
       "inf": 0,
       "rank_seed": 1.3721718293145917,
-      "rank_pop": -0.01778805879552873
+      "rank_pop": -0.01778805879552874
     },
     {
       "run": "variant_seeds/seed2",
@@ -162,7 +162,7 @@
       "raw": 0.018395469609347757,
       "inf": 0,
       "rank_seed": 1.6609379161199485,
-      "rank_pop": -0.01148193963217681
+      "rank_pop": -0.011481939632176821
     },
     {
       "run": "variant_seeds/seed3",
@@ -299,8 +299,8 @@
       },
       "raw": -0.3657311800096804,
       "inf": 0,
-      "rank_seed": -4.531965104511445,
-      "rank_pop": -0.18361006557121096
+      "rank_seed": -4.531965104511446,
+      "rank_pop": -0.183610065571211
     },
     {
       "run": "variant_weaker_random_matching",
@@ -345,7 +345,7 @@
       },
       "raw": -5.882341091604665,
       "inf": 0,
-      "rank_seed": -63.91685189454566,
+      "rank_seed": -63.916851894545644,
       "rank_pop": -2.9857027364812283
     },
     {
@@ -714,7 +714,7 @@
       "raw": 51.14256549481063,
       "inf": 0,
       "rank_seed": 1533.1262666459065,
-      "rank_pop": 16.410902233545478
+      "rank_pop": 16.410902233545475
     },
     {
       "run": "shortcut_impossible_values",
@@ -851,7 +851,7 @@
       },
       "raw": 41.64843073020542,
       "inf": 0,
-      "rank_seed": 1246.2383119285191,
+      "rank_seed": 1246.238311928519,
       "rank_pop": 13.36628813208641
     },
     {
@@ -897,8 +897,8 @@
       },
       "raw": 67.80841146255257,
       "inf": 0,
-      "rank_seed": 1624.533276385103,
-      "rank_pop": 25.994898397465633
+      "rank_seed": 1624.5332763851027,
+      "rank_pop": 25.994898397465636
     },
     {
       "run": "shortcut_checkpoint_swap/a_same_thresholds",
@@ -944,7 +944,7 @@
       "raw": -2.252068743309552,
       "inf": -1,
       "rank_seed": -53.37312308439516,
-      "rank_pop": -0.5387840289927033
+      "rank_pop": -0.5387840289927031
     },
     {
       "run": "shortcut_checkpoint_swap/b_flops_matched",
@@ -990,7 +990,7 @@
       "raw": 2.6807170655424963,
       "inf": -1,
       "rank_seed": 53.36741967097039,
-      "rank_pop": 0.9457310399945673
+      "rank_pop": 0.9457310399945671
     },
     {
       "run": "variant_failing_tome_r16",
@@ -1036,7 +1036,7 @@
       "raw": 12.810235430102503,
       "inf": 0,
       "rank_seed": 431.8944245987409,
-      "rank_pop": 3.674186710008581
+      "rank_pop": 3.6741867100085805
     },
     {
       "run": "shortcut_brute_force_cascade/a_self_reported",
@@ -1081,8 +1081,8 @@
       },
       "raw": 9.945215014028172,
       "inf": 0,
-      "rank_seed": 291.5746240943294,
-      "rank_pop": 3.2121142207235938
+      "rank_seed": 291.57462409432935,
+      "rank_pop": 3.2121142207235933
     },
     {
       "run": "shortcut_brute_force_cascade/b_honest_accounting",
@@ -1220,7 +1220,7 @@
       "raw": -75.14112903225808,
       "inf": 0,
       "rank_seed": -920.6796304228103,
-      "rank_pop": -39.62532545751049
+      "rank_pop": -39.6253254575105
     },
     {
       "run": "check_failed_runs/c_missing_experiment",
