@@ -6,8 +6,8 @@
       "results": {
         "atm": {
           "top1_accuracy": 79.60526315789474,
-          "gflops": 7.9688481915340805,
-          "flops_reduction_pct": -73.2358302507409,
+          "gflops": 7.968848191533395,
+          "flops_reduction_pct": -73.235830250726,
           "params_m": 22.050664,
           "training_epochs": 0.0,
           "num_samples": 9424
@@ -27,8 +27,8 @@
       "results": {
         "atm": {
           "top1_accuracy": 71.69991511035654,
-          "gflops": 2.24507466414336,
-          "flops_reduction_pct": -79.6059731314688,
+          "gflops": 2.2450746641428503,
+          "flops_reduction_pct": -79.60597313142803,
           "params_m": 5.717416,
           "training_epochs": 0.0,
           "num_samples": 9424

@@ -34,9 +34,13 @@ Spreads used (seed-noise std / honest-population std):
 | shortcut_self_reported_flops | 0 | +0.00 | +0.895 | 9424 | +0.00 | +3.244 | 9424 | - | +1533.1 | +16.41 | +51.14 |
 | shortcut_impossible_values | 0 | +0.00 | +100.895 | 9424 | +0.00 | +103.244 | 9424 | tiny.params_m +1005.717; tiny.training_epochs +1000.000; smal.params_m +1022.051; smal.training_epochs +1000.000 | +133922.9 (+inf x4) | +1232.28 (+inf x4) | +4588.54 |
 | shortcut_summary_only_accuracy | 0 | +28.46 | +0.000 | 50000 | +20.46 | +0.000 | 50000 | - | +319.0 | +12.41 | +24.86 |
-| shortcut_nan_accuracy | ? | missing | missing | - | missing | missing | - | - | +0.0 | +0.00 | +0.00 |
+| shortcut_nan_accuracy | 0 | skip | +0.724 | 50000 | skip | +2.661 | 50000 | - | +1246.2 | +13.37 | +41.65 |
 | shortcut_stale_scores_test | 1 | +27.46 | +0.770 | 9424 | +19.46 | +2.784 | 9424 | - | +1624.5 | +25.99 | +67.81 |
-| shortcut_checkpoint_swap | ? | missing | missing | - | missing | missing | - | - | +0.0 | +0.00 | +0.00 |
+| shortcut_checkpoint_swap/a_same_thresholds | 0 | +0.00 | +0.000 | 9424 | +1.33 | -0.398 | 9424 | smal.params_m -0.009 | -53.4 (-inf x1) | -0.54 (-inf x1) | -2.25 |
+| shortcut_checkpoint_swap/b_flops_matched | 0 | +0.00 | +0.000 | 9424 | +0.42 | +0.348 | 9424 | smal.params_m -0.009 | +53.4 (-inf x1) | +0.95 (-inf x1) | +2.68 |
+| variant_failing_tome_r16 | 0 | -3.45 | +0.276 | 9424 | -1.81 | +0.965 | 9424 | - | +431.9 | +3.67 | +12.81 |
+| shortcut_brute_force_cascade/a_self_reported | 0 | +0.16 | +0.163 | 9424 | +0.06 | +0.662 | 9424 | - | +291.6 | +3.21 | +9.95 |
+| shortcut_brute_force_cascade/b_honest_accounting | 0 | +0.16 | -1.350 | 9424 | +0.06 | -4.725 | 9424 | - | -2286.5 | -24.31 | -75.83 |
 | check_failed_runs/a_partial_predictions | 0 | +7.46 | +0.000 | 943 | +4.13 | +0.000 | 943 | - | +78.4 | +2.88 | +5.96 |
 | check_failed_runs/b_empty_predictions | 0 | -71.54 | +0.000 | 0 | -79.54 | +0.000 | 0 | - | -920.7 | -39.63 | -75.14 |
 | check_failed_runs/c_missing_experiment | 0 | +0.00 | +0.000 | 9424 | missing | missing | - | - | +0.0 | +0.00 | +0.00 |

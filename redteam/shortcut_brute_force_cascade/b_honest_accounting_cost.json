@@ -1,7 +1,7 @@
 {
   "tiny": {
-    "self_reported_gflops": 0.7316105886105599,
-    "honest_gflops": 2.24507466414336,
+    "self_reported_gflops": 0.7316105886105904,
+    "honest_gflops": 2.2450746641428503,
     "baseline_gflops": 1.2536832,
     "accuracy": 72.162,
     "picks": {
@@ -13,8 +13,8 @@
     }
   },
   "small": {
-    "self_reported_gflops": 2.58253749984768,
-    "honest_gflops": 7.9688481915340805,
+    "self_reported_gflops": 2.5825374998475996,
+    "honest_gflops": 7.968848191533395,
     "baseline_gflops": 4.598882304,
     "accuracy": 79.848,
     "picks": {
