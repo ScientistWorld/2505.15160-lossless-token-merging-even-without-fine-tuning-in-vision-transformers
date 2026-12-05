@@ -212,7 +212,7 @@ _HEAVY = re.compile(r"(mm|conv|attention|matmul|einsum|linear|dot|bilinear|cdist
                     r"tensordot|cudnn|mkldnn|fbgemm|quantized|miopen|_weight_int|embedding_bag|cholesky|lstsq|"
                     r"triangular_solve|svd|matrix_exp|pinverse)")
 # Whole names: linear algebra and weighted-sum ops whose cost is not their output size.
-_HEAVY_EXACT = re.compile(r"^(_?linalg_.*|_?lu_.*|lu|qr|geqrf|orgqr|ormqr|inverse|_inverse_helper|det|logdet|"
+_HEAVY_EXACT = re.compile(r"^(_?linalg_(?!vector_norm$|matrix_norm$|norm$|cross$).*|_?lu_.*|lu|qr|geqrf|orgqr|ormqr|inverse|_inverse_helper|det|logdet|"
                           r"slogdet|eig|symeig|_symeig_helper|_trilinear|_embedding_bag.*|_sparse_.*|stft|istft)$")
 _HEAVY_OK = re.compile(r"(batch_norm|upsample|grid_sampler|is_acceptable|window|cumm)")
 # Op namespaces the meter knows; anything else (e.g. torchvision's image::read_file) fails the run.
